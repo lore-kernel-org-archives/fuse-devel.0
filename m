@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795894055;
-	b=t+W9lxbr0kUcsmsNwV2xzBJQLZiiQDtbBTgddyfrE7j6EgFkZP5bgGJWpQivb12c9QMS
-	 nh0PlZOwKJP5Bp1e6elkEkH79VYqTcIvQ1Ce2tr68IubBs47VQjG8S6GnTsTM5H3Mwvft
-	 /kWcCfxcImubYkXIAHm6D2EPelEnhp5V0grEHWWmoclRuL1d/RAM+vWI9nS4Y2rI/SMXO
-	 YqHMghXrppJ10WDHdL49PyONtLAX4qamF3icJes6aVpPqKLI7rfMT4h7cCKUmUDarFilC
-	 QdWDKMoZAQnpnmDOm3zG8JfhPk/+KOVBt0BQWSLlvciGYr7kKm1ak4VJLNTqsYuHX/g==
+	t=1795928181;
+	b=qSgrHoT3J1nTrpq6Wrh0fcq1vVh6aZvRWcGiOOnupOrlO64E6OjzexobwE4+hoe2Sym5
+	 /t3YhEiK9VCufXHbmWXj33LeeJHrtaTgpzrcNgFoTVfFIaIRtKOvd8B/jh7TbOuWorIsx
+	 y/rNDMc2WXxm9fbwygWr6ifHslHWI/uSUI3cvH/tLtxujTe5wUw0g6LLHHlQrANSD3W+f
+	 +Y2TFoG0hIXw4KEPgoUi0/5MY0TPJpAR4BGmbhk1KUZEeW4hZ4IO+CT4NjEti8rPb4bG+
+	 pEQEoEepGli/6uItitf5aILyVe9nZziq4QbnAuAUS6dI4znrk4NaKkmlYAJNvBC6nPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894055;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Y+y5DxO85uJDCGw3WRBlPILlQnhRY23IYR3zTM9LkYU=;
-	b=FDaef7P9M6umvoBm/8uRmhx4gjGwqJtb5ZOIDCSulDVHpysaLQlWknV7886rHmVZDNd6
-	 XgxHmBN57UW4rEywaoAisDFOTkGxte9xFWj7wzusXSZGEtGsDdG8rjrbF1gffotnuhaEU
-	 Y5uNHAPXvRUM3vrSFlyMHyWy9NJ0qipgKtTNZG94JmSE+gbUhZmIQhHDTymvg7qLVCTeS
-	 R+qeMw/2Y+Mhg7UYIA4GlijDYK2O9AMn1DWMt1a+ItO44o99uYIX0rV9Yjyu0qkF9Et7K
-	 uNaG1TWk+0lkTJvUjGbxtYEFBppK4rldWJ2P2Rz+4TPkf6fzgQP8+ineEtkbZfbzaug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795928181;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=;
+	b=Vs6XNFdaus7wsnArRzHr8HOxAKhbekYbwX+UT/cvLA9PujwHmOPaba00UuFEVj/aUw56
+	 SYZyyzsGQxldAw02ctJbPs7xQlFr2k1K1luGgbF9Ltg0IhiATdd284zIaL4AsldM8/IF0
+	 Hh6W5c3NNnZOF5tfbqEqHAZqQ4ddKx6shKJCLlDbtDhyPPJC6RVGRr8ohA6KzhJMW5g/w
+	 Yf6vnGou4I9DuR8anzJaOSeWsNZRzE3QZZ4aPbUsI3ltxrQ3NWWrsXGlN09tSlevRD13T
+	 +CMpufWlTndn+xyBp1+hBLXWljoQkBtuPcLV2epX0OuL4PMTzxWxsbVtLscgJhXp4Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E2G5vHfW;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=iMnVrp0T;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=t9dvOMNd;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CC9606A31C;
-	Sat, 28 Nov 2026 19:27:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3CC9606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADED606A33E
+	for <fuse-devel@lists.linux.dev>; Sun, 29 Nov 2026 04:56:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ADED606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E2G5vHfW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=Y+y5DxO85uJDCGw3WRBlPILlQnhRY23IYR3zTM9LkYU=; b=E2G5vHfWUfaIdAJRRQh5wJyu5N
-	wDzNmnkbcZiW4yFdbrfuuaSifUa3uHGuVya7+11cYiPMsIb3uGHT6SuGY3XIH8j/g4Im3VIgR2eLb
-	Go1WAFm/a+LSbTlREqmrQ3T8D/LZ83wotnvQxiuUzg4XCAHmHBaxULn/qSPcJBu4y4qyjLA7mHoQn
-	xm6holzjjyJzDOq7OoLF3UgyQpQMZHCeNkhf43OZOz32IMqrUA2eI46Zb4KyoRFgs9g8ZYQK1AcIv
-	ioYAHQ1kXEl+QoSaSeMwgly0ewBa7UuLPGXLt1moyQ03RJoK53JKqJZ5iTdDi/sovs7iiETII2jU/
-	sfy2DKuA==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXO57-000000018uO-2JGX;
-	Sat, 28 Nov 2026 19:27:33 +0000
-Message-ID: <d68f0fa8-7839-4bd3-828a-09a4938026a0@infradead.org>
-Date: Sat, 28 Nov 2026 11:27:32 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=iMnVrp0T;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=t9dvOMNd
+DKIM-Signature: a=rsa-sha256; b=iMnVrp0T20YaLh3QhtSnt2SAR/zDt7WmhPvTGMvmUbiRudaAO6yYQL5S9UAcX342eMGyQy7+X7nQaCQAUSyzvjL32VZgxLHltgnA3jqPqZ/Srrawn2Q0mzxrcfljH6/g46RXUUz5Ng1eG43T8hxt7Js3s+EaeMIRCX56Oe20IdvBxVwWcOG4AJl2Et/UfDNMZylRSBgA8me+OiHd3GbVCRq0B+5wBj8fu0H+jRuwQzkCJ4rnRZ2FGxbIRYUv6QXGm0UXonLcnGL5RVJO5mdDwyESfyKUBMiDGbk0ALOiVQVuch1ZSO+QmaVxBhdIRJwTN0tOV1LT3nP7BnPLOgbp8Q==; s=purelymail3; d=atomlin.com; v=1; bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=t9dvOMNdSrcb0+W75fTKMtvzNRCJbl5/1wWptvGbEJyBtiC0Alnes6n8Xh72b1Z3UhwHZ65fnDoJUJl1VCGua6+cMDHk2Hx8G+37b+lQxwEYZyeCpZWhBdW9QQA6e7Ss9v/9NFWS8BafC3e14cvunU6BtdJxKu4Ou+zD1yEZ6R43E4X7GbNX0bZRxF4LS7ast6P7LRwWsk0HpaLQWsqNp8jvhXaNIsbx4U9cQWEXebd7PAhFEMaiC+StMYVYy1LOvb0d+VSSNRY8ymcCln4545WeccO4Na89Efg789OwTTCJP5HHjEFKSkSvL+qJFKzDkMfv/VB/XkhHOWzOkqR6MQ==; s=purelymail3; d=purelymail.com; v=1; bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: fuse-devel@lists.linux.dev
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -527146303;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sun, 29 Nov 2026 04:54:41 +0000 (UTC)
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk,
+	tglx@kernel.org,
+	aacraid@microsemi.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	frederic@kernel.org,
+	bigeasy@linutronix.de,
+	gmaglione@redhat.com,
+	vgoyal@redhat.com,
+	stefanha@redhat.com,
+	miklos@szeredi.hu
+Cc: atomlin@atomlin.com,
+	dwagner@suse.de,
+	eperezma@redhat.com,
+	tom.leiming@gmail.com,
+	ionut.nechita@windriver.com,
+	corbet@lwn.net,
+	vincent.guittot@linaro.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	radu@rendec.net,
+	akpm@linux-foundation.org,
+	steve@abita.co,
+	sean@ashe.io,
+	chjohnst@gmail.com,
+	neelx@suse.com,
+	mproche@gmail.com,
+	nick.lange@gmail.com,
+	marco.crivellari@suse.com,
+	rishil1999@outlook.com,
+	linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+Date: Sat, 28 Nov 2026 23:54:28 -0500
+Message-ID: <20261129045436.255364-5-atomlin@atomlin.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
+References: <20261129045436.255364-1-atomlin@atomlin.com>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -58,49 +97,59 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Documentation: fuse: fix typos in fuse-caches.rst
-To: Prashant Aithal <prashant.aithal@gmail.com>,
- Miklos Szeredi <miklos@szeredi.hu>
-Cc: Jonathan Corbet <corbet@lwn.net>, fuse-devel@lists.linux.dev,
- linux-doc@vger.kernel.org
-References: <CA+tAuhOC7ifPWgWJDTPF03nzF82VdaFSi+RSxEeNMNbS1-9F2Q@mail.gmail.com>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <CA+tAuhOC7ifPWgWJDTPF03nzF82VdaFSi+RSxEeNMNbS1-9F2Q@mail.gmail.com>
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+The "isolcpus=3D" boot parameter parser in housekeeping_isolcpus_setup()
+contains an out-of-bounds memory read bug when handling unterminated
+flags.
 
+When parsing the boot parameter string, the logic expects flags to be
+comma-separated. If a user passes an unrecognised or legitimate flag
+at the very end of the string without a trailing comma (e.g.,
+"isolcpus=3Dunknown"), the strict strncmp() checks will fail.
 
-On 11/28/26 12:29 AM, Prashant Aithal wrote:
-> Fix a misspelling of "successfully" in the cache descriptions
-> for lookups and dentry revalidation, in two places.
-> 
-> Signed-off-by: Prashant Aithal <prashant.aithal@gmail.com>
+The execution then falls through to a fallback for loop designed to
+skip the unknown sub-parameter. This inner loop consumes characters until
+it encounters either a comma or the NULL terminator ('\0'). When the loop
+terminates due to hitting the end of the string, the str pointer rests
+exactly on the NULL terminator.
 
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
+However, immediately following this inner loop, the code unconditionally
+executes str++. This advances the pointer past the end of the string
+and into uninitialised memory. The outer while (isalpha(*str)) loop
+subsequently evaluates this out-of-bounds memory. If the adjacent byte
+happens to be alphabetical, the parser will continue reading garbage
+data, potentially leading to undefined behavior or boot anomalies.
 
-> ---
->  Documentation/filesystems/fuse/fuse-caches.rst | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/filesystems/fuse/fuse-caches.rst
-> b/Documentation/filesystems/fuse/fuse-caches.rst
-> index 0778dd3d3..de1a452fd 100644
-> --- a/Documentation/filesystems/fuse/fuse-caches.rst
-> +++ b/Documentation/filesystems/fuse/fuse-caches.rst
-> @@ -156,8 +156,8 @@ in several occasions:
-> 
->  - When a new file system object is created (e.g. ``FUSE_CREATE``,
->    ``FUSE_MKDIR``, etc).
-> -- When a lookup is sucessfully performed.
-> -- When a dentry is sucessfully revalidated (``->d_revalidate()``).
-> +- When a lookup is successfully performed.
-> +- When a dentry is successfully revalidated (``->d_revalidate()``).
-> 
->  A dentry expiry time can be set to 0, indicating that it is stale. This means
->  that a ``FUSE_LOOKUP`` will be sent to user-space then next time it needs to be
+Fix this by adding a bounds check immediately before the pointer
+increment. This ensures the parsing loop cleanly terminates when
+reaching the end of the boot parameter string.
 
--- 
-~Randy
+Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=3D" to skip unknown=
+ sub-parameters")
+Cc: stable@vger.kernel.org
+Reviewed-by: Valentin Schneider <vschneid@redhat.com>
+Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+---
+ kernel/sched/isolation.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
+index c0c8b8862cbd..9198f6dbdadb 100644
+--- a/kernel/sched/isolation.c
++++ b/kernel/sched/isolation.c
+@@ -380,6 +380,8 @@ static int __init housekeeping_isolcpus_setup(char *str=
+)
+ =09=09}
+=20
+ =09=09pr_info("isolcpus: Skipped unknown flag %.*s\n", len, par);
++=09=09if (!*str)
++=09=09=09break;
+ =09=09str++;
+ =09}
+=20
+--=20
+2.55.0
+
