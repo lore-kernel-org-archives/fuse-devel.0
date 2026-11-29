@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795928187;
-	b=Y/48hG+eu0L//WRjn2gInxx0HE6Vy80spLli/g1xJz2f2Luu4aNE19Wb8Im8bXTrr5Cg
-	 kziCX06aAJzISExCDqZbphS65LwgNb3cwmi+lxpK0w+F5Uc8nxPG2t6PDeSkiUAiTrcA9
-	 20pDK+6bFjKinpmP1dloAWqXGE6XDka1Gc8LVl7AKqlxHxUIUcLwpcifC/2tLEtR0GDLK
-	 g291BAvLzXrtn4/i+OUz0YA8ghgIXhQ/VbWYttGGf2YuDe6S8+BwUSbrtqLyRdtd0FpzT
-	 cnBFIa3Isxrt/+bENfUl6UAiKW9wGD4JsDzqROfUvxrUxy58O8bxE/9RUUFPEm40tMA==
+	t=1795928190;
+	b=OR7DHVTtkDVq3QKyFFkp6KIXdzq72QEWufKtkD0wxLraXOAgxbH5/jEk694zgZiDuMJ/
+	 mWgW0BFcknuSaHcB1b1GePCsMugQ/DXywlW7mIr0J2404YTr4mYKE8mkOdI2LeV/sQt5r
+	 g2+zLjxo+1Hf2JEwexTd3Te3YL7NpK9Kz0KzoIZZi6QPlMikUYuByo9ObTYo47dSH/vRC
+	 Xi0Vs9Z0hwwGpDr9sv0/ps/WLzzKwyooMDd2rf1vR+32tzMdJp/ckNDV+T8J6j5QlZ6pD
+	 P91uZ0l1SS/j2Ws2UWYnR+cHTffDUjfJodjQZLPoQLYo0cdvBT7uLVBSlcRTX/bY8gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795928187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795928190;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-MIME-Autoconverted:Content-Type;
-	bh=ZnJ7sua6dV8A3veVetYPKIM0Lyn64Sv0FV49uX05MhY=;
-	b=JhPN/4ue5Bsze62TiuSc8YfcdqBIYvCH6AoL+yGUXrrYougKA6GsS0Wgufm2XioEky02
-	 6EVAnGQzjAcUZ4APuViRF2hreXyPYBZrUM+62h5sbDLJVybLqc79b+GYJBaUj/eXpImTM
-	 F2wxCAeamO3L4JxPyLngfa43nQtU5OUQU5Ee9YB73IhgCIufqr5Ofp+zfNDuYjF8iUt+c
-	 3mTd7yS5ZfkR6sld3lSyPdjWn904rOjnJpXLuZv18cct5L2jepNvWQN16EXRkm4BAnn/a
-	 v3AcsXhfweCk+7iAQFA/DKJfTD4f+kpUMBcWa5DQXpGaPueB/eqqvkpNGVdBP0uwn9Q==
+	bh=//TUNX9xRKronzppyS8N/de4nuznB6IKNMyDevcB6O8=;
+	b=E0XlJ02ZFpX7ndSZe9Co/Qcvm4pD33T3hNoE9lIo9QfsCSOfRfHp4n39Bct4iOkvre4l
+	 D8u+qN9Mi82BbGZp+jaUAVpuL1GFlaM+87Jq+OS6p80TO/C4ESAbLlriUSzzalKgterIv
+	 0E/tMxO24lyjbQu/AtCkBqArVHZPuXmzKMDFMX/+TG6UgouZuFyrYIaMupj611d+J7eUs
+	 CGEq2oU7ukpdx5xSCVU7MrWZ844GPMvBJW8rwQAYiDVTmbWOmMq3fzpOO5+PedWmLUqPZ
+	 KEEB8OQiz1GnI5KAsho19qaQEfC828M9sppzjZCUdC6lJqMCksD12S9z88dQ3D9dg0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=atomlin.com;
 	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=McCYiQeP;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=oAJfbjqB;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=NcXwrqmD;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=4dpPFp71;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EEC3606A333
-	for <fuse-devel@lists.linux.dev>; Sun, 29 Nov 2026 04:56:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EEC3606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E67606A69C
+	for <fuse-devel@lists.linux.dev>; Sun, 29 Nov 2026 04:56:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13E67606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=McCYiQeP;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=oAJfbjqB
-DKIM-Signature: a=rsa-sha256; b=McCYiQePZrPvDsVWPP3Ut8wAQ/58adq/+0sHIcz3PApyx7NnDcB+yC+W/GZiPG++gCJtr5+PlmxA0K/1LXuhTBfjmlemEwUjhYzGF3WRqZ3sLVMSO51A/Q6lReglSrqCRr2+t4q5B+W071NIhR/k7ZUBeTqzWaEjmGjm2+kRJ+ktw8l3GY7aQuWA2QYyVqmUDpmyyL5fMq4jLr34wRqWdIAIcV9QMuWrNQotk3tHyWIg5gkaH+GHMmlxA3xBpXZuibri7CyWkNYlt9fkNr7f6P//0JQ4yApqX5hxS5WMwTKPexPR4M16xUR82puYNoC1vRH9c9Zg3QAzALVlpWpvRw==; s=purelymail3; d=atomlin.com; v=1; bh=Vt+fLhw025Gn1IUztJydZm20cUi6gqYK4O47pYmWyyo=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=oAJfbjqB+8C5YFMSfY7Mvk94L2Lk1r1FjWIIi86SSXrPghdm+Lrbq88OcUNbUxKmYGK9IeBDScfDg/tTY5w2VATO6xBAjonxv+wpGBq2uibP3xR1cp1b38mkSwCEFo1taE3d8QpY8cck3/8Ji0hFPiDRWO8p8bMxgI+CWg2nSMuZKJxi0mZndrgtH8LoYrUjwZlKYyOYfD8BWw6VRxtEraT/qRy+vgbTaO1G8Yel+3uG03/UcC7eLLpV2UOgbF154GZPmItMdnIfR0OLwupwp0FrCcygVoTq81CoKPdbC/Gypre2GCsY2aFjBruxvHnn8HTGiNk8TlzHuDCTW57YKA==; s=purelymail3; d=purelymail.com; v=1; bh=Vt+fLhw025Gn1IUztJydZm20cUi6gqYK4O47pYmWyyo=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=NcXwrqmD;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=4dpPFp71
+DKIM-Signature: a=rsa-sha256; b=NcXwrqmDfKNz4Oa4uTGt2jez+iUP7SnR9iXO+MCst7vmtVFrB6AGPRndWiE/d0YlD8cdNk1KkyfTgrWpGEt9oEP3z7zoFLk8m2FHcB23qtPuojk4bq5cpYrthzF4CzeD/yUDAeT5rX0QTqzGtE/f9Sc/Zl7oFdoDfx3AyBauVXDE0iQx4YsHfg2U/JT0iD04ezku1GNmRxdEH36fHiL10hv1xEv8X3v2SqjP9gFmOc7ddcnUl4OM5b9J/TQjFYXOc07/wZnQg/aZw1ZQH6fKsa6t+PSNZg13wTSb82/2V731PCjvKbC4hLmdi8tVbp2jLJZXqFTFCdU8fv2w2WxSNw==; s=purelymail3; d=atomlin.com; v=1; bh=//TUNX9xRKronzppyS8N/de4nuznB6IKNMyDevcB6O8=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=4dpPFp71jyAox5oPW1dgu4bgFYW84yBi78a+l1A2kKLxLrTxQi/tiMY5dzAgWfMZqgu77UYGBSXaT7bhDjqEqkgoMyGYBUv/Vlguse2zzpnkM6qPGBqWUBz8lCDeNnT6XUtFWMHLg/MR/MuqWJn35OgU9hP4CrxVwC5rdoWsDGtVNfmVsN7CmL+C1u4yuLg7nq9IsWjW6+fmCcXp43Ngh0yoc0+jyXDjvnlDVVya2MKtZqYi3kXcwlcVekkshoZBIFsZ+U3RGxYnllmBLGC484drnsi2JkbxH9RvmUACBc/UAk4MWtVceIk4kirhFYQ7oag9hxF+1IXjg0fnHrMSvg==; s=purelymail3; d=purelymail.com; v=1; bh=//TUNX9xRKronzppyS8N/de4nuznB6IKNMyDevcB6O8=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 1802931:67223:null:purelymail
 X-Pm-Original-To: fuse-devel@lists.linux.dev
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1193360044;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1215022363;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 29 Nov 2026 04:54:39 +0000 (UTC)
+          Sun, 29 Nov 2026 04:54:38 +0000 (UTC)
 From: Aaron Tomlin <atomlin@atomlin.com>
 To: axboe@kernel.dk,
 	tglx@kernel.org,
@@ -82,9 +82,9 @@ Cc: atomlin@atomlin.com,
 	linux-fsdevel@vger.kernel.org,
 	fuse-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v17 03/10] lib/group_cpus: Add group_mask_cpus_evenly()
-Date: Sat, 28 Nov 2026 23:54:27 -0500
-Message-ID: <20261129045436.255364-4-atomlin@atomlin.com>
+Subject: [PATCH v17 02/10] lib/group_cpus: remove dead !SMP code
+Date: Sat, 28 Nov 2026 23:54:26 -0500
+Message-ID: <20261129045436.255364-3-atomlin@atomlin.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
 References: <20261129045436.255364-1-atomlin@atomlin.com>
@@ -103,159 +103,68 @@ Content-Type: text/plain; charset=UTF-8
 
 From: Daniel Wagner <wagi@kernel.org>
 
-This commit introduces group_mask_cpus_evenly(), which allows callers to
-distribute a specific CPU mask evenly across groups. It serves as a bounded
-version of group_cpus_evenly().
+The core scheduler recently transitioned to compiling SMP data
+structures unconditionally to reduce code complexity - see commit
+cac5cefbade9 ("sched/smp: Make SMP unconditional").
 
-While group_cpus_evenly() operates on the global cpu_possible_mask,
-group_mask_cpus_evenly() confines the distribution strictly within the
-boundaries of the caller-provided mask. It preserves the kernel's native
-two-stage spreading logic, first prioritising CPUs that are physically
-present (cpu_present_mask) to prevent I/O starvation, and then distributing
-any remaining vectors to non-present CPUs to maintain hotplug safety.
+In alignment with this philosophy of reducing dual-path maintenance,
+this patch removes the #ifdef CONFIG_SMP guards and the dedicated !SMP
+fallback logic here.
+
+While the !SMP path provided a slightly simpler execution flow for
+uniprocessor kernels (avoiding SMP-specific overhead), maintaining these
+separate code paths adds unnecessary complexity and testing burden.
+Removing these guards simplifies the codebase by standardizing entirely
+on the SMP logic, which safely resolves to single-CPU operations on UP
+configurations.
 
 Signed-off-by: Daniel Wagner <wagi@kernel.org>
+Reviewed-by: Martin K. Petersen <martin.petersen@oracle.com>
 Reviewed-by: Hannes Reinecke <hare@suse.de>
-Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
 Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 ---
- include/linux/group_cpus.h |   3 +
- lib/group_cpus.c           | 110 +++++++++++++++++++++++++++++++++++++
- 2 files changed, 113 insertions(+)
+ lib/group_cpus.c | 20 --------------------
+ 1 file changed, 20 deletions(-)
 
-diff --git a/include/linux/group_cpus.h b/include/linux/group_cpus.h
-index 9d4e5ab6c314..defab4123a82 100644
---- a/include/linux/group_cpus.h
-+++ b/include/linux/group_cpus.h
-@@ -10,5 +10,8 @@
- #include <linux/cpu.h>
-=20
- struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
-asks);
-+struct cpumask *group_mask_cpus_evenly(unsigned int numgrps,
-+=09=09=09=09       const struct cpumask *mask,
-+=09=09=09=09       unsigned int *nummasks);
-=20
- #endif
 diff --git a/lib/group_cpus.c b/lib/group_cpus.c
-index b8d54398f88a..75bd082e00bf 100644
+index e6e18d7a49bb..b8d54398f88a 100644
 --- a/lib/group_cpus.c
 +++ b/lib/group_cpus.c
-@@ -563,3 +563,113 @@ struct cpumask *group_cpus_evenly(unsigned int numgrp=
-s, unsigned int *nummasks)
+@@ -9,8 +9,6 @@
+ #include <linux/sort.h>
+ #include <linux/group_cpus.h>
+=20
+-#ifdef CONFIG_SMP
+-
+ static void grp_spread_init_one(struct cpumask *irqmsk, struct cpumask *nm=
+sk,
+ =09=09=09=09unsigned int cpus_per_grp)
+ {
+@@ -564,22 +562,4 @@ struct cpumask *group_cpus_evenly(unsigned int numgrps=
+, unsigned int *nummasks)
+ =09*nummasks =3D min(nr_present + nr_others, numgrps);
  =09return masks;
  }
+-#else /* CONFIG_SMP */
+-struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
+asks)
+-{
+-=09struct cpumask *masks;
+-
+-=09if (numgrps =3D=3D 0)
+-=09=09return NULL;
+-
+-=09masks =3D kzalloc_objs(*masks, numgrps);
+-=09if (!masks)
+-=09=09return NULL;
+-
+-=09/* assign all CPUs(cpu 0) to the 1st group only */
+-=09cpumask_copy(&masks[0], cpu_possible_mask);
+-=09*nummasks =3D 1;
+-=09return masks;
+-}
+-#endif /* CONFIG_SMP */
  EXPORT_SYMBOL_GPL(group_cpus_evenly);
-+
-+/**
-+ * group_mask_cpus_evenly - Group all CPUs evenly per NUMA/CPU locality
-+ * @numgrps: number of cpumasks to create
-+ * @mask: CPUs to consider for the grouping
-+ * @nummasks: number of initialized cpumasks
-+ *
-+ * Return: cpumask array if successful, NULL otherwise. Only the CPUs
-+ * marked in the mask will be considered for the grouping. And each
-+ * element includes CPUs assigned to this group. nummasks contains the
-+ * number of initialized masks which can be less than numgrps.
-+ *
-+ * Try to put close CPUs from viewpoint of CPU and NUMA locality into
-+ * the same group.
-+ *
-+ * We guarantee in the resulting grouping that all CPUs specified in the
-+ * provided mask are covered, and no same CPU is assigned to multiple
-+ * groups.
-+ */
-+struct cpumask *group_mask_cpus_evenly(unsigned int numgrps,
-+=09=09=09=09       const struct cpumask *mask,
-+=09=09=09=09       unsigned int *nummasks)
-+{
-+=09unsigned int curgrp =3D 0, nr_present =3D 0, nr_others =3D 0;
-+=09cpumask_var_t *node_to_cpumask;
-+=09cpumask_var_t nmsk, local_mask, npresmsk;
-+=09int ret =3D -ENOMEM;
-+=09struct cpumask *masks =3D NULL;
-+
-+=09if (numgrps =3D=3D 0)
-+=09=09return NULL;
-+
-+=09if (!zalloc_cpumask_var(&nmsk, GFP_KERNEL))
-+=09=09return NULL;
-+
-+=09if (!zalloc_cpumask_var(&local_mask, GFP_KERNEL))
-+=09=09goto fail_nmsk;
-+
-+=09if (!zalloc_cpumask_var(&npresmsk, GFP_KERNEL))
-+=09=09goto fail_local_mask;
-+
-+=09node_to_cpumask =3D alloc_node_to_cpumask();
-+=09if (!node_to_cpumask)
-+=09=09goto fail_npresmsk;
-+
-+=09masks =3D kzalloc_objs(*masks, numgrps);
-+=09if (!masks)
-+=09=09goto fail_node_to_cpumask;
-+
-+=09build_node_to_cpumask(node_to_cpumask);
-+
-+=09/*
-+=09 * Create a stable snapshot of the mask. The grouping algorithm
-+=09 * requires the CPU count to remain constant across its multiple
-+=09 * passes. This prevents allocation failures if the caller passes a
-+=09 * dynamic mask (e.g., cpu_online_mask) that changes concurrently.
-+=09 */
-+=09cpumask_copy(local_mask, mask);
-+
-+=09/*
-+=09 * Grouping present CPUs first. We intersect the provided mask with
-+=09 * cpu_present_mask to ensure that we prioritise physically
-+=09 * available CPUs for the initial distribution.
-+=09 */
-+=09cpumask_and(npresmsk, local_mask, cpu_present_mask);
-+=09ret =3D __group_cpus_evenly(curgrp, numgrps, node_to_cpumask,
-+=09=09=09=09  npresmsk, nmsk, masks);
-+=09if (ret < 0)
-+=09=09goto fail_node_to_cpumask;
-+=09nr_present =3D ret;
-+
-+=09/*
-+=09 * Allocate non-present CPUs starting from the next group to be
-+=09 * handled. If the grouping of present CPUs already exhausted the
-+=09 * group space, assign the non-present CPUs to the already
-+=09 * allocated out groups.
-+=09 */
-+=09if (nr_present >=3D numgrps)
-+=09=09curgrp =3D 0;
-+=09else
-+=09=09curgrp =3D nr_present;
-+=09cpumask_andnot(npresmsk, local_mask, npresmsk);
-+=09ret =3D __group_cpus_evenly(curgrp, numgrps, node_to_cpumask,
-+=09=09=09=09  npresmsk, nmsk, masks);
-+=09if (ret >=3D 0)
-+=09=09nr_others =3D ret;
-+
-+fail_node_to_cpumask:
-+=09free_node_to_cpumask(node_to_cpumask);
-+
-+fail_npresmsk:
-+=09free_cpumask_var(npresmsk);
-+
-+fail_local_mask:
-+=09free_cpumask_var(local_mask);
-+
-+fail_nmsk:
-+=09free_cpumask_var(nmsk);
-+=09if (ret < 0) {
-+=09=09kfree(masks);
-+=09=09return NULL;
-+=09}
-+=09*nummasks =3D min(nr_present + nr_others, numgrps);
-+=09if (*nummasks =3D=3D 0) {
-+=09=09kfree(masks);
-+=09=09return NULL;
-+=09}
-+=09return masks;
-+}
-+EXPORT_SYMBOL_GPL(group_mask_cpus_evenly);
 --=20
 2.55.0
 
