@@ -1,67 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007210;
-	b=3t77s79kAxTF13A6mhDpaMJnR2dartcNSXNa9cao0SRv0rz5HqRId2nnMaA5Jqs2UKXp
-	 dJD5pIQsTb/9F9iaW2aJYR55iRSQyIGnhun0XOylx8jfW8pvghbfuRscCU1FEPTpIe+0o
-	 CaLzKOVNNEg670GIYB/0X5fyOj9wqAefyP6RUWDj//r8/IZAwyU1oUoNM3ny/q/nz9aT1
-	 8GX+Ve+3yFFwy9m4IHsx/YD0/dHKmYJybHl7PbBHCLW/KCrjOK93MXAHuYJcp9wXU1LOI
-	 pY1xYNcTcP0D1N5z+rCZM5GbbqkKt5fnljdLJw/PGgR61bPlabRVkAgqT7wSLbFWvXA==
+	t=1796022023;
+	b=WMvQL3kSi5Z5Jk3sHDJcrQbidE557QnbIRFvzpnHUuuNndVILPpvHS/j4R0y99Ajtf8e
+	 dDDzmfqQJtEHN7wGzvladOVr8kB1RwD3B21ru3VV5o7Iqw5gBSoEAUZkwNY1fVZsw70Nf
+	 9gvDbVPyz+2Gj4jslipje87m4+pWerYc6Eaxk5qXV98DJaUy2FJPLrONdPPVP/Or8zhp6
+	 uoa27VihEBY/HThlVzsLIfGZ8NHga7iH1wgfbeOgvJYXTqw+OxGboS9zw+zK5DW7l1mgP
+	 BklrBrVB/1Ll0//EynetfnMYsPxLFGfQ5PAyR9StbiUlcP+tqzL8uyabvZE+iq64d2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007210;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
-	bh=OTv44gWY0C6fC7m5MBWDSMHZT3PNenk6nVSAD+dpQt4=;
-	b=tm/mUqPQCLPMrCRxWvhczL84DAjId4eBqjDsjZF/CXdOwOQjEyQ7SEgwGfMZXLS5o3a+
-	 PCc0XKhryA780Y4ge3I9c3fzEHXf+WA/pntag6tXPmrRey9O4IFzoMCtDFWgIyktWdS23
-	 /AdXBXU1bLYK01tw18+RSIIqAcBFmyY2ysb4egN6hvirozHDIDtfFv0dMTrsy2OhYu+6d
-	 bxnkIRI5djJoTbb3IEuLGtN8fIL5+xdEyh54Iz7ZfQKD+Mfwo/qFxnFBP9x7bROgwzYht
-	 rNoQzb6QWuIbMricZdufL496463r8IWigfa660qOe6ZJT9HT4ECvLzRAPH02o+Z/HSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022023;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:CC:
+	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
+	 Content-Type:Content-Language:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=R7ldHWrGxX0twi9wHdgUhSonXziSGMUWcod57Qi3Drs=;
+	b=QcJ+N2fWSpiYd89qh+4s2T6kXGNX9SKYPjaeaLWLcBkbRRu+Ux1ywTpKPZ3rwzBPIrea
+	 SMVW82aJD6ZSxItcy01M/e3dmDrg4vk8UYa9f7wJXDue1qpJnQo336D9uyvecQMNiTuw6
+	 CkXPWLTjblKZzG1FKvDAxlZRPlh3jwm978P/nofjcqEzqvnVduH4C7rCYdexDxt1tw5Ip
+	 H9/W2O9AjL3kVuQOX5m1tR5PZ7oiKIUWNyqko0bBwICtPW6qMjNJOYb+AF2WmSDSQdHh9
+	 rKY6K3M9wLWGq6hmXzaaskWsry77T9GIdgHQA+AsxhEKFhPsssxhAMwlFM9wBCGseeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=1DoYybgq;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=EY1Lz4im;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Ma6ubo5l;
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C72606A336
-	for <fuse-devel@lists.linux.dev>; Mon, 30 Nov 2026 02:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C72606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D6A606A320
+	for <fuse-devel@lists.linux.dev>; Mon, 30 Nov 2026 07:00:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D6A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=1DoYybgq;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=EY1Lz4im
-DKIM-Signature: a=rsa-sha256; b=1DoYybgqPWyGJEgBcGDPDF5PwRyuuDzBpHxeFgGqAuuyD3rP3TVWJslLBF50kjKPUheZXK4wJ+xytxo7oUDMTDVzAsIAoRgk/adYpzGolf26dJTtCNnW3AxHWs9KkPJjNg5p2VpQEI9DSIxjIkZjkAL2RDdoMtaFLcmwe4vSxxovhFs0rpPfYq4hBlR3CWn43yAC1DR1c3a0sz9yYUmQk3dtuPN7OkBU6IrZcA1y0Y1e+9mHCq9fjK4ZyHleNbtiMe/03Hsbwn2/6Q+ttX8Zw5ZKxizXPqrMctT5XVC4sSygbeJywMJh2BaMAyNoi1F28hoBvCYb5k1cEf0vUDxUaQ==; s=purelymail3; d=atomlin.com; v=1; bh=vtsw4mJ/x965YgYMo3C7qZ7q5ei0iWWTlrjoR1T6naY=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=EY1Lz4imYM0cJUCA0cdxGngSysH9TNiyHda5eMO5Ot0cSMYJGW91jaM37MRJ8mJQ0k4FxBPPho1tpGdj7yyV0Vahco+sPHvz6inno9DhyVNlsJ+qrB6Aj43CoO7MXfn4MPxIBt27heIyklm/xZRyXjknEBVerDqwH0jm5zNg9mnyU6N7QMHI/2zdyLkKHtFXme8wi5Knp/IFyeRJBtvKskja8R21BGu5m9GFFqCIU2nr064wy9BCsC4JKojpj2n9PPCQAsyg0kynEpeKFRgWR6JHXTIYmLk82jmq0Bk0Xa5JQQyRYhXcnLXKtSYHI2Yara2eX91PfAGJJKDlAXiqMQ==; s=purelymail3; d=purelymail.com; v=1; bh=vtsw4mJ/x965YgYMo3C7qZ7q5ei0iWWTlrjoR1T6naY=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: fuse-devel@lists.linux.dev
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 187923064;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 02:52:17 +0000 (UTC)
-Date: Sun, 29 Nov 2026 21:52:16 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Frederic Weisbecker <frederic@kernel.org>
-Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org, bigeasy@linutronix.de, gmaglione@redhat.com, 
-	vgoyal@redhat.com, stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de, 
-	eperezma@redhat.com, tom.leiming@gmail.com, ionut.nechita@windriver.com, 
-	corbet@lwn.net, vincent.guittot@linaro.org, mingo@redhat.com, 
-	peterz@infradead.org, radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, 
-	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, 
-	nick.lange@gmail.com, marco.crivellari@suse.com, rishil1999@outlook.com, 
-	linux-doc@vger.kernel.org, linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
-Message-ID: <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <awykFNkhWy57QU3Y@pavilion.home>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Ma6ubo5l
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=R7ldHWrGxX0twi9wHdgUhSonXziSGMUWcod57Qi3Drs=;
+	b=Ma6ubo5ly2913LKd5W5Vx61zl36tvp9FVLMl/uRcGbRiGfQWES4oHF/V8VSFaaMRfaIvs6GhB
+	DSNsKKOFu2s+NU8L7GjTK5pFB0GaAHEqjxtqo/m4B9JpbvEzo7S/wr1Nahio9e5Zi81y85Wt2wo
+	AF3DFRo9KjV37K/ZZLZqut0=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jdFJ56Fs4z12LGG;
+	Mon, 30 Nov 2026 14:59:33 +0800 (CST)
+Received: from whupemk100004.china.huawei.com (unknown [7.152.185.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 28F4840575;
+	Mon, 30 Nov 2026 15:00:19 +0800 (CST)
+Received: from [10.173.98.163] (10.173.98.163) by
+ whupemk100004.china.huawei.com (7.152.185.74) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 30 Nov 2026 15:00:18 +0800
+Subject: Re: [PATCH] fuse: let memory-failure remove poisoned page-cache
+ folios
+To: Kurt Lin <lylin1023@gmail.com>, Andrew Morton <akpm@linux-foundation.org>
+CC: Naoya Horiguchi <nao.horiguchi@gmail.com>, <fuse-devel@lists.linux.dev>,
+	Miklos Szeredi <miklos@szeredi.hu>
+References: <82801b542ac4481a85ec2c869294ca28.1@linux-foundation.org>
+ <20261128183622.2993355-1-lylin1023@gmail.com>
+From: Miaohe Lin <linmiaohe@huawei.com>
+Message-ID: <98c1634a-5fa9-c1a9-628d-fc8f4d316eaa@huawei.com>
+Date: Mon, 30 Nov 2026 15:00:17 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
+ Thunderbird/78.6.0
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -71,124 +72,40 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <awykFNkhWy57QU3Y@pavilion.home>
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+In-Reply-To: <20261128183622.2993355-1-lylin1023@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemk100004.china.huawei.com (7.152.185.74)
 
-On Sun, Nov 29, 2026 at 11:15:48PM +0100, Frederic Weisbecker wrote:
-> Le Sat, Nov 28, 2026 at 11:54:24PM -0500, Aaron Tomlin a =C3=A9crit :
-> > Hi Thomas, Jens, Sebastian, Frederic,
-> >=20
-> > This is version 17 of the series enabling multiqueue devices and manage=
-d
-> > interrupts to adhere to CPU isolation constraints. The series has been
-> > rebased on v7.4-rc1-3893-g946d9ed1aa02.
-> >=20
-> > Background and Problem
-> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >=20
-> > Modern multiqueue storage controllers (e.g. NVMe devices) typically
-> > allocate one hardware queue and interrupt vector per possible CPU. When
-> > CPU isolation is requested via "isolcpus=3Dmanaged_irq", vector spreadi=
-ng in
-> > irq_create_affinity_masks() still distributes vectors across all possib=
-le
-> > CPUs, relying on irq_do_set_affinity() to strip isolated CPUs afterward=
-s.
-> > However, that filtering only works when a vector's affinity mask contai=
-ns
-> > both housekeeping and isolated CPUs. When per-CPU queues are allocated,
-> > isolated CPUs receive dedicated vectors whose masks contain no housekee=
-ping
-> > CPUs; irq_do_set_affinity() then falls back to the unfiltered mask, lea=
-ving
-> > completion interrupts for I/O submitted on isolated CPUs targeted direc=
-tly
-> > at those isolated cores.
-> >=20
-> > Proposed solution and architecture
-> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >=20
-> > Rather than introducing a separate "isolcpus=3D" sub-parameter as explo=
-red in
-> > earlier iterations, this series fixes "isolcpus=3Dmanaged_irq"
-> > (HK_TYPE_MANAGED_IRQ) directly in place across the CPU grouping library=
-,
-> > generic IRQ affinity allocator, block layer, and virtio-fs:
-> >=20
-> >         1.  Bounded topological CPU grouping
-> >=20
-> >             lib/group_cpus introduces group_mask_cpus_evenly(), a bound=
-ed
-> >             counterpart to group_cpus_evenly() that confines NUMA and C=
-PU
-> >             locality grouping strictly to a caller-supplied cpumask whi=
-le
-> >             preserving two-stage (present-first, non-present second)
-> >             spreading for CPU hotplug safety.
-> >=20
-> >         2.  Managed and reserved IRQ affinity confinement
-> >=20
-> >             The genirq/affinity subsystem queries
-> >             housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) directly and pass=
-es
-> >             it to group_mask_cpus_evenly(), restricting managed interru=
-pt
-> >             vector calculation and distribution exclusively to housekee=
-ping
-> >             CPUs. Unmanaged pre and post vectors (e.g. NVMe admin or de=
-vice
-> >             configuration queues) are also confined to housekeeping CPU=
-s by
-> >             default via irq_set_reserved_mask(), while remaining unmana=
-ged
-> >             so user space can adjust their affinity after probe.
-> >=20
-> >         3.  Block layer and virtio-fs queue mapping
-> >=20
-> >             Both blk-mq and virtio-fs bound their queue counts to the
-> >             HK_TYPE_MANAGED_IRQ housekeeping CPU mask and map housekeep=
-ing
-> >             CPUs to hardware/request queues first. Any remaining possib=
-le
-> >             CPUs (including isolated CPUs) are then distributed evenly
-> >             across the active housekeeping-backed queues, allowing task=
-s on
-> >             isolated CPUs to submit I/O while completion interrupts fir=
-e
-> >             exclusively on housekeeping cores.
-> >=20
-> >         4.  CPU hotplug protection
-> >=20
-> >             To prevent I/O stalls, the block layer rejects hotplug requ=
-ests
-> >             that attempt to offline the last online housekeeping CPU
-> >             serving a hardware context (hctx) while any isolated CPU ma=
-pped
-> >             to that hctx remains online (with system suspend and
-> >             hibernation exempted via cpuhp_tasks_frozen).
-> >=20
-> > Please let me know your thoughts.
->=20
-> I don't get all the details but I like the idea. Also I like that
-> this is enhancing managed_irq instead of introducing yet another flag.
->=20
-> Acked-by: Frederic Weisbecker <frederic@kernel.org>
->=20
-> Thanks!
+On 2026/11/29 2:36, Kurt Lin wrote:
+> On Fri, 27 Nov 2026 22:30:14 -0800, Andrew Morton wrote:
+>> Tested on x86_64 under QEMU with a minimal /dev/fuse server and simulated
+>> poison (MADV_HWPOISON), with and without the writeback cache and with
+>> FOPEN_NOFLUSH.  The memory-failure selftest then passes 40 of 40 runs on
+>> FUSE.  Not tested: virtiofs, DAX, a real memory error.
+> 
+> Tested on virtiofs, without DAX, in a virtme-ng guest, using the
+> memory-failure selftest's hard dirty_pagecache case (MADV_HWPOISON).
+> Both kernels are mm-new 87cdbd9bd631, one with only this patch
+> reverted, 21 runs each:
+> 
+>   kernel                     recovery action for dirty LRU page
+>   87cdbd9bd631 + revert      Failed (after "Failed to invalidate")
+>   87cdbd9bd631               Recovered
+> 
+> On ext4 both kernels report Recovered. With the patch, the
+> memory-failure selftest from mm-unstable also passes 50 of 50 runs
+> from virtiofs. DAX and a real memory error are still not tested.
+> 
+> Tested with the help of an AI coding assistant.
+> 
+> Tested-by: Kurt Lin <lylin1023@gmail.com>
 
-Hi Frederic,
+Thanks both. This patch looks good to me.
 
-Thank you.
+Reviewed-by: Miaohe Lin <linmiaohe@huawei.com>
 
-Please note that the next iteration will include a few localised
-corner-case fixes in blk-mq and genirq (i.e. patches 5, 6, 8, and 10)
-caught by Sashiko AI review, with no changes to the overall
-isolcpus=3Dmanaged_irq design.
-
-Kind regards,
---=20
-Aaron Tomlin
+Thanks.
+.
