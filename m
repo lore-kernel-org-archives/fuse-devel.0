@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027219;
-	b=vAf+skzYqc7fdqYH7awHphsjlHHNW64azxamZg2Q15sTKsfEkUkD913bkKn05poIifsz
-	 E82P3H9xJAa4VwbKzDOkivfqSl6Z2Trnv9LQkMkE4SHAJgvce2H6W6Gq7HalUL0vdPeuN
-	 vSBUuMEKsxIOb7VSAjngqLjnFsgt/zBXWS4dPi8Xwl4x97AQwZudoTsXH6vxK67jCbvNN
-	 bQfIFjbjr4sheKo+Wdghxjcc2o7c/etPG0MGCguyFGkrHyA9d+jPS9O4BqWAP+fj0agpt
-	 xAJyqv2XKwCQBEMG+RwI1C7oHmIJSppt/INicFfBSB2g1yu4kfIvh78w4VxdaIS2JlA==
+	t=1796027225;
+	b=YJ3/vfxO3kBSJ+SelptqoXYDItEHJ4bzfjLuXNZo0OQNBMTS00gm2t6DcIHJ57whjaNV
+	 U9131Fci8hNlRRfVsnb1ICUdMNrXtftsPA6+NXN6KE3MREInTyHThRNF8uUi9T3/VtOen
+	 uo59FW+hJvp3eDD8ywqmFjbjneT2/LijtZ83TePAs1UH1asNoAJY//U5I7R/Vk/xCnAdQ
+	 T6bpGEN0ZyBySBv7bH18Wl/lzRpYUurAYc0Jhl5/qBoL2GROXUwCoq/UGFuUvPVWFK95C
+	 80nvmj0w9Lcm+nrSMKXp92EkqbGH/LoRo2R38AV/nb5jY1VtmHJTr7GOWuNGGvJyEdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027225;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xNZ44ZPXdkwQ8xHbnjGYf7jhbaJ4uaEgaQHmUjSk00M=;
-	b=vqt1Nw3F1+7HJ/H70v9wvnRqCeZ3Dr3qdkuwqrwIUWFQ+oaBuzk74+xjytsZhSodHZtj
-	 TrG8dJSebpu+nHG+pv9nJxGsy6T0+rF9Kysm/wRsAzINTTBSlR+p7R7/EYzKxSHRSCCOO
-	 8x/zwPZ9w7cvPjq2XotXbbxVcGk+DGD7M6s1Lv8byLbiYkPUquwEoTdeA8FDNoWGNM2h0
-	 VWNr3HVohXJOkE7YlW6SqSkRGmuuAwGmZIYP3Wp1GCpWNdvZBXBqWIeuE2YHigAPqsWOm
-	 c0A8+VKAZS6u3QmYFXF55frwEQD9xhV1LECeUcb/VdZLe2HZnc+KEt3CyVcfEgwSnwA==
+	bh=dcicYtM4CXREuCjSkCy3tm2qMSQgS8afAavJazwGu+Q=;
+	b=HJDc5oood0S09VXIyYbCZaw8zu/J/IDfJsTRy30SJQ/wJ7O3+OoMF0jTg7rEAE3GKGvA
+	 oIF0erSmO9/m7sGMTi4IaUl95J3JvFlTWZl8BoN37CmK72LSheP924s0ngELtaFTZhcdM
+	 fI3rcXALMsaLrUU5bxryT3srvY+xolY2tTnRH1fUnWw+6Rr/3e3D20kUPZAIRiRpbiJwI
+	 dpwZklhxZ2rLo9XRuwfr1deDsL4Hij0WdgV8APUjd9NwhKRIHmstGSot66ldMzVgY3X0c
+	 neilGMUsVQzho0oeQcwPajAbvzn89flFbMOcakbFWn8A4WvmKsYxBOT2hXg1G/Asmkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=At2F3z97;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpT2fOok;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA5D606A320;
-	Mon, 30 Nov 2026 08:26:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E22DF606A31C;
+	Mon, 30 Nov 2026 08:27:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=At2F3z97
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2A051F00896;
-	Mon, 30 Nov 2026 08:26:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpT2fOok
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0544B1F000C1;
+	Mon, 30 Nov 2026 08:26:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796027218;
-	bh=xNZ44ZPXdkwQ8xHbnjGYf7jhbaJ4uaEgaQHmUjSk00M=;
+	s=k20260515; t=1796027224;
+	bh=dcicYtM4CXREuCjSkCy3tm2qMSQgS8afAavJazwGu+Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=At2F3z973VxUI6QxQFMoqXTi/eS3vytH1eEPlCB3qNl/KYvcM1DnS0B37wAvEbXvl
-	 d54w4MJRHGjvPwo/k1vl+YAvi3t3+wFBgVaWLCcDNRIPGoC55BrIQMZZyRsyfgA2qf
-	 KDdQPsrkzrvG9oi3HKluSvYfU3QNDOq398c7uQ9F5aTHO8kkN+O5w2w31WbmpDOGr7
-	 Pb2ml2lmdCZqLAlHcBCkeQ80q1aaRiRK4pXP9otloHnFnIId+ZNk51Fk75/imcbpYs
-	 oPzU98GBV6ySOUP4G5evIch1eK7ucXUHNSEe7jgtEVGkxcByE/dOKecNFintfxjumZ
-	 EV+dSsumKGbsA==
+	b=JpT2fOokwGzKC+vMwbSsengWLu+KrOdsatZo7niaBch3lmIZs5Q9FCKr1EQ9JAQNU
+	 JOTBd9AgigXKviwyrHUsD/3L3hXZuBs/JTLBD5b0bKaLzr9fW3A8yachrUfLokqxFp
+	 79Egzd1dWF/ObC3rg+To9ocSkCC18FQQbQ6x4F10dTAktwwEocrbV7Y142DmQQGK3K
+	 JocLy09TRCdqsZtzjuBeJNDhTANclTXe3/YO8C2QWaEk5zbUA5beqFj9RBTjhk25BW
+	 3zGPbbNq8kCo3PhLVwXMmnLP9X4bVNEYAJIflzhjSQEqaRvVVkAOfEon8avwowGdQG
+	 tTscjDybSqa7g==
 From: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
 To: linux-mtd@lists.infradead.org
 Cc: fuse-devel@lists.linux.dev,
@@ -54,9 +54,9 @@ Cc: fuse-devel@lists.linux.dev,
 	david.oberhollenzer@sigma-star.at,
 	upstream+linux@sigma-star.at,
 	Richard Weinberger <richard@nod.at>
-Subject: [PATCH 03/10] fuse: Add an interface for userspace backed devices
-Date: Mon, 30 Nov 2026 09:26:26 +0100
-Message-ID: <20261130082634.2750846-4-rw@kernel.org>
+Subject: [PATCH 04/10] fuse: Convert CUSE to the interface for userspace backed devices
+Date: Mon, 30 Nov 2026 09:26:27 +0100
+Message-ID: <20261130082634.2750846-5-rw@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130082634.2750846-1-rw@kernel.org>
 References: <20261130082634.2750846-1-rw@kernel.org>
@@ -73,245 +73,235 @@ Content-Transfer-Encoding: 8bit
 
 From: Richard Weinberger <richard@nod.at>
 
-CUSE embeds struct fuse_conn and struct fuse_mount and therefore has to
-live next to the FUSE core. A driver outside of fs/fuse/ shall not see
-these structures.
+CUSE embeds struct fuse_conn and struct fuse_mount in struct cuse_conn
+and sets up the connection, its channel and its device on its own.
+fuse_conn_new_dev() and fuse_conn_install_dev() do the very same.
 
-Add a small interface on top of the opaque struct fuse_conn:
+Use them, and fuse_conn_from_file(), fuse_conn_send_bg() and
+fuse_conn_abort() too. struct cuse_conn becomes the private data of the
+connection and is freed by the release callback.
 
-fuse_conn_new_dev() allocates a connection together with its dummy
-mount and its channel, and takes a release callback and a private
-pointer of the caller.
-fuse_conn_priv() returns that private pointer.
-fuse_conn_install_dev() attaches the connection to the just opened
-control device and makes it accept requests.
-fuse_conn_from_file() returns the connection of an open control device.
-fuse_conn_send() and fuse_conn_send_bg() send a request, like
-fuse_simple_request() and fuse_simple_background() do.
-fuse_conn_abort() aborts the connection.
+CUSE opens files on the dummy mount of its connection. Add
+fuse_conn_dev_mount() for that, it is not part of <net/fuse.h>.
 
 Signed-off-by: Richard Weinberger <richard@nod.at>
 ---
- fs/fuse/helper.c   | 161 ++++++++++++++++++++++++++++++++++++++++++++-
- include/net/fuse.h |  17 ++++-
- 2 files changed, 175 insertions(+), 3 deletions(-)
+ fs/fuse/cuse.c   | 56 ++++++++++++++++++++++--------------------------
+ fs/fuse/fuse_i.h |  3 +++
+ fs/fuse/helper.c | 10 +++++++++
+ 3 files changed, 39 insertions(+), 30 deletions(-)
 
-diff --git a/fs/fuse/helper.c b/fs/fuse/helper.c
-index 29db362d930c..5266c4e47eeb 100644
---- a/fs/fuse/helper.c
-+++ b/fs/fuse/helper.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * Helper functions used by CUSE and MUSE
-+ * Helper functions used by userspace backed devices like CUSE and MUSE
+diff --git a/fs/fuse/cuse.c b/fs/fuse/cuse.c
+index 73512b26da10..c77cc85513e0 100644
+--- a/fs/fuse/cuse.c
++++ b/fs/fuse/cuse.c
+@@ -13,7 +13,7 @@
   *
-  * Copyright (C) 2008-2009  SUSE Linux Products GmbH
-  * Copyright (C) 2008-2009  Tejun Heo <tj@kernel.org>
-@@ -11,9 +11,168 @@
+  * A CUSE instance involves the following objects.
+  *
+- * cuse_conn	: contains fuse_conn and serves as bonding structure
++ * cuse_conn	: private data of the fuse_conn, serves as bonding structure
+  * channel	: file handle connected to the userland CUSE server
+  * cdev		: the implemented character device
+  * dev		: generic device for cdev
+@@ -59,8 +59,7 @@
  
- #include <linux/export.h>
- #include <linux/printk.h>
-+#include <linux/slab.h>
- #include <linux/string.h>
+ struct cuse_conn {
+ 	struct list_head	list;	/* linked on cuse_conntbl */
+-	struct fuse_mount	fm;	/* Dummy mount referencing fc */
+-	struct fuse_conn	fc;	/* fuse connection */
++	struct fuse_conn	*fc;	/* fuse connection */
+ 	struct cdev		*cdev;	/* associated character device */
+ 	struct device		*dev;	/* device representing @cdev */
  
-+#include "dev.h"
- #include "fuse_i.h"
-+#include "fuse_dev_i.h"
-+
-+/*
-+ * A connection which does not belong to a filesystem but to a device which
-+ * is implemented by a userspace server. The device driver sees only an
-+ * opaque struct fuse_conn, see <net/fuse.h>.
-+ */
-+struct fuse_dev_conn {
-+	struct fuse_conn fc;
-+	struct fuse_mount fm;	/* Dummy mount referencing fc */
-+	void (*release)(void *priv);
-+	void *priv;
-+};
-+
-+static struct fuse_dev_conn *to_dev_conn(struct fuse_conn *fc)
-+{
-+	return container_of(fc, struct fuse_dev_conn, fc);
-+}
-+
-+static void fuse_dev_conn_release(struct fuse_conn *fc)
-+{
-+	struct fuse_dev_conn *dc = to_dev_conn(fc);
-+
-+	if (dc->release)
-+		dc->release(dc->priv);
-+	kfree(dc);
-+}
-+
-+/**
-+ * fuse_conn_new_dev - create a connection for a userspace backed device
-+ * @user_ns: user namespace of the connection
-+ * @release: called when the last reference to the connection is dropped,
-+ *	     can be NULL
-+ * @priv: private data of the caller, see fuse_conn_priv()
-+ *
-+ * The caller owns the returned reference and drops it with fuse_conn_put().
-+ * @release is called from an RCU callback. A module which passes one has to
-+ * call rcu_barrier() before it goes away.
-+ *
-+ * RETURNS:
-+ * The new connection or NULL if out of memory.
-+ */
-+struct fuse_conn *fuse_conn_new_dev(struct user_namespace *user_ns,
-+				    void (*release)(void *priv), void *priv)
-+{
-+	struct fuse_chan *fch __free(fuse_chan_free) = fuse_dev_chan_new();
-+	struct fuse_dev_conn *dc;
-+
-+	if (!fch)
-+		return NULL;
-+
-+	dc = kzalloc_obj(*dc);
-+	if (!dc)
-+		return NULL;
-+
-+	fuse_conn_init(&dc->fc, &dc->fm, user_ns, no_free_ptr(fch));
-+	dc->fc.release = fuse_dev_conn_release;
-+	dc->release = release;
-+	dc->priv = priv;
-+
-+	return &dc->fc;
-+}
-+EXPORT_SYMBOL_GPL(fuse_conn_new_dev);
-+
-+/**
-+ * fuse_conn_priv - private data of a connection
-+ * @fc: connection created by fuse_conn_new_dev()
-+ *
-+ * RETURNS:
-+ * The @priv pointer passed to fuse_conn_new_dev().
-+ */
-+void *fuse_conn_priv(struct fuse_conn *fc)
-+{
-+	return to_dev_conn(fc)->priv;
-+}
-+EXPORT_SYMBOL_GPL(fuse_conn_priv);
-+
-+/**
-+ * fuse_conn_install_dev - attach a connection to its control device
-+ * @fc: connection created by fuse_conn_new_dev()
-+ *
-+ * To be called from the open method of the control device. On success the
-+ * connection accepts requests. Store the result in file->private_data,
-+ * fuse_dev_operations and fuse_dev_release() take it from there. If open
-+ * fails later, drop it with fuse_dev_put().
-+ *
-+ * RETURNS:
-+ * The FUSE device or NULL if out of memory.
-+ */
-+struct fuse_dev *fuse_conn_install_dev(struct fuse_conn *fc)
-+{
-+	struct fuse_dev *fud;
-+
-+	fud = fuse_dev_alloc_install(fc->chan);
-+	if (!fud)
-+		return NULL;
-+
-+	/* Pairs with smp_load_acquire() readers of fch->initialized */
-+	smp_store_release(&fc->chan->initialized, 1);
-+
-+	return fud;
-+}
-+EXPORT_SYMBOL_GPL(fuse_conn_install_dev);
-+
-+/**
-+ * fuse_conn_from_file - connection of an open control device
-+ * @file: file with the result of fuse_conn_install_dev() as private data
-+ *
-+ * RETURNS:
-+ * The connection, valid until fuse_dev_release() got called for @file.
-+ */
-+struct fuse_conn *fuse_conn_from_file(struct file *file)
-+{
-+	return fuse_dev_chan_get(fuse_file_to_fud(file))->conn;
-+}
-+EXPORT_SYMBOL_GPL(fuse_conn_from_file);
-+
-+/**
-+ * fuse_conn_send - send a request and wait for the reply
-+ * @fc: connection created by fuse_conn_new_dev()
-+ * @args: the request
-+ *
-+ * RETURNS:
-+ * A negative error code if the request failed. Otherwise 0, or the size of
-+ * the last output argument if @args->out_argvar is set.
-+ */
-+ssize_t fuse_conn_send(struct fuse_conn *fc, struct fuse_args *args)
-+{
-+	return fuse_simple_request(&to_dev_conn(fc)->fm, args);
-+}
-+EXPORT_SYMBOL_GPL(fuse_conn_send);
-+
-+/**
-+ * fuse_conn_send_bg - send a request without waiting for the reply
-+ * @fc: connection created by fuse_conn_new_dev()
-+ * @args: the request, @args->end is called when it is done
-+ * @gfp_flags: allocation flags
-+ *
-+ * RETURNS:
-+ * 0 if the request got queued, -errno otherwise.
-+ */
-+int fuse_conn_send_bg(struct fuse_conn *fc, struct fuse_args *args,
-+		      gfp_t gfp_flags)
-+{
-+	return fuse_simple_background(&to_dev_conn(fc)->fm, args, gfp_flags);
-+}
-+EXPORT_SYMBOL_GPL(fuse_conn_send_bg);
-+
-+/**
-+ * fuse_conn_abort - abort all requests and refuse new ones
-+ * @fc: connection created by fuse_conn_new_dev()
-+ */
-+void fuse_conn_abort(struct fuse_conn *fc)
-+{
-+	fuse_chan_abort(fc->chan, false);
-+}
-+EXPORT_SYMBOL_GPL(fuse_conn_abort);
+@@ -74,7 +73,7 @@ static struct class *cuse_class;
+ 
+ static struct cuse_conn *fc_to_cc(struct fuse_conn *fc)
+ {
+-	return container_of(fc, struct cuse_conn, fc);
++	return fuse_conn_priv(fc);
+ }
+ 
+ static struct list_head *cuse_conntbl_head(dev_t devt)
+@@ -123,7 +122,7 @@ static int cuse_open(struct inode *inode, struct file *file)
+ 	mutex_lock(&cuse_lock);
+ 	list_for_each_entry(pos, cuse_conntbl_head(devt), list)
+ 		if (pos->dev->devt == devt) {
+-			fuse_conn_get(&pos->fc);
++			fuse_conn_get(pos->fc);
+ 			cc = pos;
+ 			break;
+ 		}
+@@ -137,9 +136,9 @@ static int cuse_open(struct inode *inode, struct file *file)
+ 	 * Generic permission check is already done against the chrdev
+ 	 * file, proceed to open.
+ 	 */
+-	rc = fuse_do_open(&cc->fm, 0, file, 0);
++	rc = fuse_do_open(fuse_conn_dev_mount(cc->fc), 0, file, 0);
+ 	if (rc)
+-		fuse_conn_put(&cc->fc);
++		fuse_conn_put(cc->fc);
+ 	return rc;
+ }
+ 
+@@ -370,7 +369,7 @@ static void cuse_process_init_reply(struct fuse_args *args, int error)
+ err_region:
+ 	unregister_chrdev_region(devt, 1);
+ err:
+-	fuse_chan_abort(fc->chan, false);
++	fuse_conn_abort(fc);
+ 	goto out;
+ }
+ 
+@@ -378,7 +377,6 @@ static int cuse_send_init(struct cuse_conn *cc)
+ {
+ 	int rc;
+ 	struct folio *folio;
+-	struct fuse_mount *fm = &cc->fm;
+ 	struct cuse_init_args *ia;
+ 	struct fuse_args_pages *ap;
+ 
+@@ -413,10 +411,10 @@ static int cuse_send_init(struct cuse_conn *cc)
+ 	ap->descs = &ia->desc;
+ 	ia->folio = folio;
+ 	ia->desc.length = ap->args.out_args[1].size;
+-	ia->fc = &cc->fc;
++	ia->fc = cc->fc;
+ 	ap->args.end = cuse_process_init_reply;
+ 
+-	rc = fuse_simple_background(fm, &ap->args, GFP_KERNEL);
++	rc = fuse_conn_send_bg(cc->fc, &ap->args, GFP_KERNEL);
+ 	if (rc) {
+ 		kfree(ia);
+ err_free_folio:
+@@ -426,9 +424,9 @@ static int cuse_send_init(struct cuse_conn *cc)
+ 	return rc;
+ }
+ 
+-static void cuse_fc_release(struct fuse_conn *fc)
++static void cuse_conn_release(void *priv)
+ {
+-	kfree(fc_to_cc(fc));
++	kfree(priv);
+ }
  
  /**
-  * fuse_kv_parse_one - parse one key=value pair
-diff --git a/include/net/fuse.h b/include/net/fuse.h
-index 206193f4653a..30155f2ed17c 100644
---- a/include/net/fuse.h
-+++ b/include/net/fuse.h
-@@ -3,7 +3,10 @@
-  * FUSE transport interface for users outside of fs/fuse/.
-  *
-  * This is the bare minimum a driver needs to implement a device which is
-- * backed by a userspace server.
-+ * backed by a userspace server, like MUSE does for MTD. Such a driver owns a
-+ * control device (a clone of fuse_dev_operations). Every open of it creates
-+ * a FUSE connection the driver uses to send requests to the server which
-+ * opened the control device.
-  */
+@@ -450,32 +448,31 @@ static int cuse_channel_open(struct inode *inode, struct file *file)
+ {
+ 	struct fuse_dev *fud;
+ 	struct cuse_conn *cc;
+-	struct fuse_chan *fch __free(fuse_chan_free) = fuse_dev_chan_new();
+ 	int rc;
  
- #ifndef _NET_FUSE_H
-@@ -79,7 +82,17 @@ struct fuse_conn *fuse_conn_get(struct fuse_conn *fc);
-  */
- void fuse_conn_put(struct fuse_conn *fc);
+-	if (!fch)
+-		return -ENOMEM;
+-
+ 	/* set up cuse_conn */
+ 	cc = kzalloc_obj(*cc);
+ 	if (!cc)
+ 		return -ENOMEM;
  
--/* Helpers for userspace backed devices, see fs/fuse/helper.c */
-+/* Connections of userspace backed devices, see fs/fuse/helper.c */
-+struct fuse_conn *fuse_conn_new_dev(struct user_namespace *user_ns,
-+				    void (*release)(void *priv), void *priv);
-+void *fuse_conn_priv(struct fuse_conn *fc);
-+struct fuse_dev *fuse_conn_install_dev(struct fuse_conn *fc);
-+struct fuse_conn *fuse_conn_from_file(struct file *file);
-+ssize_t fuse_conn_send(struct fuse_conn *fc, struct fuse_args *args);
-+int fuse_conn_send_bg(struct fuse_conn *fc, struct fuse_args *args,
-+		      gfp_t gfp_flags);
-+void fuse_conn_abort(struct fuse_conn *fc);
++	INIT_LIST_HEAD(&cc->list);
 +
- int fuse_kv_parse_one(char **pp, char *end, char **keyp, char **valp);
+ 	/*
+ 	 * Limit the cuse channel to requests that can
+ 	 * be represented in file->f_cred->user_ns.
+ 	 */
+-	fuse_conn_init(&cc->fc, &cc->fm, file->f_cred->user_ns, no_free_ptr(fch));
+-	cc->fc.release = cuse_fc_release;
+-	fud = fuse_dev_alloc_install(cc->fc.chan);
+-	fuse_conn_put(&cc->fc);
+-	if (!fud)
++	cc->fc = fuse_conn_new_dev(file->f_cred->user_ns, cuse_conn_release, cc);
++	if (!cc->fc) {
++		kfree(cc);
+ 		return -ENOMEM;
++	}
  
- #endif /* _NET_FUSE_H */
+-	INIT_LIST_HEAD(&cc->list);
++	/* From now on the channel holds the connection, and with it cc */
++	fud = fuse_conn_install_dev(cc->fc);
++	fuse_conn_put(cc->fc);
++	if (!fud)
++		return -ENOMEM;
+ 
+-	/* Pairs with smp_load_acquire() readers of fch->initialized */
+-	smp_store_release(&cc->fc.chan->initialized, 1);
+ 	rc = cuse_send_init(cc);
+ 	if (rc) {
+ 		fuse_dev_put(fud);
+@@ -499,8 +496,7 @@ static int cuse_channel_open(struct inode *inode, struct file *file)
+  */
+ static int cuse_channel_release(struct inode *inode, struct file *file)
+ {
+-	struct fuse_dev *fud = __fuse_get_dev(file);
+-	struct cuse_conn *cc = fc_to_cc(fud->chan->conn);
++	struct cuse_conn *cc = fc_to_cc(fuse_conn_from_file(file));
+ 
+ 	/* remove from the conntbl, no more access from this point on */
+ 	mutex_lock(&cuse_lock);
+@@ -532,7 +528,7 @@ static ssize_t cuse_class_waiting_show(struct device *dev,
+ {
+ 	struct cuse_conn *cc = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%d\n", atomic_read(&cc->fc.chan->num_waiting));
++	return sprintf(buf, "%d\n", atomic_read(&cc->fc->chan->num_waiting));
+ }
+ static DEVICE_ATTR(waiting, 0400, cuse_class_waiting_show, NULL);
+ 
+@@ -542,7 +538,7 @@ static ssize_t cuse_class_abort_store(struct device *dev,
+ {
+ 	struct cuse_conn *cc = dev_get_drvdata(dev);
+ 
+-	fuse_chan_abort(cc->fc.chan, false);
++	fuse_conn_abort(cc->fc);
+ 	return count;
+ }
+ static DEVICE_ATTR(abort, 0200, NULL, cuse_class_abort_store);
+@@ -600,7 +596,7 @@ static void __exit cuse_exit(void)
+ 	class_destroy(cuse_class);
+ 	/*
+ 	 * Wait for pending call_rcu() callbacks that call back into
+-	 * this module via fc->release (cuse_fc_release).
++	 * this module (cuse_conn_release).
+ 	 */
+ 	rcu_barrier();
+ }
+diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+index 8bceab59c1ca..a90ac46f1837 100644
+--- a/fs/fuse/fuse_i.h
++++ b/fs/fuse/fuse_i.h
+@@ -1117,6 +1117,9 @@ void fuse_dentry_set_epoch(struct dentry *dentry, u64 epoch);
+ void fuse_conn_init(struct fuse_conn *fc, struct fuse_mount *fm,
+ 		    struct user_namespace *user_ns, struct fuse_chan *fch);
+ 
++/* The dummy mount of a connection made by fuse_conn_new_dev() */
++struct fuse_mount *fuse_conn_dev_mount(struct fuse_conn *fc);
++
+ int fuse_send_init(struct fuse_mount *fm);
+ 
+ /**
+diff --git a/fs/fuse/helper.c b/fs/fuse/helper.c
+index 5266c4e47eeb..1e389b4f5df9 100644
+--- a/fs/fuse/helper.c
++++ b/fs/fuse/helper.c
+@@ -93,6 +93,16 @@ void *fuse_conn_priv(struct fuse_conn *fc)
+ }
+ EXPORT_SYMBOL_GPL(fuse_conn_priv);
+ 
++/*
++ * For CUSE, which opens files on the dummy mount of its connection. Not part
++ * of the interface for users outside of fs/fuse/.
++ */
++struct fuse_mount *fuse_conn_dev_mount(struct fuse_conn *fc)
++{
++	return &to_dev_conn(fc)->fm;
++}
++EXPORT_SYMBOL_GPL(fuse_conn_dev_mount);
++
+ /**
+  * fuse_conn_install_dev - attach a connection to its control device
+  * @fc: connection created by fuse_conn_new_dev()
 -- 
 2.55.0
 
