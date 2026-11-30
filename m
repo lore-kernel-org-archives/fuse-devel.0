@@ -1,68 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022023;
-	b=WMvQL3kSi5Z5Jk3sHDJcrQbidE557QnbIRFvzpnHUuuNndVILPpvHS/j4R0y99Ajtf8e
-	 dDDzmfqQJtEHN7wGzvladOVr8kB1RwD3B21ru3VV5o7Iqw5gBSoEAUZkwNY1fVZsw70Nf
-	 9gvDbVPyz+2Gj4jslipje87m4+pWerYc6Eaxk5qXV98DJaUy2FJPLrONdPPVP/Or8zhp6
-	 uoa27VihEBY/HThlVzsLIfGZ8NHga7iH1wgfbeOgvJYXTqw+OxGboS9zw+zK5DW7l1mgP
-	 BklrBrVB/1Ll0//EynetfnMYsPxLFGfQ5PAyR9StbiUlcP+tqzL8uyabvZE+iq64d2g==
+	t=1796027204;
+	b=a2sau6PeXHDOjbeuP6AYe1yhDDHDZTteB7kZSyTqk4Y44YSlDDdOjSwzNg9iyykvhGva
+	 2y9fEsUG72t26SkMSsPvstWPH8Z06qtHJe+OAQaoMiANzn4jnY20wCuq6/NAcpCRqcirq
+	 RIw4Xp4Nd7tXb+NIDVcRakIW3k0k2xftI4k6FOGmlnPk7L+Vv8bZrZE5fGKBj6klpM02m
+	 zjl8i4GPT8292FqTmmoyN4AU9tHYBp0gpzeL0jV2uObd+1gt/obMCRopW7NgjDZVsWIaZ
+	 4YExeXiiStEXPzfMj4Fev9If4jCLWEe8juNRM6Eyr3hjdazsLsNI+UafIk13Y9EN2PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022023;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:CC:
-	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
-	 Content-Type:Content-Language:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=R7ldHWrGxX0twi9wHdgUhSonXziSGMUWcod57Qi3Drs=;
-	b=QcJ+N2fWSpiYd89qh+4s2T6kXGNX9SKYPjaeaLWLcBkbRRu+Ux1ywTpKPZ3rwzBPIrea
-	 SMVW82aJD6ZSxItcy01M/e3dmDrg4vk8UYa9f7wJXDue1qpJnQo336D9uyvecQMNiTuw6
-	 CkXPWLTjblKZzG1FKvDAxlZRPlh3jwm978P/nofjcqEzqvnVduH4C7rCYdexDxt1tw5Ip
-	 H9/W2O9AjL3kVuQOX5m1tR5PZ7oiKIUWNyqko0bBwICtPW6qMjNJOYb+AF2WmSDSQdHh9
-	 rKY6K3M9wLWGq6hmXzaaskWsry77T9GIdgHQA+AsxhEKFhPsssxhAMwlFM9wBCGseeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027204;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MDh1Q5cyXLE1/410czpFSb71Y1aaHCuvP33YxBs59lU=;
+	b=FZ2B1FOg0pi9EVz6POkJqVwFgjMP2mqVVWzmIReH7+SE4pbIO9RxHRCScaQsyySDoejC
+	 itnRGOR4j9Tb5FefkU0OrFigQbrHc9x0GY2WU3TYXZsdQ/rwxQpLBdRN4Lkd1uLo/0e2c
+	 epm0jGJWSs9Z9YEwt+pJP50R4IqqLa+N1ZcJ5OZq6SWJXnBD3Vb1K99+u4V0+nF3OPBDR
+	 z4/WfBZEtzP6FSsZnH+6aimbrDMtGtOqhboDrCYRBxIB7UT/epvblmm8MM8n1I5OaNKoI
+	 6xFhMebJ1bfXm3br79lBpo6T/DjOkCFTWkdGVzx6aM5emZ2XkeIffFnRKPOI+uF+1bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Ma6ubo5l;
-	arc=none smtp.remote-ip=113.46.200.220
-Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLHTXZdW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D6A606A320
-	for <fuse-devel@lists.linux.dev>; Mon, 30 Nov 2026 07:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D6A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF925606A31C;
+	Mon, 30 Nov 2026 08:26:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Ma6ubo5l
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=R7ldHWrGxX0twi9wHdgUhSonXziSGMUWcod57Qi3Drs=;
-	b=Ma6ubo5ly2913LKd5W5Vx61zl36tvp9FVLMl/uRcGbRiGfQWES4oHF/V8VSFaaMRfaIvs6GhB
-	DSNsKKOFu2s+NU8L7GjTK5pFB0GaAHEqjxtqo/m4B9JpbvEzo7S/wr1Nahio9e5Zi81y85Wt2wo
-	AF3DFRo9KjV37K/ZZLZqut0=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jdFJ56Fs4z12LGG;
-	Mon, 30 Nov 2026 14:59:33 +0800 (CST)
-Received: from whupemk100004.china.huawei.com (unknown [7.152.185.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 28F4840575;
-	Mon, 30 Nov 2026 15:00:19 +0800 (CST)
-Received: from [10.173.98.163] (10.173.98.163) by
- whupemk100004.china.huawei.com (7.152.185.74) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 15:00:18 +0800
-Subject: Re: [PATCH] fuse: let memory-failure remove poisoned page-cache
- folios
-To: Kurt Lin <lylin1023@gmail.com>, Andrew Morton <akpm@linux-foundation.org>
-CC: Naoya Horiguchi <nao.horiguchi@gmail.com>, <fuse-devel@lists.linux.dev>,
-	Miklos Szeredi <miklos@szeredi.hu>
-References: <82801b542ac4481a85ec2c869294ca28.1@linux-foundation.org>
- <20261128183622.2993355-1-lylin1023@gmail.com>
-From: Miaohe Lin <linmiaohe@huawei.com>
-Message-ID: <98c1634a-5fa9-c1a9-628d-fc8f4d316eaa@huawei.com>
-Date: Mon, 30 Nov 2026 15:00:17 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
- Thunderbird/78.6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLHTXZdW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83EFD1F00896;
+	Mon, 30 Nov 2026 08:26:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796027203;
+	bh=MDh1Q5cyXLE1/410czpFSb71Y1aaHCuvP33YxBs59lU=;
+	h=From:To:Cc:Subject:Date;
+	b=ZLHTXZdWuhnqThnGm7ghpCrHx8MIuRCH6r3OwaCJXlqnUQxl0LmpUVhQOnR+it8XY
+	 j7/e/xuHOFARZmvmjL1cz3o3JVRPy2jzY7ASvo3dpUXKDtBaLFLzWEEmDLLcdUCFjn
+	 gT5Tw08l9/NUVAGQwDHBnutYL6oq2XAIiDsOVtIDAxAtdS2EAEk8j7SpvAI/mdmLBi
+	 bez6Cxb5/NygGP2BUhYqNxlu0jMUh4yt50Lu+u0o6zoFPxAXAhO7el3MGRe56PvDI7
+	 wLaFFNrowGStnPCIFRAZPQz8GYuGwQnkvZ64Kg3NHqFNI6OB0avGkOvME+xhN8OExl
+	 LoWPn0GJZepuw==
+From: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
+To: linux-mtd@lists.infradead.org
+Cc: fuse-devel@lists.linux.dev,
+	netdev@vger.kernel.org,
+	horms@kernel.org,
+	pabeni@redhat.com,
+	kuba@kernel.org,
+	edumazet@google.com,
+	davem@davemloft.net,
+	miklos@szeredi.hu,
+	vigneshr@ti.com,
+	miquel.raynal@bootlin.com,
+	david.oberhollenzer@sigma-star.at,
+	upstream+linux@sigma-star.at,
+	Richard Weinberger <richard@nod.at>
+Subject: [PATCH 0/10] MUSE: Userspace backed MTD v4
+Date: Mon, 30 Nov 2026 09:26:23 +0100
+Message-ID: <20261130082634.2750846-1-rw@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -72,40 +67,113 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261128183622.2993355-1-lylin1023@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemk100004.china.huawei.com (7.152.185.74)
+Content-Transfer-Encoding: 8bit
 
-On 2026/11/29 2:36, Kurt Lin wrote:
-> On Fri, 27 Nov 2026 22:30:14 -0800, Andrew Morton wrote:
->> Tested on x86_64 under QEMU with a minimal /dev/fuse server and simulated
->> poison (MADV_HWPOISON), with and without the writeback cache and with
->> FOPEN_NOFLUSH.  The memory-failure selftest then passes 40 of 40 runs on
->> FUSE.  Not tested: virtiofs, DAX, a real memory error.
-> 
-> Tested on virtiofs, without DAX, in a virtme-ng guest, using the
-> memory-failure selftest's hard dirty_pagecache case (MADV_HWPOISON).
-> Both kernels are mm-new 87cdbd9bd631, one with only this patch
-> reverted, 21 runs each:
-> 
->   kernel                     recovery action for dirty LRU page
->   87cdbd9bd631 + revert      Failed (after "Failed to invalidate")
->   87cdbd9bd631               Recovered
-> 
-> On ext4 both kernels report Recovered. With the patch, the
-> memory-failure selftest from mm-unstable also passes 50 of 50 runs
-> from virtiofs. DAX and a real memory error are still not tested.
-> 
-> Tested with the help of an AI coding assistant.
-> 
-> Tested-by: Kurt Lin <lylin1023@gmail.com>
+From: Richard Weinberger <richard@nod.at>
 
-Thanks both. This patch looks good to me.
+After a long hiatus I finally found some time to work on MUSE again.
 
-Reviewed-by: Miaohe Lin <linmiaohe@huawei.com>
+Rationale:
+----------
 
-Thanks.
-.
+A common task when working with flash devices is emulating them, to run
+tests or to inspect dumps from real hardware. The MTD subsystem has plenty
+of emulators for that: mtdram, block2mtd, nandsim.
+
+Each of them implements an ad-hoc MTD and has various drawbacks.
+Over the last years some developers tried to extend them, but these attempts
+were often rejected because they just added more ad-hoc features instead of
+addressing the overall problems.
+
+MUSE is a novel approach to address the need for advanced MTD emulators.
+Advanced means in this context: supporting different (vendor specific) image
+formats, different ways of fault injection (fuzzing), and recording and
+replaying IO to emulate power cuts.
+
+The core goal of MUSE is to have the complexity on the userspace side and
+only a small MTD driver in kernelspace.
+While playing with different approaches I realized that FUSE offers everything
+we need. So MUSE is a little like CUSE, except that it does not implement a
+bare character device but an MTD.
+
+Users of MUSE:
+--------------
+
+mtdsim[0] is a MUSE based MTD simulator written in Rust I'm currently working
+on. So far it can simulate NOR, RAM and NAND style flashes. It can operate in
+memory and read/write nanddump style images. It also supports injecting
+bit-flips, and recording and replaying IO for deterministic power-cut testing
+of the users on top of the MTD.
+
+[0]: https://git.infradead.org/users/rw/mtdsim.git
+
+Changelog:
+----------
+
+Changes since v3:
+- Moved MUSE driver to drivers/mtd/
+- Moved transport related FUSE header defines to include/net/fuse.h,
+  including CUSE specific adoptions.
+- Many minor bug fixes
+- Support for in- and out-band within the same MTD operation
+- Code rebased to 7.4-rc4
+
+Changes since v2 (RFC):
+- OOB support
+- MUSE_READ/WRITE opcodes are no longer a min IO MTD unit
+- MTD partitions support via mtdparts string
+- More code cleanup
+- Code rebased to 5.11-rc4
+
+Changes since v1 (RFC):
+- Rewrote IO path, fuse_direct_io() is no longer used.
+  Instead of cheating fuse_direct_io() use custom ops to implement
+  reading and writing. That way MUSE no longer needs a dummy file object
+  nor a fuse file object.
+  In MTD all IO is synchronous and operations on kernel buffers, this
+  makes IO processing simple for MUSE.
+- Support for bad blocks.
+- No more (ab)use of FUSE ops such as FUSE_FSYNC.
+- Major code cleanup.
+
+This series can also be found at:
+git://git.kernel.org/pub/scm/linux/kernel/git/rw/misc.git muse_v4
+
+Richard Weinberger (10):
+  fuse: Share cuse_parse_one() as fuse_kv_parse_one()
+  fuse: Add a public header for users outside of fs/fuse/
+  fuse: Add an interface for userspace backed devices
+  fuse: Convert CUSE to the interface for userspace backed devices
+  fuse: Allow three output arguments per request
+  fuse: Add MUSE specific defines to FUSE interface
+  mtd: Add MTD_MUSE flag
+  mtd: Allow passing a custom mtdparts string to the cmdline parser
+  mtd: Implement MUSE - MTD in userspace
+  MAINTAINERS: Add entry for MUSE
+
+ Documentation/ABI/testing/sysfs-class-mtd |   8 +
+ MAINTAINERS                               |   8 +
+ drivers/mtd/Kconfig                       |  15 +
+ drivers/mtd/Makefile                      |   1 +
+ drivers/mtd/muse.c                        | 995 ++++++++++++++++++++++
+ drivers/mtd/parsers/cmdlinepart.c         |  99 ++-
+ fs/fuse/Kconfig                           |   4 +
+ fs/fuse/Makefile                          |   1 +
+ fs/fuse/args.h                            |  44 +-
+ fs/fuse/cuse.c                            | 114 +--
+ fs/fuse/dev.h                             |  12 +-
+ fs/fuse/fuse_dev_i.h                      |   3 +-
+ fs/fuse/fuse_i.h                          |   8 +-
+ fs/fuse/helper.c                          | 242 ++++++
+ include/linux/mtd/partitions.h            |   2 +
+ include/net/fuse.h                        |  98 +++
+ include/uapi/linux/fuse.h                 | 249 +++++-
+ include/uapi/mtd/mtd-abi.h                |   1 +
+ 18 files changed, 1736 insertions(+), 168 deletions(-)
+ create mode 100644 drivers/mtd/muse.c
+ create mode 100644 fs/fuse/helper.c
+ create mode 100644 include/net/fuse.h
+
+-- 
+2.55.0
+
