@@ -1,100 +1,103 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796122742;
-	b=2cKeogh3zB3xnUa1pQrq/6TnBJay/YSnTi0OiKjk/sORs+Z4n2RE8/VfEwry+l1wOGVz
-	 8qaPt6OrbTruIq6SvCl9Hh9Mv2KXNuWvBqz6gCD7IaseWhoXbdNIAl+BTtt6jKvOuH6n0
-	 7QJIkFlYlL4jiOz8JXF+2VLDkGX6iE26CpiKZkiLBogUYzUjfUhezKKUYIm1AXsynsQHJ
-	 JQ6MrKck3rV0xO8cF0Zl3S5OPchbQ/GN5mSVojoRmdqbJSmCp+vMLxtrP+IHzUa8pAjwP
-	 rNTCd9UAQT6HVlfz4Dry55zG0HjTmGUpmaDkdS4rzHCzusE9JeTiM1WjanTDFVsWzxA==
+	b=vxQAtU7E3koiA7L1g9kYnIkpwsnWm6KMxbqmTkxHa6ER+R9Pno9gQecrhCwNL99il/ux
+	 m1IUrLZQcVsN7d1NCEA0mVLj6/barN3TBnaki5f1rhUreKMw63+A7QegAypmKjtwMUimZ
+	 DJ6SAx9ApxWAMXPuk8TQTSvcWm1kfEhhyuNVU+PuAzVuuG3CSlrC8tNeDtlCeXKgaYMWC
+	 zxepH4/H4QDXnpaFmzgTuRrrLRJkIbyYZQJngpKUCJWohnw/VRYI1SBG3FyIBmc+rSBSb
+	 ee0pifGzBdiFCqv/IvxwDYrH4uTGrBD8EXs8A1c3Gqsdc1okrddCCRbaBdisG6nQnHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796122742;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
 	 Content-Transfer-Encoding:content-type;
-	bh=TDy8Tc7Iea+fEMov5PKxcIRAqUaHvg+tY+kOpYhBUi4=;
-	b=A1xRZqhQy3Mdgi3pO+Ed4QqpzuOs1F1MtuBLFRdOVQSL0GUsJAUADJOm74CKO1Eqd+AT
-	 BkDSocO/F0idWYZNZEcuCfuOVSbORe0Uz6TFZMcKQvVLYipvKSjZLDVl4+Nv4eU4Hg8kI
-	 wO/JwQ++6GfmOsoxY1zhyxCjPN3BcLywCYKhy8yHqWeoGspuWmpi5ccgEabxGpnrAWpK5
-	 vWjgLVTFLek8F9yc1ITb95bwnQvY/to/XbU+L/7kY5ERrs21g2qF4JF+YDcTxDdUCbE24
-	 tpJfumE+00MhmYN5lw1n8zbvo8zsqkMk3upBvMAQN0sSYo5wjduq0yp7mJprYWD4C0Q==
+	bh=QPkCXrHQqhLctzYuZ5CZ8c++vXOJ2VKSO1qdrC8W89U=;
+	b=DTF+FDGUmg32+uo61AdKlflBUUwqAe7U8TAt+qqUZfpAuIjRaio/zz7RNiogGtR+OPwJ
+	 voFpl2bqfgUJONto0O2QfUpnFRVff5DL2c13E6wLpX+yv9Kkys+4wU7ao9D2Qe1bqyvmm
+	 hwsTz3cZbcmXRVdZf1HXhcJrs33B6A2gY7a23dWWqJ0ooq5crKS2iFdCqjcPrwSPSHBv+
+	 LXstjurk7O/THwAcaNHQD+P2MQbI3zSoLYYiyJ+1fXmFBCxHJErBc6nDeU6zs95XWV7C0
+	 ha0d4qjzCEUctOeM8Ix2Glb4bmzAb/71pPhfBZEoQg47JjuEOnV16g12GelqZHrjONQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ij+zbwYR;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Rcypxoks;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 992D3606A320
-	for <fuse-devel@lists.linux.dev>; Tue,  1 Dec 2026 10:59:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 992D3606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6FB606A320
+	for <fuse-devel@lists.linux.dev>; Tue,  1 Dec 2026 10:59:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D6FB606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ij+zbwYR
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Rcypxoks
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796122741;
+	s=mimecast20190719; t=1796122742;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=TDy8Tc7Iea+fEMov5PKxcIRAqUaHvg+tY+kOpYhBUi4=;
-	b=Ij+zbwYRm707z+zLepNcOxPYRYdIJ5NegRhXiv+N6taoXA3yoE9aqOhsRz5kXRAHkByWQP
-	8CUaS2pkFxMh8sEb4tUTQM4xdpR+Aiu0S2wIg4zyjSnQ0WAsNEdXwm36BLTkM9RNm0CP2n
-	Sgjd0N1yaKsmKAFBfN76/fOi1XTn3uM=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QPkCXrHQqhLctzYuZ5CZ8c++vXOJ2VKSO1qdrC8W89U=;
+	b=RcypxoksLZ4/Vcso5NgoRA/JUVAR3pUtBEJaX+8COoaI9Gyvj8FMl9bbXdtwl03i9VRwrX
+	ytlYFCLEgmPwh/qZ3fnUUN66dKDoOf0xn4Ro+mvnuFby/0CIHF8Vzd/dVDevOOwx1cAAS8
+	VvT1bx8Lm/RJgCtaU/eqWhh7KRtPsGY=
 X-MC-Rep: binary re single
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-691-bn0Klo0pNmS_PPBooZPuhg-1; Tue, 1 Dec 2026 10:58:58 +0000
-X-MC-Unique: bn0Klo0pNmS_PPBooZPuhg-1
-X-Mimecast-MFC-AGG-ID: bn0Klo0pNmS_PPBooZPuhg_1796122738
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-49090fde23aso6783547f8f.2
-        for <fuse-devel@lists.linux.dev>; Tue, 01 Dec 2026 02:58:58 -0800 (PST)
+ us-mta-41-gJpzaqYCOPWWikKxUW6jrA-1; Tue, 1 Dec 2026 10:58:59 +0000
+X-MC-Unique: gJpzaqYCOPWWikKxUW6jrA-1
+X-Mimecast-MFC-AGG-ID: gJpzaqYCOPWWikKxUW6jrA_1796122739
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4bcda4c853aso3237856f8f.0
+        for <fuse-devel@lists.linux.dev>; Tue, 01 Dec 2026 02:58:59 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122737; x=1796727537;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TDy8Tc7Iea+fEMov5PKxcIRAqUaHvg+tY+kOpYhBUi4=;
-        b=vi3TIlF/8DJzA5XXxVLQR9nmhmqkVJ8xfgQaaMfOLx53LALbHGxDODX2VZh0OB14t6
-         k27+BKt5nR6HjnkOA++z/6Wy9d3fAkAV6+HohEC/5jNTeyKQAygBaVnqlBs0UEWmUqhw
-         IFDkH2YV4u6HbhrtEIjPJOKLKP5T55bjxFJu7IlnMoftwHinjr0ShwvpVy7VI9FSEa0I
-         r8Ad8eo6CYufwx0AfduWCyYb3fPgCqbr9i/dJTFfqkHV22aQBoImJpvXH39AblLlhoYG
-         8cWiZ566serVI8RJcGQwoxJHTQOHSeB87Jf12jFIfTyJKDjei0gV88UqwSS/thIyOLeo
-         cuQA==
-X-Gm-Message-State: APuU4Z8mZH1iZu1qo7tpR3a2/KvoykX2zcCwvp3nzSeN5VT0/aeP//IK
-	1ygF9Ee5b5rsNsg4WX8z2YS92HmoHFHsJkS6swDLpgA8677zO3ppuZlTxjNlRM8q5Z8czwIzKpZ
-	qw1NCj5A2NR5MZt25UahKSdcosZLnuAGa9vPszE+gd/7COA1KHZFEYbRSgVto9Qcm8qxWEv4r7X
-	Jxktyz5giR90I7/GFeyuW0hN4OTaCiKjzoUdB4OmWgv52fEB0=
-X-Gm-Gg: AZFdTZdTa4Cryj0mOrrlzaIm4dPjuwYwct4sFkGmuxLEo0cfy3zQAKskxZgEIKKg3j0
-	ehBtmFvrW6ua+/qWWw+dDgGUmK6w27DT4vucLChcWrPkS2tYDtNYyBqLb32RGSMo21gSkPOJV9X
-	e2H+EuiZUT72ATrFxrK4Na33CDnvt4HuISqRmOlgaxqyKqeF6x0l820aoyIS9fn5g4FKKhAUWGg
-	jUhDT6W+biUNApTKi1HfoS/hVIz/NN79d4uUNWLo60SA9zNGe0eAA0Ss2b2jW29Axt0hlbHW1DP
-	xKj2p3CUwF7UtZzgZVEJQBCxp4YvCUp+UkTSWYAMMCfvMB4Tr8rZZUOGUdHW/UAKFb7RVnURe8y
-	2HBOeof3LvL/a/csqRmLiRpm/qtPUP3IQfRnmUBohREeCr4ePMfobMu7iidu+wGH5CuO7zDa0wI
-	setnERyDNGkdX2web6yH9CuW8Z5BxYY0l7EKxGCFRA
-X-Received: by 2002:adf:e744:0:b0:4aa:2afc:e63c with SMTP id ffacd0b85a97d-4abb400a6bbmr57941430f8f.38.1796122737579;
-        Tue, 01 Dec 2026 02:58:57 -0800 (PST)
-X-Received: by 2002:adf:e744:0:b0:4aa:2afc:e63c with SMTP id ffacd0b85a97d-4abb400a6bbmr57941405f8f.38.1796122737155;
-        Tue, 01 Dec 2026 02:58:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796122738; x=1796727538;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QPkCXrHQqhLctzYuZ5CZ8c++vXOJ2VKSO1qdrC8W89U=;
+        b=Sp2BV2cTnXHr+4WNrTrpf3zTZ9q3CFvaNh9rH4fI81V+iWila6e8GygOnJpHxjfwTz
+         J0y4qTbDv0uva1E7Ac4UpUGxHBCpXO1mG72HM5Lr6jqu1xyAb3TEZOrK8G4OLazoMFHU
+         +4Z8LRvThcVE63p4816e65NoSXkcw5ugPvwYM4RE79SXIin+XgU83CHw+kO8ltYFdrJI
+         1WBydvYpYOhs54wL1Dqdd0RAPrK0xBj2F9km0y/j/NZcO0BxYl0/UKZ1w2dZcmQTVW/Z
+         LKQKhuE3ub50WzaZE8JTSlCdmMbVVamnUtqwIuZsM7dKiq8O+W5rZsDW6X90EztRy9Df
+         UIXw==
+X-Gm-Message-State: APuU4Z+UqTWjAQX2IC2+/vIhzKozMht6gLYI7yl3CZxtMK25ROyWQ2k7
+	GzExxi5kPG2WzZimIs2QP/XpHF9My96vJXH8mMuPxXa8H1Rv/qUZmlsfy/Wl6y9ZlEyJpb/dPkc
+	K12Fly8YXawtQc9khCv7T1wubWUoaezeFukHPI74MTiXOzdnZWDz9hdk4jDun/V6+awSIVov7eP
+	A4GiMOnGmehrdOTRg7Vi81GICz/k/bHUNzC71XoaHR6r3jV18=
+X-Gm-Gg: AZFdTZczBduXMUYY6eIQV5hQHGuvwYZMziM0tKAUN5qdTMG5JgckiF3GTn5qz4BqM1o
+	jj+ErhOcuyfE+rus+vwceEa1QQRHFKc/n3ZuC3Ij/dOmQKDdVqbk2ybevNnPheFG1wYDDZuzPjP
+	TZ3V12OoNgbXgOlmx5Z4x25j7ZYk8Y5WKCjIHWKMIskRZr3ewzSCsdIKqSP1SFlqcpUiQqQfixD
+	KtypozX3iKqFqF9aECaCsyd6MiUmg9YJLhnrdg7z3SY1mCNr6TpSG+vHWxq1vYRQLKkDOtrdcKN
+	jyHe24umgOGM3QNV71yI38FuJuJnUl31mMjy7e4vre4qr6WLhrPRGhYxhwREwoc1WrpSO7OoFf4
+	G+DlpI8DWSpy0Dp5+XNzjNLC5a9B+wrz9IbDoFN5UQuKxEF8t9L//DAwg96F+Dy4/Gq3yqQCiVA
+	d4pLxhu4hXIUghQVY0x1nxt/aiQ2WNMp/PSm6gym4c
+X-Received: by 2002:a5d:6f05:0:b0:4ab:f5b0:a7ed with SMTP id ffacd0b85a97d-4abf5b0a91cmr65277816f8f.12.1796122738536;
+        Tue, 01 Dec 2026 02:58:58 -0800 (PST)
+X-Received: by 2002:a5d:6f05:0:b0:4ab:f5b0:a7ed with SMTP id ffacd0b85a97d-4abf5b0a91cmr65277766f8f.12.1796122738019;
+        Tue, 01 Dec 2026 02:58:58 -0800 (PST)
 Received: from mszeredi-thinkpadt14gen6.redhat.corp (193-226-214-34.pool.digikabel.hu. [193.226.214.34])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm72464829f8f.20.2026.12.01.02.58.56
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm72464829f8f.20.2026.12.01.02.58.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:58:56 -0800 (PST)
+        Tue, 01 Dec 2026 02:58:57 -0800 (PST)
 From: Miklos Szeredi <mszeredi@redhat.com>
 To: fuse-devel@lists.linux.dev,
 	virtualization@lists.linux.dev
 Cc: Li Wang <liwang@kylinos.cn>,
 	German Maglione <gmaglione@redhat.com>,
 	Stefan Hajnoczi <stefanha@redhat.com>
-Subject: [PATCH v3 1/5] virtiofs: fix DAX range leak on unmount
-Date: Tue,  1 Dec 2026 11:58:49 +0100
-Message-ID: <20261201105855.430993-1-mszeredi@redhat.com>
+Subject: [PATCH v3 2/5] virtiofs: don't abort DAX removemapping on allocation failure
+Date: Tue,  1 Dec 2026 11:58:50 +0100
+Message-ID: <20261201105855.430993-2-mszeredi@redhat.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201105855.430993-1-mszeredi@redhat.com>
+References: <20261201105855.430993-1-mszeredi@redhat.com>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -105,65 +108,108 @@ List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: UuicYDx2RNf8anULqJ-Fm5wxhXITJ-gv3E3F9QP2z0E_1796122738
+X-Mimecast-MFC-PROC-ID: 6qflbjL4iRQhnxIbuZIMj227uoVayzZaz_sICriShb0_1796122739
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 content-type: text/plain; charset="US-ASCII"; x-default=true
 
-generic_shutdown_super() clears SB_ACTIVE before calling evict_inodes(),
-so at unmount time fuse_evict_inode() skipped fuse_vdax_inode_cleanup()
-for every remaining inode.  The DAX ranges owned by those inodes stay on
-fc->vdax->busy_ranges instead of being returned to the free pool, and
-fuse_vdax_conn_free() only frees free_ranges before kfree()ing the
-connection, so the busy fuse_dax_mapping objects are leaked.  Nothing
-warns about it: fuse_free_inode() kfree()s fi->vdax without checking
-that the interval tree is empty.
+dmap_removemapping_list() allocates an array of fuse_removemapping_one
+entries to batch the FUSE_REMOVEMAPPING request, and returns -ENOMEM if
+that fails.
 
-Call fuse_vdax_inode_cleanup() regardless of SB_ACTIVE.  That is what
-virtio_fs_conn_destroy() has always assumed ("Soon evict_inodes() will
-be called which will free all memory ranges belonging to all inodes").
-Unlike the FORGET in the same block, which is pointless once DESTROY has
-been sent, the DAX cleanup is the only thing there that owns memory.
+The batch array is only a convenience: dmap_removemapping_one() already
+sends a single entry entirely from the stack.  Move it above
+dmap_removemapping_list() and use it to remove the ranges one at a time
+when the array cannot be allocated.  That is slower, but it cannot fail
+for lack of memory, and it only happens under memory pressure.
 
-On a full unmount virtio_fs_conn_destroy() has already run by the time
-evict_inodes() is called, so the FUSE_REMOVEMAPPING requests sent by
-fuse_vdax_inode_cleanup() fail with -ENOTCONN, which
-inode_reclaim_dmap_range() ignores.  On a submount unmount the
-connection is still alive and those requests are both valid and needed.
+While at it, initialize ret, which was left uninitialized if the list
+passed in was empty.  The current caller checks for that beforehand, so
+this is not a bug today.
 
 Fixes: c2d0ad00d948 ("virtiofs: implement dax read/write operations")
-Cc: <stable@vger.kernel.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-3b38f8c0-5e4a-4c21-87a6-4f96cc3cf147
 Reviewed-by: Li Wang <liwang@kylinos.cn>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 ---
- fs/fuse/inode.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ fs/fuse/dax.c | 49 +++++++++++++++++++++++++++++++------------------
+ 1 file changed, 31 insertions(+), 18 deletions(-)
 
-diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index 20fbc99f3590..344fcb55a64b 100644
---- a/fs/fuse/inode.c
-+++ b/fs/fuse/inode.c
-@@ -150,11 +150,16 @@ static void fuse_evict_inode(struct inode *inode)
+diff --git a/fs/fuse/dax.c b/fs/fuse/dax.c
+index e20a5ae6fecc..e60665bb597e 100644
+--- a/fs/fuse/dax.c
++++ b/fs/fuse/dax.c
+@@ -248,18 +248,46 @@ static int fuse_send_removemapping(struct inode *inode,
+ 	return fuse_simple_request(fm, &args);
+ }
  
- 	truncate_inode_pages_final(&inode->i_data);
- 	clear_inode(inode);
-+	/*
-+	 * Must be done unconditionally: the DAX ranges owned by this inode
-+	 * are freed nowhere else, so skipping this on an inactive
-+	 * superblock would leak them.
-+	 */
-+	if (FUSE_IS_VDAX(inode))
-+		fuse_vdax_inode_cleanup(inode);
- 	if (inode->i_sb->s_flags & SB_ACTIVE) {
- 		struct fuse_conn *fc = get_fuse_conn(inode);
++static int dmap_removemapping_one(struct inode *inode,
++				  struct fuse_dax_mapping *dmap)
++{
++	struct fuse_removemapping_one forget_one;
++	struct fuse_removemapping_in inarg;
++
++	memset(&inarg, 0, sizeof(inarg));
++	inarg.count = 1;
++	memset(&forget_one, 0, sizeof(forget_one));
++	forget_one.moffset = dmap->window_offset;
++	forget_one.len = dmap->length;
++
++	return fuse_send_removemapping(inode, &inarg, &forget_one);
++}
++
+ static int dmap_removemapping_list(struct inode *inode, unsigned int num,
+ 				   struct list_head *to_remove)
+ {
+ 	struct fuse_removemapping_one *remove_one, *ptr;
+ 	struct fuse_removemapping_in inarg;
+ 	struct fuse_dax_mapping *dmap;
+-	int ret, i = 0, nr_alloc;
++	int ret = 0, i = 0, nr_alloc;
  
--		if (FUSE_IS_VDAX(inode))
--			fuse_vdax_inode_cleanup(inode);
- 		if (fi->nlookup) {
- 			fuse_chan_queue_forget(fc->chan, fi->forget, fi->nodeid,
- 					       fi->nlookup);
+ 	nr_alloc = min_t(unsigned int, num, FUSE_REMOVEMAPPING_MAX_ENTRY);
+ 	remove_one = kmalloc_objs(*remove_one, nr_alloc, GFP_NOFS);
+-	if (!remove_one)
+-		return -ENOMEM;
++	if (!remove_one) {
++		/*
++		 * Fall back to removing the ranges one at a time, which needs
++		 * no allocation.  It is slower, but this only happens under
++		 * memory pressure.  The caller ignores the error and recycles
++		 * the ranges regardless, so bailing out here would just leave
++		 * the server holding mappings for an inode that is gone.
++		 */
++		list_for_each_entry(dmap, to_remove, list) {
++			ret = dmap_removemapping_one(inode, dmap);
++			if (ret)
++				break;
++		}
++		return ret;
++	}
+ 
+ 	ptr = remove_one;
+ 	list_for_each_entry(dmap, to_remove, list) {
+@@ -350,21 +378,6 @@ static void inode_reclaim_dmap_range(struct fuse_conn_vdax *fcd,
+ 	spin_unlock(&fcd->lock);
+ }
+ 
+-static int dmap_removemapping_one(struct inode *inode,
+-				  struct fuse_dax_mapping *dmap)
+-{
+-	struct fuse_removemapping_one forget_one;
+-	struct fuse_removemapping_in inarg;
+-
+-	memset(&inarg, 0, sizeof(inarg));
+-	inarg.count = 1;
+-	memset(&forget_one, 0, sizeof(forget_one));
+-	forget_one.moffset = dmap->window_offset;
+-	forget_one.len = dmap->length;
+-
+-	return fuse_send_removemapping(inode, &inarg, &forget_one);
+-}
+-
+ /*
+  * It is called from evict_inode() and by that time inode is going away. So
+  * this function does not take any locks like fi->vdax->sem for traversing
 -- 
 2.56.1
 
