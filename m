@@ -1,66 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796091352;
-	b=GKc8wMNFg1zAvR+5TMS95lx8mjfVj63z+8OML5uQElVu2sNTC/bUGZUZNZ6Joto0xnX1
-	 1vfjzZ6z7YBkaQT+T9+2FiROsQ/YvNu/NNjS0eaz3052BuHNKiHL5bRJsGLdgF6MB0T44
-	 8NRo3l6IgKvI1ADlL9R0frT/v2juV5HjJSBQekenb/qY9XhaTCfTEF68fz1wXZnXWAuqf
-	 C8jU6vHE9FdoURvDBhJZzslBGKnSjOR2+pLHHCmpKrRBEGJtULf5O+1krk2nHVfvkYlfR
-	 /cFt6mNKnxJ02sRskSY8nrOlbJN29PDYxegM03kqt9U1iDRNEDKrBNw3kdaLO5iivGg==
+	t=1796112689;
+	b=MxOApfr63z1eZRGKTvGEl8wKi4Ku5rmlVsAWk4QAVP1S2xgDAf9C0wqoUkNE8TDiKHMt
+	 5EGtXWouHoRhxJusd7mdHrkFEefzFd24g61TCW9CIG30hgLNSR5dU7vQwhiClLCbFeF5s
+	 NcIjH1lOwpW5Si52IY7WFJFuaPdi7XdzTt9vnKamyznYf4guZjH3Qoyw+HpW0NO8lpBgz
+	 KzXdJdi0AhouAiejdanPGAZJTOeUL1a+oU/D+WsqP/Z4BPfZ+9QPd3/9Mq2xljkKJD96C
+	 fOlDOufent3CgL6Nqy3bMXD0vA4MwVe26oBv2PSi/fwJt6DGxX79jhMPwVTNYXkcEdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796091352;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sSqN9omRvq3C/Pu4tzNw1nN+ww2B0UjZS83Vv9CwTbQ=;
-	b=m6oj6AWHV1cNnQ9Zghb2X2DL6ttz4E+1PSyQUmVNFPT4rmue83w912Y79GVy+hBGECZD
-	 lkCwe4yinIBYjd0QmzzEqGP+eu3V+vaB8eoJrjkn8HMeiSejSNPPJRLwCEl+oCGQqj8fs
-	 8QxRoB/gY/AUtF0SXvSOFefQolAgmdMad7nGiPHCbYzW0TzrtZniFqyhNdHxd6tsRxYiG
-	 r5v6CEyNJLSTg4D6no4eSSoFuff799o+fOmaFGAuRZiQ+uI0J2YpwrNbe7k0PAXHHXWBj
-	 eyItSDbg8b2fuTywD0kd4AlFoyOD1JsSkOxZ2WtJrkhEBbg7Q6dTeVNfGPmDwI1ipMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112689;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bVP3Dqysb6uLKOFJtBtHi1Irre+DOvzR9y8d4rAjdnM=;
+	b=3YXiTKs5z2ngaskVV7w8zy45akScNySwW2JOEshQbnvQS0eVUlnPqWUXT0kF4bnBQH48
+	 RlYgk7T/kAJhxYt9gHKBJ7NOBN2ifZl1H9CnNZl0qo2RU2iKvSKeFmuVBVnS23dJCPt1u
+	 k0y5F+fC+ZtZ+rQ9nfZQRPahApMiaK/XWBj02Cy0VjVNfov0rDfNSqVAmVAWo+ofBPsPd
+	 sdRr5t+ht7D42XnRC7e9z0P46bK9UeObrry4tbssAW4KmSC32zA7e/SLGdsliUfxUj1Cq
+	 zgq8tUUtNh6bEQ5I72Ez5Eu+VTtEO0JfPtgVPkJ9LEiJGu+XvyWBfNc3iWYA61deE5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=QY+8Xx5R;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=rS22kk9a;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD88606A334
-	for <fuse-devel@lists.linux.dev>; Tue,  1 Dec 2026 02:15:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD88606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=QY+8Xx5R;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=rS22kk9a
-DKIM-Signature: a=rsa-sha256; b=QY+8Xx5RiocnTY2NwdZcaPAMfsh396QLhquEk30kEkMRqEoGmzJqnSauwYNpqSETgJrEpYF1/EP7VrOIGvc8Ef3+VPxqfhn1NltS7xp6tj2uIxx9Vq1WybCxVcJIxhSWl4Ph0WfqrJwc8I0e5kMabte3R/fASP6OIkUfODJ8OT0EqpJwg8QGPKpM3lpK0e8nX1DIu97KQzN+6QnwHEIX4BipEH3qSydwet8u1C5k2UNEIzHqonpk/ooe0i7eAQIHFT9077HXolRUwhDblLPjPaNqWLEdkmT9d/A12nDoguEcJdGVPDg9tijX7htb6a3chNAsxTi0sumcbsOI9sEOxg==; s=purelymail3; d=atomlin.com; v=1; bh=w83YM2pPeiGuQcKCQpQDlsfSF95Z6QxqgDnqWxXMrlY=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=rS22kk9aTe1iVkUar/RLGDsMmYy7mOQjI41LHoNhPClW+KKeOibwnxBRrl5T6Bo8Px8+zox2BCZucBCUNEXR081bxNRHRnYEKRP1nGNCjsyaVILwtu4TpCqwE/AbQfNoBlsgKikhNdUi5+PNxV26t/tFkD4tCMuoQJ6N3RrHCimuDpO27egWjkBlR91ZYsoZWvMgyp39iXNJp93elMt43o63XZ4moBUsoPN1vUZRS3gShDC92zUrIVvc+Ce3ccqoRpU0Oxbve2PA8cuTUAHsXeiipssAnUcJKS+fkAEU114zKAobD/BlqnlOvbGlaGI7LqRnRbYa+DN8pZUXUL0Cgw==; s=purelymail3; d=purelymail.com; v=1; bh=w83YM2pPeiGuQcKCQpQDlsfSF95Z6QxqgDnqWxXMrlY=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: fuse-devel@lists.linux.dev
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1021576464;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Tue, 01 Dec 2026 02:14:42 +0000 (UTC)
-Date: Mon, 30 Nov 2026 21:14:41 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org, frederic@kernel.org, bigeasy@linutronix.de, 
-	gmaglione@redhat.com, vgoyal@redhat.com, stefanha@redhat.com, miklos@szeredi.hu
-Cc: dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com, 
-	ionut.nechita@windriver.com, corbet@lwn.net, vincent.guittot@linaro.org, mingo@redhat.com, 
-	peterz@infradead.org, radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, 
-	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, 
-	nick.lange@gmail.com, marco.crivellari@suse.com, rishil1999@outlook.com, 
-	linux-doc@vger.kernel.org, linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v18 6/9] virtio-fs: honour isolcpus=managed_irq in queue
- mapping
-Message-ID: <b2hkyu4rpiu5fbfj5tszdgoe47ftctf3r7ofw3tfue7ryzs2bw@zcethwiccnih>
-References: <20261130212830.373057-1-atomlin@atomlin.com>
- <20261130230343.377682-1-atomlin@atomlin.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555B7606A327;
+	Tue,  1 Dec 2026 08:11:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555B7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: cab33a9eed5e11f19a56ed5b684f684d-20261201
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:35ec6d3a-080a-43d3-98f5-4fbe68028ae2,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:c7e4a32641bed213d1ddb7d8b6c9973c,BulkI
+	D:nil,BulkQuantity:0,SF:80|81|82|83|102|136|865|898,TC:nil,Content:0|15|50
+	|99,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: cab33a9eed5e11f19a56ed5b684f684d-20261201
+X-User: liwang@kylinos.cn
+Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <liwang@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 652966874; Tue, 01 Dec 2026 16:11:20 +0800
+Message-ID: <19f7d367-4ca8-4c4d-a36d-0e365059ba39@kylinos.cn>
+Date: Tue, 1 Dec 2026 16:11:17 +0800
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -70,44 +62,94 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130230343.377682-1-atomlin@atomlin.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/4] virtiofs: don't abort DAX removemapping on
+ allocation failure
+To: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev,
+ virtualization@lists.linux.dev
+Cc: German Maglione <gmaglione@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>
+References: <20261130143728.326871-1-mszeredi@redhat.com>
+ <20261130143728.326871-2-mszeredi@redhat.com>
+Content-Language: en-GB
+From: Li Wang <liwang@kylinos.cn>
+In-Reply-To: <20261130143728.326871-2-mszeredi@redhat.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 06:03:37PM -0500, Aaron Tomlin wrote:
-> Since commit df28040c7f24 ("virtio_fs: store actual queue index in
-> mq_map"), fs->mq_map is zero-initialised to 0 (VQ_HIPRIO, the
-> forget-only virtqueue) while virtio_fs_map_queues() populates entries
-> only for CPUs in get_vq_affinity(). When isolcpus=managed_irq restricts
-> managed interrupt affinity to housekeeping CPUs, isolated CPUs remain at
-> VQ_HIPRIO; requests submitted from them are treated as forget objects by
-> virtio_fs_hiprio_done_work() and freed via kfree() without calling
-> fuse_request_end(), corrupting slab state and hanging the caller.
+Hi Miklos,
+
+On 30/11/2026 22:37, Miklos Szeredi wrote:
+> dmap_removemapping_list() allocates an array of fuse_removemapping_one
+> entries to batch the FUSE_REMOVEMAPPING request, and returns -ENOMEM if
+> that fails.
 > 
-> Cap fs->num_request_queues to the HK_TYPE_MANAGED_IRQ housekeeping CPU
-> count when enabled (or num_possible_cpus() otherwise), use
-> group_mask_cpus_evenly() in the software fallback path, and spread any
-> unmapped possible CPUs across active request queues so every possible
-> CPU maps to a valid VQ_REQUEST queue.
+> The batch array is only a convenience: dmap_removemapping_one() already
+> sends a single entry entirely from the stack.  Move it above
+> dmap_removemapping_list() and use it to remove the ranges one at a time
+> when the array cannot be allocated.  That is slower, but it cannot fail
+> for lack of memory, and it only happens under memory pressure.
 > 
-> Acked-by: Frederic Weisbecker <frederic@kernel.org>
-> Acked-by: Marco Crivellari <marco.crivellari@suse.com>
-> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+> While at it, initialize ret, which was left uninitialized if the list
+> passed in was empty.  The current caller checks for that beforehand, so
+> this is not a bug today.
+> 
+> Fixes: c2d0ad00d948 ("virtiofs: implement dax read/write operations")
+> Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 > ---
->  fs/fuse/virtio_fs.c | 99 ++++++++++++++++++++++++++++++++++-----------
->  1 file changed, 76 insertions(+), 23 deletions(-)
+>  fs/fuse/dax.c | 49 +++++++++++++++++++++++++++++++------------------
+>  1 file changed, 31 insertions(+), 18 deletions(-)
+> 
+> diff --git a/fs/fuse/dax.c b/fs/fuse/dax.c
+> index e20a5ae6fecc..c5bbb5d91026 100644
+> --- a/fs/fuse/dax.c
+> +++ b/fs/fuse/dax.c
+> @@ -248,18 +248,46 @@ static int fuse_send_removemapping(struct inode *inode,
+>  	return fuse_simple_request(fm, &args);
+>  }
+>  
+> +static int dmap_removemapping_one(struct inode *inode,
+> +				  struct fuse_dax_mapping *dmap)
+> +{
+> +	struct fuse_removemapping_one forget_one;
+> +	struct fuse_removemapping_in inarg;
+> +
+> +	memset(&inarg, 0, sizeof(inarg));
+> +	inarg.count = 1;
+> +	memset(&forget_one, 0, sizeof(forget_one));
+> +	forget_one.moffset = dmap->window_offset;
+> +	forget_one.len = dmap->length;
+> +
+> +	return fuse_send_removemapping(inode, &inarg, &forget_one);
+> +}
+> +
+>  static int dmap_removemapping_list(struct inode *inode, unsigned int num,
+>  				   struct list_head *to_remove)
+>  {
+>  	struct fuse_removemapping_one *remove_one, *ptr;
+>  	struct fuse_removemapping_in inarg;
+>  	struct fuse_dax_mapping *dmap;
+> -	int ret, i = 0, nr_alloc;
+> +	int ret = 0, i = 0, nr_alloc;
+>  
+>  	nr_alloc = min_t(unsigned int, num, FUSE_REMOVEMAPPING_MAX_ENTRY);
+>  	remove_one = kmalloc_objs(*remove_one, nr_alloc, GFP_NOFS);
+> -	if (!remove_one)
+> -		return -ENOMEM;
+> +	if (!remove_one) {
+> +		/*
+> +		 * The ranges are not reusable until the server has dropped
+> +		 * the mappings, and the request is never retried, so failing
+> +		 * here would take them out of use for good.  Fall back to
 
-Hi German, Vivek, Stefan, Miklos,
+With the current virtiofs implementation, these ranges are reusable even before 
+the server has dropped the mappings, and failing here wouldn't permanently 
+take them out of use. Perhaps we could update this comment to reflect the 
+current behavior.
 
-Sashiko AI [1] suggested that the "Fixes:" tag should be applied for commit
-df28040c7f24 ("virtio_fs: store actual queue index in mq_map").
+Reviewed-by: Li Wang <liwang@kylinos.cn>
 
-If you feel the above and stable backport are appropriate, could these tags
-be folded in when applying or would you prefer that I send a v19 with them
-included?
+Thanks,
+Li Wang
 
-[1]: https://lore.kernel.org/all/sashiko-outbox-242218@kernel.org/
 
-Kind regards,
--- 
-Aaron Tomlin
