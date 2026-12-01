@@ -1,96 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796115843;
-	b=C0Rpr3O8S3Xb6dkbIKwwzVqD7lmqt4xzVMC9MOkFVJ/XyQtcHOfD7VDWTMx2urUbpfSN
-	 UcPWRA0X9OEFo9eW+28INDaRT+Q7ijbD60tlLshIwubSLjx37qLX2reEPpz5171PeS/UZ
-	 quFNeAY2SoCU8DTYnDlYWN3Mrybp6so+TrnSyORT45JbUp9eX4e2ypwiYvyrzmBJ9nxBd
-	 EbE3MXfyfJUW0A73s0kzLfu6SVGLjjXisY0WN8agfW3V/JBa9JJWcv+2itpngGDo3R7GA
-	 aXdC+BmIYeEtseuxeYkC8Zwe0IDfbtvpW9oXU/dNlfinhZMkZuVVx4j8gqToRUPLSGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115843;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
-	b=tWlRa8wfblwE4O1VNzJOByB5tLSTaE/70tg16sq39JJ6LuQIaPij1jdLtQKefzqs1VCu
-	 +Mjm0hsVm0sI/XV7mPDQCGhkURNBu+gJmaPsZSAxSEMjXqJIRB1WaNbq315e2GrBW/kBE
-	 xQv0CfQ/vSw6ropIDtjuTxx8u2FNe7PGH/EAGcRiAZcdmflSvRbkbU3ULVkmib1FMQapA
-	 mwvD1hW0n5cQLT3Go39HLt5qBn1NtmdbjQAeoVQQg+tEDoxtm22a1YL/UYbyKP8bRQ9KK
-	 OjUqGir8e8crmBe0bOKvE2h12IQ7tmFEup4Z+auzQLNsVGu7Q0YeSGRBrYcOlj3b1UQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szeredi.hu;
-	spf=pass smtp.mailfrom=szeredi.hu;
-	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=OC3eCBoJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.166
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796119423;
+	b=nAFVisIHcqWvsPnUSskK5Mo7wT0R00XdNLlj3gYPvKAPZv6NCx8FxuXNG5WDpNfIGugZ
+	 0cwXIw2nAhfiMo/Pg50dzMq/+WoUHFcf3SUU4aH43nYL5izHegrhKiKXYfglo3DdpY0EH
+	 +48f8wFcOPNzi1NtYGEgsk62+eTIeT/dYvGe8PF7Jsq+QeeLSpvMetDX5sNRQgvD0ujwh
+	 ZmHzjw4ADc5jmDdx4RKUvS+EkyLuljqG4e57tJ7R46HaCH75Z8dfKrf1C77TbyULPryeS
+	 tcjv8n26k7ALUA1O+zVvDoOSb895brvlMLinrJTXGKZyM6Zr0I/pVvhFkGBfIng/ACQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119423;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=ykOBiwcT5jOUoAwdVxrJHfTBYZF3nqsnHLG9XkRt5oc=;
+	b=JsBUEDn9KZ4PLFwpF92fZtM/50E+wdA/RbZAjb6XujAeQFEfN8BDGFzoj8iEER5aPstv
+	 LulXCdmH/U7oAkUqe0/8MNosmFiMtu8YmOmLWN1ivi0mOEsJc4QALaUi2/in01YO2Z60a
+	 N3kHR59PbJx8oY+A9bb8hxW/MS0NvJLduOJkA4JtUXgiQ7XbN6xAbQwYSQbQ9e+VYEG5O
+	 a3p8xt8g31P/KBgQcWr7lliVHOING0A6tJ0ATz62o72zj2aXtnhszkUwCByo470+YphvI
+	 sw04YV2IESkki2DNS19BRCO7XUFhoRjQPurfp1GcrhaDBBC8SCJZduHTbbioOxMoISw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=ESBiRYJx;
+	arc=none smtp.remote-ip=57.103.78.166
+Received: from outbound.st.icloud.com (st-2004b-snip4-5.eps.apple.com [57.103.78.166])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC29606A32C
-	for <fuse-devel@lists.linux.dev>; Tue,  1 Dec 2026 09:04:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC29606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFDD606A330
+	for <fuse-devel@lists.linux.dev>; Tue,  1 Dec 2026 10:03:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FFDD606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=OC3eCBoJ
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-9496473b511so1364370485a.0
-        for <fuse-devel@lists.linux.dev>; Tue, 01 Dec 2026 01:04:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796115841; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FGsQ+pzOvwQmzOn3kCkDldWhGNFVKOZXVAz0lz55CO/1GXC2NTKZv6VCGXwussI+48
-         ln7S5CqxI1LzjhwlGbHrTm9+sx0DCPeTq2cnQEN6H3VY0j5X2APNxkWbi2lUGghZVbu+
-         4IXFeN3Ar0gq96IgNzjpdb6tFSNiDIXAOZUvmM5VqRW4aD1zqz3x75twAAIsVIqRJQcz
-         7FdKDsS0FB3i7nVjUl4DmJ5PHnK5xV62+TD+nMDfbZ6ob7loWXz5Gu2SqphchBL75Py3
-         ADMk1Icg8kORU5EzzbT6mZTSEkykaA0IbRuf8se/FIVzbNAD5kZtjqWLG7nJqnPDYXhk
-         qiAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
-        fh=CB7Pn9ys0Be9XaAtLP9z0w+X2fI6i/Y5VDmp/DithJE=;
-        b=WFxa5OGqjyYD3Qb0Qjqx7MrWTpqnOvLmank6J4Xhrf79nKU4GGX6/4EtEjnwPZ0CZ5
-         hgcf2yuM5BVYPPebjS5EN0ve5jhwIR+xIwtrhhwoA3oxwakaaVjDPibZutsnSQoREtdG
-         eAu5b0/RjFO7lTDc8UgLr5S5l3xlFl//mQwDg5IG7RFkZu/BBQW4k2y56Z+xNMX9t4sw
-         5m0jXUwnABZvpm1ZaFoCqHsYTZeYWNu/RMRISEJ95bwpW8ojzollMiYYADNZJ1ND35CO
-         8nxLsdcGcXnCcEIEgP/CcJxCzycIyqD/8TuqP1I/AY1YR6ml29XRNd2NRPILc9Bhqbj0
-         /hvw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=szeredi.hu; s=google; t=1796115841; x=1796720641; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
-        b=OC3eCBoJuGySFRdc59pKIuGs9y4N8XhsGFzIUXZ63HkZMK/SHBGPYZwbcz/7rJ5N3W
-         lUXoR1ZdI77lzhTxZclR1k+JjuMlbKTC01UVHVLkQHqy2L1zaiOSvaJi7gANCZxaYHz9
-         NKguaAy93haxhgK6kgHRiVPh7AaIHcy37zEUs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796115841; x=1796720641;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
-        b=C6kK5eTZde7V+sgtffnQFUJLyr8K+Euk/0XIKkRUBUd7Hv5ubLt0ckKgyzPjcCIggc
-         SQ2RspgUU7UE3ICqJH6ZD+P7JByie7wU3sreTwlCf11aLiuAXv72wOD3GTxnzOwZeqVN
-         clDtwvtOefv2ly7duYa5MRvufsyKxn45YvbEjNvLyjTUVPGfWoLSZ7U28ImlXoljtoLy
-         jzmB7rOFXfrODu3Nu5v1OygvOZBsvuXpq1JwPuTjwYAuUrKv0l75+FUTVCSMOO4UHbf3
-         CwwG8MhvZIPsjm4m3BGkIybG3Tqtgw3Chy36SFOYcfjbvSWwTJo136vBloTZUMSs+e11
-         iRCw==
-X-Forwarded-Encrypted: i=1; AL+hErHwScRa9Fn5iTYYOSK2jr58FOhmEH2u3f9+aKq66186AY/Yhu2z4HuKhFAinj5Duvy4O+0QOPOJFf6X@lists.linux.dev
-X-Gm-Message-State: APuU4Z+719TG1WcTEzTdqqVOjL9lyGpC6kSPf4JEJBLgKraRSybfJ6m4
-	hXboT5FPiMR4xJyKfq0L34yyOp0SvaFQm6rdEFK2sxDT5cWh5PxRx/IBjnDfUPFIiBRA0JUjyLE
-	SH/f8HgtoQ1S45IWLg8/vjJ/YQMQAjFL/B5B0qT6yvw==
-X-Gm-Gg: AZFdTZfKL8Mk0gpvKw7IdoAYHdhD7O2WJ59HjkSQS5uQ951Swx2Ag3RzHQL1aMrQ3Me
-	aHsSD9wNcdmjzOpzfk0yWVsxLwtjxOC5tbnNAFpqrze5+XnQLCQn1t3FW++jRFXKGQszXOe9/Nz
-	UwWhr1rS3akHUdu00RXvbNaAE3KfAUsZFCMTBCC+rGJifA363JEtHhQzTzDoIkMkqabeZZAmqMJ
-	BYh/h50uPZuQ1O9xpHlr4ziEnyUIi7+8KebQmn7GgfwWRPbLlwDiDVNGsJYDa99xJyzOfEsYrxh
-	m4OoLmsV8B9KUhhzXxmpSWPszMvMx4x3nsGe73mO4JehTsFyhh25QQLksBulghHBjoeszzXacy5
-	XTP+ZbLIjVp8kawlKfIvQQaKB9IoprGZPy+5gmA7u8UwzMoe/HWWGpQ1cnRFZ7VYS2TkXew==
-X-Received: by 2002:a05:620a:2585:b0:949:7058:dbcb with SMTP id
- af79cd13be357-949b35723b2mr6701275785a.14.1796115841057; Tue, 01 Dec 2026
- 01:04:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=ESBiRYJx
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-2 (Postfix) with ESMTPS id BB94618023CC;
+	Tue, 01 Dec 2026 10:03:39 +0000 (UTC)
+X-ICL-RepId: 01a2310f-5b04-7b73-a8c1-737b6bd76c8a
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796119422; x=1827655422; bh=ykOBiwcT5jOUoAwdVxrJHfTBYZF3nqsnHLG9XkRt5oc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=ESBiRYJxl1gdxaOMwhbHOEplOeIRguaMJ974EAnAw4i/HUdUwjlghuhdqjzjXvXPr8/J07r41rUs/GwTADiL1Xt4m+armMczg5nJMLXtGqBBF3W9A6NGfqyBJP77pHkp23PgtMweqTzaSDwwMN7OqUktwAXmIgPSh+SNHI2ZHR1ssmgpYXl4dGIIRY6q59sE3S+rTVp7ytFOGgLFLP5/A4ybxjFruo+0tmTRcH+ETnGkxTTu60Yr6NHahirvm7PUyIATW1h0X2ITFMOhZodr9zPJsuWGCygf6UDXs+udyNpIJ5QRs7mBdlf9ZTpwCj0BCzSTJ7PJmoZ6T8Ol01pggQ==
+Received: from fedora (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-2 (Postfix) with ESMTPSA id DD27118001A5;
+	Tue, 01 Dec 2026 10:03:35 +0000 (UTC)
+From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
+To: joannelkoong@gmail.com,
+	miklos@szeredi.hu
+Cc: fuse-devel@lists.linux.dev,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	jlayton@kernel.org
+Subject: [REGRESSION] fuse: since 6.16 an attribute change takes the write-back error and close() returns 0
+Date: Tue,  1 Dec 2026 18:03:23 +0800
+Message-ID: <20261201100323.2958149-1-kurath0307@icloud.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -100,28 +63,174 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130143728.326871-1-mszeredi@redhat.com> <20261130143728.326871-2-mszeredi@redhat.com>
- <19f7d367-4ca8-4c4d-a36d-0e365059ba39@kylinos.cn>
-In-Reply-To: <19f7d367-4ca8-4c4d-a36d-0e365059ba39@kylinos.cn>
-From: Miklos Szeredi <miklos@szeredi.hu>
-Date: Tue, 1 Dec 2026 10:03:49 +0100
-X-Gm-Features: Aa3M54qnq-1J-XSvFlo85kAd2aPNCzPo6wArZmEfDWyikovswE0sJujbVr4f2vA
-Message-ID: <CAJfpegtRBD4wejoUbF_6xeV6dK5ENoYg=xDV8xDbiYnf3hprtg@mail.gmail.com>
-Subject: Re: [PATCH v2 2/4] virtiofs: don't abort DAX removemapping on
- allocation failure
-To: Li Wang <liwang@kylinos.cn>
-Cc: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev, 
-	virtualization@lists.linux.dev, German Maglione <gmaglione@redhat.com>, 
-	Stefan Hajnoczi <stefanha@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfXy7KVQn3ajVM8
+ KuIGPLXdPyEfF9ac7y0UB5rUROPspqAzD5g0bWDIeLivAo0cvBS6lpRGC+OT900VfcQr/ClUGr5
+ qcjitPJvgDfGT+Z5qmfi5TVpbzvz4Rw=
+X-Proofpoint-GUID: VEOmTZLMawXBw6m_EbrBlbHVxXaz5ktP
+X-Authority-Info-Out: v=2.4 cv=Q9lHcI2a c=1 sm=1 tr=0 ts=6b0e9b7c
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=AZoGnDOZhPiq548KR6q9:22
+ a=oPt-bpzCUupNiBt5qcZk:22 a=NzJYmlS5TlDOGoGR87gA:9
+X-Proofpoint-ORIG-GUID: VEOmTZLMawXBw6m_EbrBlbHVxXaz5ktP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfX7h6AuNlqKDG2
+ ywdYDXNTRwrzkvUWpdXuAF0cPe/+yzYVdutyEJixKTND2JdHAexxtqWaMQ6N2I+6VvSHb8GLNG1
+ bPRFMDejnwMiwd6yURoNWor7MHkgCeBUqrhJSKMP0UvPTUv6xJgcHCAxwFgyVXbDDfL1iZXCsLN
+ +1GEKi2r3SMbDIT4HDmjR5lputuRCLDmYLjW3VGYpi1Gms1CK8bEUyRbMZPq0bsRa4wyghFVQM4
+ Sg7dbT0N9BW4DbF4r7/fvRI4Ac/mxjizF9swihW1WhMNGLAS2t6Y8MOndenKFIeLHIUjaPSQVuA
+ 4QSvZwZ5PMZydzf+bya9YWGhSbMbdMv47v8LsPfzOT72fq0i8AG0Ln9jbexNLY=
+X-JNJ: AAAAAAABRL8ulAVtVCCUQ9q053TnKp7idGokU6k4Gqmw7g4o+ALzfVEDWwtf/CbOJW8wMP
+ eOFMo9Y3BrNN1DHEAgrmOnsDTfzU20RfSK/7ysrExxCGLJiBLDh1OhFfUAGDsFMa+lKgUp
+ rU95MkNsvLq/t+kEXlA8dVmSg0+Lx2QFRKOcK8QyWcB0hVQgjIBVJazkEyfveDbXI5hq0e
+ W0yd2v/TnsUeA7/X0whXJQi6iUoc6r5fOb7lOvANtQ0GuGK69zvzev3HbhL/eRQB7wcRD+
+ zQJBT/fV5ouyVMxxRbjECw4aSm2XfDLGNfWfjJoCrl+8fl/jjcux2Ut8/0Emt09rKu4Up7
+ P09WNGXXRJyRU1CZ6kBwf3xrXVZVgldAsizbKe1j7+9CnfUbC1VytEpfJJzaXQeYlvdVG+
+ jEyxefYgFiL+h7hmXq0WtfDct01YXuKJyPkRCz3a/iuTRbQaeLmmkvmy3w6PnwmP/iqA/y
+ Tx6//WvWUxGYXSPD47eeIUSz3n4rfNJeQ03vXXt9GJtMdawZJ3HEWlbUzrCJkFjnHRzfMQ
+ M9gMArKrHvlbVDGZrdZQzBtuzGUTberIJo2W5MABkxnhiH0MINwu2PUU9nnZYQuaLjnAnS
+ aBmetna5NpAKHXSjo+nR6YG7sOoP/vZBfWmwO8CF6LkX7Icy/3P8iPXD56uyY6FZxfy1IK
+ qKZ77aS7qDGv10oE9kZechwPInurGy6aAc2dJBYuFSAuGScF06Q02VYHTq4LaRbGpxChLA
+ Hnn+X3o6pFFSeuOPsAiUJ9WTykZumUBekeGBKFsRnYGPFfQdFCweWO/smxGYxnQRyACR7A
+ MD3nhbpi441cP9iQ1fMJ5UI46HUs6d8GHlM2ulVJr8f4bYVxLmzZJAbESTm3eAPEC9+Nm4
+ +fRfCLMHUOAhq5rroCyIJHjERJtMStk44iOMGnlveyVty7LSZHGes/yIgt9iTN4XBBf/Z4
+ c/5FgoLOAaaq6OW7e7mCqwo574VCyg7FkdT2Id3UXrK3mGs5sbj/JXElma81QjqLm8zTOL
+ wOKKIlIWNtkfXlCEbYaqfUahP8LIiHQZVbEMHNzVyMzWNccQi8gzPBaz7dIpkHdoEJP4aB
+ aqvoIuC7DOJM73w3C/nDStcU+yHnpqliD4nf+7PAxfuPJd+G0qTrLpLVA2vhXFq9sqs/Pv
+ /MnsEfDpFxt2Hf0BZqz/vCqVqD/xIbRnUTSag+LAu9i/2IL+NbcpTT5kbi/AUA9cRfeL+e
+ BcCFJHDjYmaebXwvzKX7x7EyaMq8sSd0oNtiQZBhcU9BP6NmFYYZRtd2ygRcd3B2ZR9ZHK
+ akX64f/gmE7f4UDq2fT+v+IPAgM6lUjKU=
 
-On Tue, 1 Dec 2026 at 09:11, Li Wang <liwang@kylinos.cn> wrote:
+Hello,
 
-> With the current virtiofs implementation, these ranges are reusable even before
-> the server has dropped the mappings, and failing here wouldn't permanently
-> take them out of use. Perhaps we could update this comment to reflect the
-> current behavior.
+On a FUSE file system with the write-back cache, a program that writes
+a file, then sets its times or mode through the descriptor (futimens(),
+fchmod()), then closes it, was told about a failed write-back by
+close() up to 6.15.  Since 6.16 the attribute call returns the error
+and close() returns 0.  Programs that treat a failure to set times or
+mode as a warning now report success for data that was not stored.
+mv across file systems (GNU coreutils 9.10 and 9.12) is one: it warns
+"preserving times ...: No space left on device", removes the source
+and exits 0, so the only copy of the file is lost.  gzip removes its
+input the same way, with its warning exit status 2.
 
- Fixed up comment.  Thanks for the review.
+Last good: v6.15 (Fedora's 6.15.10).  First bad: v6.16 (Fedora's
+6.16.12), with the same image.  Building 0c58a97f919c ("fuse: remove
+tmp folio for writebacks and internal rb tree") and its parent
+0c4f8ed498ce with one configuration, the change follows the commit:
 
-Miklos
+  kernel        write, futimens, close    write, fchmod, close    mv
+  parent        futimens 0, close ENOSPC  fchmod 0, close ENOSPC  exit 1, source kept
+  0c58a97f919c  futimens ENOSPC, close 0  fchmod ENOSPC, close 0  exit 0, source removed
+  v7.4-rc5      futimens ENOSPC, close 0  fchmod ENOSPC, close 0  exit 0, source removed
+
+On all three kernels, close() directly after write() returns ENOSPC,
+and so does fsync().  The change acts while the file still has cached
+data at the attribute call, as when mv sets the times right after the
+copy.  With files of 16 KiB to 1 GiB and 0 to 40 seconds between the
+last write and futimens(), ten runs each: on the parent, close()
+returned ENOSPC in 200 of 200 runs, after the attribute call had
+returned it too in 74 of them (files of 16 MiB and more), and mv kept
+its source in 30 of 30 moves of up to 256 MiB; on 0c58a97f919c,
+close() returned it in 0 of 50 runs with no delay and in 50 of 50
+after 40 seconds, when the kernel had written the file back already,
+and mv lost its source in 30 of 30.  virtiofs behaves the same when
+virtiofsd runs with --writeback: in a 6.19 guest whose shared
+directory was full, mv warned, removed the source and exited 0.
+
+Why: fuse_do_setattr() writes the inode out
+with write_inode_now() before a non-truncating SETATTR (fs/fuse/dir.c,
+around line 2215 in v7.4-rc5).  Since 0c58a97f919c the write-back of a
+page ends when its request has ended, so that write-out now waits for
+the server's answer and returns the error, and in doing so clears
+AS_EIO/AS_ENOSPC on the mapping.  fuse_flush() checks the mapping with
+filemap_check_errors() (fs/fuse/file.c, line 494), finds nothing, and
+close() returns 0.  fuse_fsync() uses file_check_and_advance_wb_err()
+(line 587), which is why fsync() through the writer's descriptor still
+reports.  Before the commit, the write-back of a page ended as soon as
+the temporary copy was queued, the attribute call's write-out returned
+before the answer, and the error was recorded later, for close() to
+find.
+
+A fix: when the write-out in fuse_do_setattr() fails and the mapping
+recorded a write-back error, leave the error on the mapping and go on
+with the attribute change, so that fsync() and close() report it as
+before.  NFS made the same choice for getattr in d19e0183a883 ("NFS:
+Do not report writeback errors in nfs_getattr()").  The patch in the
+reply does this.  With it, on v7.4-rc5, futimens() and fchmod() return
+0 and close() returns ENOSPC; mv says "failed to close", exits 1 and
+keeps its source; and the writer's fsync() still returns ENOSPC after
+a duplicate's close, a child's close or a child's exit that follows
+the attribute call (9 of 9 runs).  Over the grid above, run on
+v7.4-rc3 with the same patch, close() returned ENOSPC in 200 of 200
+runs and the attribute call in none.
+
+Another possible fix lets fuse_flush() also check the file's errseq
+cursor without advancing it.  Tried on the same grid, it gives close()
+the error back too, but the attribute call still returns it, so a
+program that checks both is told twice (the attribute call in 138 of
+the 200 runs).
+
+To reproduce, as an ordinary user (fuse-overlayfs, here 1.16, over an
+upper directory on a full tmpfs, mounted in a user namespace; Python 3
+for the calls):
+
+  #!/bin/sh
+  set -e
+  work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
+  cd "$work"
+  cat > calls.py <<'PYEOF'
+  import errno, os, sys
+
+  def result(f):
+      try:
+          r = f()
+          return "0" if r is None else str(r)
+      except OSError as e:
+          return errno.errorcode.get(e.errno, str(e.errno))
+
+  steps = {"futimens": lambda fd: os.utime(fd, (0, 0)),
+           "fchmod": lambda fd: os.fchmod(fd, 0o644), "fsync": os.fsync}
+  for case in sys.argv[2:]:
+      fd = os.open(os.path.join(sys.argv[1], case),
+                   os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
+      out = ["write " + result(lambda: os.write(fd, b"x" * (1 << 20)))]
+      if case in steps:
+          out.append(case + " " + result(lambda: steps[case](fd)))
+      out.append("close " + result(lambda: os.close(fd)))
+      print("; ".join(out))
+  PYEOF
+  unshare --user --map-root-user --mount sh -c '
+    set -e
+    mkdir low back mnt src
+    mount -t tmpfs -o size=8m tmpfs back
+    mount -t tmpfs -o size=8m tmpfs src
+    mkdir back/upper back/work
+    fuse-overlayfs -o lowerdir=$PWD/low,upperdir=$PWD/back/upper,workdir=$PWD/back/work "$PWD/mnt"
+    head -c 1048576 /dev/urandom > src/file
+    # Fill the file system under the upper directory.
+    head -c 16777216 /dev/zero > back/filler 2>/dev/null || true
+    python3 calls.py mnt alone futimens fchmod fsync
+    status=0
+    mv src/file mnt/moved > mv.err 2>&1 || status=$?
+    echo "mv: exit status $status; source still there: $(test -e src/file && echo yes || echo no); stderr: $(head -c 100 mv.err | tr "\n" " ")"
+    fusermount3 -u mnt
+  '
+
+Output on v7.4-rc5 (x86_64 KVM guest, Fedora 44 user space):
+
+  write 1048576; close ENOSPC
+  write 1048576; futimens ENOSPC; close 0
+  write 1048576; fchmod ENOSPC; close 0
+  write 1048576; fsync ENOSPC; close 0
+  mv: exit status 0; source still there: no; stderr: mv: preserving times for 'mnt/moved': No space left on device
+
+On the parent of 0c58a97f919c the second and third lines read
+"futimens 0; close ENOSPC" and "fchmod 0; close ENOSPC", and mv says
+"failed to close 'mnt/moved': No space left on device", exits 1 and
+keeps its source.
+
+Assisted by Claude Code.
+
+#regzbot introduced: 0c58a97f919c
