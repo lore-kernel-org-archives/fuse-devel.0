@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112689;
-	b=MxOApfr63z1eZRGKTvGEl8wKi4Ku5rmlVsAWk4QAVP1S2xgDAf9C0wqoUkNE8TDiKHMt
-	 5EGtXWouHoRhxJusd7mdHrkFEefzFd24g61TCW9CIG30hgLNSR5dU7vQwhiClLCbFeF5s
-	 NcIjH1lOwpW5Si52IY7WFJFuaPdi7XdzTt9vnKamyznYf4guZjH3Qoyw+HpW0NO8lpBgz
-	 KzXdJdi0AhouAiejdanPGAZJTOeUL1a+oU/D+WsqP/Z4BPfZ+9QPd3/9Mq2xljkKJD96C
-	 fOlDOufent3CgL6Nqy3bMXD0vA4MwVe26oBv2PSi/fwJt6DGxX79jhMPwVTNYXkcEdg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112689;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bVP3Dqysb6uLKOFJtBtHi1Irre+DOvzR9y8d4rAjdnM=;
-	b=3YXiTKs5z2ngaskVV7w8zy45akScNySwW2JOEshQbnvQS0eVUlnPqWUXT0kF4bnBQH48
-	 RlYgk7T/kAJhxYt9gHKBJ7NOBN2ifZl1H9CnNZl0qo2RU2iKvSKeFmuVBVnS23dJCPt1u
-	 k0y5F+fC+ZtZ+rQ9nfZQRPahApMiaK/XWBj02Cy0VjVNfov0rDfNSqVAmVAWo+ofBPsPd
-	 sdRr5t+ht7D42XnRC7e9z0P46bK9UeObrry4tbssAW4KmSC32zA7e/SLGdsliUfxUj1Cq
-	 zgq8tUUtNh6bEQ5I72Ez5Eu+VTtEO0JfPtgVPkJ9LEiJGu+XvyWBfNc3iWYA61deE5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796115843;
+	b=C0Rpr3O8S3Xb6dkbIKwwzVqD7lmqt4xzVMC9MOkFVJ/XyQtcHOfD7VDWTMx2urUbpfSN
+	 UcPWRA0X9OEFo9eW+28INDaRT+Q7ijbD60tlLshIwubSLjx37qLX2reEPpz5171PeS/UZ
+	 quFNeAY2SoCU8DTYnDlYWN3Mrybp6so+TrnSyORT45JbUp9eX4e2ypwiYvyrzmBJ9nxBd
+	 EbE3MXfyfJUW0A73s0kzLfu6SVGLjjXisY0WN8agfW3V/JBa9JJWcv+2itpngGDo3R7GA
+	 aXdC+BmIYeEtseuxeYkC8Zwe0IDfbtvpW9oXU/dNlfinhZMkZuVVx4j8gqToRUPLSGg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115843;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
+	b=tWlRa8wfblwE4O1VNzJOByB5tLSTaE/70tg16sq39JJ6LuQIaPij1jdLtQKefzqs1VCu
+	 +Mjm0hsVm0sI/XV7mPDQCGhkURNBu+gJmaPsZSAxSEMjXqJIRB1WaNbq315e2GrBW/kBE
+	 xQv0CfQ/vSw6ropIDtjuTxx8u2FNe7PGH/EAGcRiAZcdmflSvRbkbU3ULVkmib1FMQapA
+	 mwvD1hW0n5cQLT3Go39HLt5qBn1NtmdbjQAeoVQQg+tEDoxtm22a1YL/UYbyKP8bRQ9KK
+	 OjUqGir8e8crmBe0bOKvE2h12IQ7tmFEup4Z+auzQLNsVGu7Q0YeSGRBrYcOlj3b1UQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=szeredi.hu;
+	spf=pass smtp.mailfrom=szeredi.hu;
+	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=OC3eCBoJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555B7606A327;
-	Tue,  1 Dec 2026 08:11:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555B7606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: cab33a9eed5e11f19a56ed5b684f684d-20261201
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:35ec6d3a-080a-43d3-98f5-4fbe68028ae2,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:c7e4a32641bed213d1ddb7d8b6c9973c,BulkI
-	D:nil,BulkQuantity:0,SF:80|81|82|83|102|136|865|898,TC:nil,Content:0|15|50
-	|99,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0
-	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: cab33a9eed5e11f19a56ed5b684f684d-20261201
-X-User: liwang@kylinos.cn
-Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 652966874; Tue, 01 Dec 2026 16:11:20 +0800
-Message-ID: <19f7d367-4ca8-4c4d-a36d-0e365059ba39@kylinos.cn>
-Date: Tue, 1 Dec 2026 16:11:17 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC29606A32C
+	for <fuse-devel@lists.linux.dev>; Tue,  1 Dec 2026 09:04:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC29606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=OC3eCBoJ
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-9496473b511so1364370485a.0
+        for <fuse-devel@lists.linux.dev>; Tue, 01 Dec 2026 01:04:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796115841; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FGsQ+pzOvwQmzOn3kCkDldWhGNFVKOZXVAz0lz55CO/1GXC2NTKZv6VCGXwussI+48
+         ln7S5CqxI1LzjhwlGbHrTm9+sx0DCPeTq2cnQEN6H3VY0j5X2APNxkWbi2lUGghZVbu+
+         4IXFeN3Ar0gq96IgNzjpdb6tFSNiDIXAOZUvmM5VqRW4aD1zqz3x75twAAIsVIqRJQcz
+         7FdKDsS0FB3i7nVjUl4DmJ5PHnK5xV62+TD+nMDfbZ6ob7loWXz5Gu2SqphchBL75Py3
+         ADMk1Icg8kORU5EzzbT6mZTSEkykaA0IbRuf8se/FIVzbNAD5kZtjqWLG7nJqnPDYXhk
+         qiAg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
+        fh=CB7Pn9ys0Be9XaAtLP9z0w+X2fI6i/Y5VDmp/DithJE=;
+        b=WFxa5OGqjyYD3Qb0Qjqx7MrWTpqnOvLmank6J4Xhrf79nKU4GGX6/4EtEjnwPZ0CZ5
+         hgcf2yuM5BVYPPebjS5EN0ve5jhwIR+xIwtrhhwoA3oxwakaaVjDPibZutsnSQoREtdG
+         eAu5b0/RjFO7lTDc8UgLr5S5l3xlFl//mQwDg5IG7RFkZu/BBQW4k2y56Z+xNMX9t4sw
+         5m0jXUwnABZvpm1ZaFoCqHsYTZeYWNu/RMRISEJ95bwpW8ojzollMiYYADNZJ1ND35CO
+         8nxLsdcGcXnCcEIEgP/CcJxCzycIyqD/8TuqP1I/AY1YR6ml29XRNd2NRPILc9Bhqbj0
+         /hvw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=szeredi.hu; s=google; t=1796115841; x=1796720641; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
+        b=OC3eCBoJuGySFRdc59pKIuGs9y4N8XhsGFzIUXZ63HkZMK/SHBGPYZwbcz/7rJ5N3W
+         lUXoR1ZdI77lzhTxZclR1k+JjuMlbKTC01UVHVLkQHqy2L1zaiOSvaJi7gANCZxaYHz9
+         NKguaAy93haxhgK6kgHRiVPh7AaIHcy37zEUs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796115841; x=1796720641;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
+        b=C6kK5eTZde7V+sgtffnQFUJLyr8K+Euk/0XIKkRUBUd7Hv5ubLt0ckKgyzPjcCIggc
+         SQ2RspgUU7UE3ICqJH6ZD+P7JByie7wU3sreTwlCf11aLiuAXv72wOD3GTxnzOwZeqVN
+         clDtwvtOefv2ly7duYa5MRvufsyKxn45YvbEjNvLyjTUVPGfWoLSZ7U28ImlXoljtoLy
+         jzmB7rOFXfrODu3Nu5v1OygvOZBsvuXpq1JwPuTjwYAuUrKv0l75+FUTVCSMOO4UHbf3
+         CwwG8MhvZIPsjm4m3BGkIybG3Tqtgw3Chy36SFOYcfjbvSWwTJo136vBloTZUMSs+e11
+         iRCw==
+X-Forwarded-Encrypted: i=1; AL+hErHwScRa9Fn5iTYYOSK2jr58FOhmEH2u3f9+aKq66186AY/Yhu2z4HuKhFAinj5Duvy4O+0QOPOJFf6X@lists.linux.dev
+X-Gm-Message-State: APuU4Z+719TG1WcTEzTdqqVOjL9lyGpC6kSPf4JEJBLgKraRSybfJ6m4
+	hXboT5FPiMR4xJyKfq0L34yyOp0SvaFQm6rdEFK2sxDT5cWh5PxRx/IBjnDfUPFIiBRA0JUjyLE
+	SH/f8HgtoQ1S45IWLg8/vjJ/YQMQAjFL/B5B0qT6yvw==
+X-Gm-Gg: AZFdTZfKL8Mk0gpvKw7IdoAYHdhD7O2WJ59HjkSQS5uQ951Swx2Ag3RzHQL1aMrQ3Me
+	aHsSD9wNcdmjzOpzfk0yWVsxLwtjxOC5tbnNAFpqrze5+XnQLCQn1t3FW++jRFXKGQszXOe9/Nz
+	UwWhr1rS3akHUdu00RXvbNaAE3KfAUsZFCMTBCC+rGJifA363JEtHhQzTzDoIkMkqabeZZAmqMJ
+	BYh/h50uPZuQ1O9xpHlr4ziEnyUIi7+8KebQmn7GgfwWRPbLlwDiDVNGsJYDa99xJyzOfEsYrxh
+	m4OoLmsV8B9KUhhzXxmpSWPszMvMx4x3nsGe73mO4JehTsFyhh25QQLksBulghHBjoeszzXacy5
+	XTP+ZbLIjVp8kawlKfIvQQaKB9IoprGZPy+5gmA7u8UwzMoe/HWWGpQ1cnRFZ7VYS2TkXew==
+X-Received: by 2002:a05:620a:2585:b0:949:7058:dbcb with SMTP id
+ af79cd13be357-949b35723b2mr6701275785a.14.1796115841057; Tue, 01 Dec 2026
+ 01:04:01 -0800 (PST)
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -62,94 +100,28 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
+References: <20261130143728.326871-1-mszeredi@redhat.com> <20261130143728.326871-2-mszeredi@redhat.com>
+ <19f7d367-4ca8-4c4d-a36d-0e365059ba39@kylinos.cn>
+In-Reply-To: <19f7d367-4ca8-4c4d-a36d-0e365059ba39@kylinos.cn>
+From: Miklos Szeredi <miklos@szeredi.hu>
+Date: Tue, 1 Dec 2026 10:03:49 +0100
+X-Gm-Features: Aa3M54qnq-1J-XSvFlo85kAd2aPNCzPo6wArZmEfDWyikovswE0sJujbVr4f2vA
+Message-ID: <CAJfpegtRBD4wejoUbF_6xeV6dK5ENoYg=xDV8xDbiYnf3hprtg@mail.gmail.com>
 Subject: Re: [PATCH v2 2/4] virtiofs: don't abort DAX removemapping on
  allocation failure
-To: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev,
- virtualization@lists.linux.dev
-Cc: German Maglione <gmaglione@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-References: <20261130143728.326871-1-mszeredi@redhat.com>
- <20261130143728.326871-2-mszeredi@redhat.com>
-Content-Language: en-GB
-From: Li Wang <liwang@kylinos.cn>
-In-Reply-To: <20261130143728.326871-2-mszeredi@redhat.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+To: Li Wang <liwang@kylinos.cn>
+Cc: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev, 
+	virtualization@lists.linux.dev, German Maglione <gmaglione@redhat.com>, 
+	Stefan Hajnoczi <stefanha@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Miklos,
+On Tue, 1 Dec 2026 at 09:11, Li Wang <liwang@kylinos.cn> wrote:
 
-On 30/11/2026 22:37, Miklos Szeredi wrote:
-> dmap_removemapping_list() allocates an array of fuse_removemapping_one
-> entries to batch the FUSE_REMOVEMAPPING request, and returns -ENOMEM if
-> that fails.
-> 
-> The batch array is only a convenience: dmap_removemapping_one() already
-> sends a single entry entirely from the stack.  Move it above
-> dmap_removemapping_list() and use it to remove the ranges one at a time
-> when the array cannot be allocated.  That is slower, but it cannot fail
-> for lack of memory, and it only happens under memory pressure.
-> 
-> While at it, initialize ret, which was left uninitialized if the list
-> passed in was empty.  The current caller checks for that beforehand, so
-> this is not a bug today.
-> 
-> Fixes: c2d0ad00d948 ("virtiofs: implement dax read/write operations")
-> Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-> ---
->  fs/fuse/dax.c | 49 +++++++++++++++++++++++++++++++------------------
->  1 file changed, 31 insertions(+), 18 deletions(-)
-> 
-> diff --git a/fs/fuse/dax.c b/fs/fuse/dax.c
-> index e20a5ae6fecc..c5bbb5d91026 100644
-> --- a/fs/fuse/dax.c
-> +++ b/fs/fuse/dax.c
-> @@ -248,18 +248,46 @@ static int fuse_send_removemapping(struct inode *inode,
->  	return fuse_simple_request(fm, &args);
->  }
->  
-> +static int dmap_removemapping_one(struct inode *inode,
-> +				  struct fuse_dax_mapping *dmap)
-> +{
-> +	struct fuse_removemapping_one forget_one;
-> +	struct fuse_removemapping_in inarg;
-> +
-> +	memset(&inarg, 0, sizeof(inarg));
-> +	inarg.count = 1;
-> +	memset(&forget_one, 0, sizeof(forget_one));
-> +	forget_one.moffset = dmap->window_offset;
-> +	forget_one.len = dmap->length;
-> +
-> +	return fuse_send_removemapping(inode, &inarg, &forget_one);
-> +}
-> +
->  static int dmap_removemapping_list(struct inode *inode, unsigned int num,
->  				   struct list_head *to_remove)
->  {
->  	struct fuse_removemapping_one *remove_one, *ptr;
->  	struct fuse_removemapping_in inarg;
->  	struct fuse_dax_mapping *dmap;
-> -	int ret, i = 0, nr_alloc;
-> +	int ret = 0, i = 0, nr_alloc;
->  
->  	nr_alloc = min_t(unsigned int, num, FUSE_REMOVEMAPPING_MAX_ENTRY);
->  	remove_one = kmalloc_objs(*remove_one, nr_alloc, GFP_NOFS);
-> -	if (!remove_one)
-> -		return -ENOMEM;
-> +	if (!remove_one) {
-> +		/*
-> +		 * The ranges are not reusable until the server has dropped
-> +		 * the mappings, and the request is never retried, so failing
-> +		 * here would take them out of use for good.  Fall back to
+> With the current virtiofs implementation, these ranges are reusable even before
+> the server has dropped the mappings, and failing here wouldn't permanently
+> take them out of use. Perhaps we could update this comment to reflect the
+> current behavior.
 
-With the current virtiofs implementation, these ranges are reusable even before 
-the server has dropped the mappings, and failing here wouldn't permanently 
-take them out of use. Perhaps we could update this comment to reflect the 
-current behavior.
+ Fixed up comment.  Thanks for the review.
 
-Reviewed-by: Li Wang <liwang@kylinos.cn>
-
-Thanks,
-Li Wang
-
-
+Miklos
