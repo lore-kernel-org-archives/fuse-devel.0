@@ -1,63 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796241034;
-	b=SnzM8fmfs14X5SVCyKvfx0sjGFTe/61/CnPAFA3Cum+Hcp54bCOgrIbcZGVTLi0da5Jj
-	 qWlgkDCFS6hNjwKhUZ2qXABaou6dMQeZ1tS1xDWWZloKUibn7xLsZ8tElzaR6Dh8vXG0a
-	 sc4OdtIqvTP9dohHgv7OvTZSrxmHUdHwfm5jdFuNQRQ72hEhVwQBYQMwBmlOS+M/eEVkA
-	 77nF4XvhhV/u6U5EkVEagFHr3IchAUyw9PetdljTt4CZxOfcp7KW/CFZ99eUseJnK5skn
-	 Wsbj/s9Zat1Oski/CkUyHJlNwlkRbT0XqHBTQ3E7OwO8JOaiVYybLghahCEHL118QOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241034;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=/WfAWuI4PFezI112sTGHsp9FEizrJWpLmDXbsG3eY9A=;
-	b=XsOcRVF+Z+bt4ayIMVcgI3aZThR/xSVfhK6E2Fymdo2YFKGL5R6eVW7Fyx5DRvBqVuZY
-	 ETbEH9bLeshG21iwlnM1FNuJohC+yokdQYVnwbXvv9Jq3E7z448b20caYSxNBsyfkGjb0
-	 iUcKFYbM6Kw40kzwzY4a/s7+j4Q36hX6AAAW5ZwuvOmJhChRllSeZLh5EPRr856erho3J
-	 Pu0a9bCWVIY2RIJLIxocR9gHrxTSc9zSyHmJbCKVUNuL4t4FkUIeBAyU4ifiHUxrRWUgr
-	 uM8OrMobPgk8Xtz1jYAfUXmUA4+xHB55M1VhNWRIkWuhNVJu8BF+KbB4PnGOJYkCOCQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=EjQejeuk;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796241097;
+	b=2qtJC6/T1F3h0WiYOE/qmZEm4Rl2iUxrIXI0BAFL3lLeT7XJem8VeeUWljm1g+QUeOQN
+	 sMHUtb1Y9pJLIqhxQGPL5CIAP0Qba0OILxa5l32dtkV5MhX7bFGIQGMA8psKGOrrHhP+f
+	 tmEmNgdKLXwpzf60sl7d5I8Sr6kxRgxtT+ObN8q5micxcI1/pgHfdYRe7a8uPho2bb2PQ
+	 jFcbyzAFfLLPM540JOsRyRI2K4Z+26WcT9uc4XWhxjIaJn9FL/6pYyfkdxw6x5QDxfqQN
+	 zmTXqh0MN+Hvmh/2IjpzKr0OZqIeI5ky8iqu1wJzlCVZf9dl4KtK255bj/lyQXdbXhw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241097;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ek5rd38t9KZ7/R1sbIIUQ8skhzto5j91HwqaL+Z1OW8=;
+	b=BdfOq4M3KhkZTGL9u/6v0qhOcQvBbf6gSAeC1uChVyiFam3hUyebNZMNShLtolOE/UC3
+	 VU228tYmH+CNi6NzeyW99kF+/hIBUqie2tPhkE0LOZlte8zCVFoT84dLHgfWEfikIEdmF
+	 V95iROvse1TA0itwSQ0pVspq4/umMbK5XD5eNdGuoBhlAjd9uevK/YMx193G1E910Yq9u
+	 OOvICOtF0uAazXloLa5Lo2Fx+D8UFkmEqBgschf4qQB39c/LGYQvYg7HcxfrW4VtrLyKn
+	 nl1Yw4WXetvcy+WhahuN23DiGYAf4sXEPHJZwCBnTjHBX99sNqpokUkM7P8RFD32B/g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3wFXNcU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07993606A322
+	for <fuse-devel@lists.linux.dev>; Wed,  2 Dec 2026 19:51:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3wFXNcU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796241096;
+	b=YxGTz+MkveENTj4Y57isopUsxooDC+L5XDe+9wMwUqYkN6Cm5Fpo66PbSGghQHQ1CuUV
+	 zHTP7diwscDzgSSGn+GJicvHRPqGFbHlvw2T+kJfERhRtHeEYQxo2Tc9nHX33SiEq7ktJ
+	 BVaenxjccyaU9eQ2zZ53zZbTF9T820hrG4DFataRuZRIuuO3ryOUQ8GL9+cM0fiVTcsJq
+	 8yRcRaQeu782+swUrKAK2s++285gzt9T9jqrkxsVlcEoYp8yU6+uwNZhSRdjIynYdROXJ
+	 t1FuHDZylezapu3K41Tm7i0U9AJCJMhaC2gr3GWFbvspoXK1987A1kRDQzDhSCyGWmg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796241096;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ek5rd38t9KZ7/R1sbIIUQ8skhzto5j91HwqaL+Z1OW8=;
+	b=EdA/XhX/1P8V2wBXx607P3TyZJq55J90aUwYLDfr9rhzLgYiHQAntn/IJFenVU+/Ms0E
+	 nu+k8zosESyVbsudpM4O+HvhTLEMnl+xypWEy4w1JNuCEZzoYojUzsA8thpcQnDzerL5c
+	 RQH2M8bJcc5ccF1CoTePcmidOHqFZLOIbJLEgKT6yU8oLLJ9/PRZvwCdpYY7NKzWbIAfN
+	 rdE+EVtQYbHrlTh/3WyEzrbiITaUVONRre+gwnp/d3pvpeqMC6MxP3HNVt5s9/zn1a056
+	 9sShVyAK3OuW4mQlLGihKp8ndbm7i5/S8V/C4VSYQ1yKUGbdTOGzE76Ihlx9jjc2/dQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E8AF606A32C
-	for <fuse-devel@lists.linux.dev>; Wed,  2 Dec 2026 19:50:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E8AF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=EjQejeuk
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 9A855410E0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1796241033; bh=/WfAWuI4PFezI112sTGHsp9FEizrJWpLmDXbsG3eY9A=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=EjQejeuki/7GV5+KECM+poihcgufb5g+acbaSRKn6sI1mVWcDpS+vKxiOka1/eRKb
-	 obNRLtHoP5tWnPzUf24WPNn0ytHp9ygDOlbCSAGnY/2s9Mp4NLHUWG/1ZJvpQrxbl9
-	 RU5jMt0wO4ze+7RIPnTY+3SXaipy2k6AsX28tPaFWdCiAZPQ0Vd4mnXGOBezhB8mDh
-	 TFeSLN9pwjuntOksEGd8n6KgX7GsijY5sW15IwTz98FBiQg/NFoe3pjZxlcvX66Iji
-	 JZcrw3aqVY0ZLD4rVxRYtyS/ClyBwVp3GBidZ6OVeVELofLSV1mcTnOHYrATHrL+hb
-	 0VRNqp6FrO+wQ==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 9A855410E0;
-	Wed,  2 Dec 2026 19:50:33 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Randy Dunlap <rdunlap@infradead.org>, Prashant Aithal
- <prashant.aithal@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>
-Cc: fuse-devel@lists.linux.dev, linux-doc@vger.kernel.org
-Subject: Re: [PATCH] Documentation: fuse: fix typos in fuse-caches.rst
-In-Reply-To: <d68f0fa8-7839-4bd3-828a-09a4938026a0@infradead.org>
-References: <CA+tAuhOC7ifPWgWJDTPF03nzF82VdaFSi+RSxEeNMNbS1-9F2Q@mail.gmail.com>
- <d68f0fa8-7839-4bd3-828a-09a4938026a0@infradead.org>
-Date: Wed, 02 Dec 2026 12:50:32 -0700
-Message-ID: <874icvbgxj.fsf@trenco.lwn.net>
+	by smtp.kernel.org (Postfix) with ESMTPS id 9703A1F00896;
+	Wed,  2 Dec 2026 19:51:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796241096;
+	bh=Ek5rd38t9KZ7/R1sbIIUQ8skhzto5j91HwqaL+Z1OW8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=f3wFXNcUeVzagjFRXmTqsLGCZS1kdXIbB72o00gxNyB90LTLo9ZOQlIBqnfmfD8TL
+	 mp9olJK0kN7oUxxJ8zNL1a6CB0c2Oj/NgBW2N1mZiB8+i4n/L5d7K5JxYqs/nT70gJ
+	 DRfEt16Juu4sE7VHmEnQmikKJQZAlPEcjnlN+t9LOttZaN1A0SL0hU0gZ+Q13E24uU
+	 tRfsvS8VyqvJpkpwqopBYjpAhy/gIa2C7IIMt6O8PCvb7vUvx+xV01JsvZi9rZNGxT
+	 wHdmgaeKS7O9wz4SIWmszXMmQKWcFIldQ5MXxxJzRVCAnVGsK2lQL+o+c8L6phtKb3
+	 B+osIj7J97gaQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EBC934F60A;
+	Wed,  2 Dec 2026 19:51:32 +0000 (UTC)
+From: bob via B4 Relay <devnull+bobmcd.tuta.io@kernel.org>
+Date: Thu, 03 Dec 2026 01:21:25 +0530
+Subject: [PATCH] fuse: fix stale @dax kernel-doc for struct fuse_conn::vdax
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -67,20 +82,77 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-fix-h1-fuse-vdax-doc-v1-1-266ddef82cf0@tuta.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDQAyF4atI1g2YVCx6ldKFZjI1LrRMqgji3
+ TvW5Qfv/Tu4JlOHttgh6Wpu85RBtwJk6Ka3ooVs4JJr4vKO0TYcCOPiimvoNgyzIDNFkUdsqKk
+ gXz9J8+6ffb4u+9KPKt+zBcfxA9Kvf7l4AAAA
+X-Change-ID: 20261203-fix-h1-fuse-vdax-doc-221fcc7f9194
+To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>
+Cc: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev, 
+ bob <bobmcd@tuta.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796241092; l=1730;
+ i=bobmcd@tuta.io; s=bobkernel; h=from:subject:message-id;
+ bh=ctNCiw3VswF0Wwc/h3re6TjSP2B3VE3FZqziZHdgmIU=;
+ b=t9GQ9dr6JBLkEjFCRfV5tnkWozBJsZrfHfhRDT4SGL0ZiSv45+c1YGVWyTTaF2T0j2kBmW85d
+ b9XUF4cXMipAx4FARCW9grZU3cZWsZaPnh/ap4f1Swg1Flgf+F9+BTU
+X-Developer-Key: i=bobmcd@tuta.io; a=ed25519;
+ pk=1I3MOmmgXLU7ne0uZsAkBoECke8R/Utq8jOgu673kT8=
+X-Endpoint-Received: by B4 Relay for bobmcd@tuta.io/bobkernel with
+ auth_id=1726
+X-Original-From: bob <bobmcd@tuta.io>
+Reply-To: bobmcd@tuta.io
+Content-Transfer-Encoding: 7bit
 
-Randy Dunlap <rdunlap@infradead.org> writes:
+From: bob <bobmcd@tuta.io>
 
-> On 11/28/26 12:29 AM, Prashant Aithal wrote:
->> Fix a misspelling of "successfully" in the cache descriptions
->> for lookups and dentry revalidation, in two places.
->> 
->> Signed-off-by: Prashant Aithal <prashant.aithal@gmail.com>
->
-> Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Commit b6397651e5ef ("fuse: use "vdax" naming for virtiofs DAX")
+renamed the member 'dax' of struct fuse_conn to 'vdax', but the
+kernel-doc comment above it still documents '@dax'. scripts/kernel-doc
+therefore warns:
 
-This is the third independent fix of this typo that you have acked :)
+  fs/fuse/fuse_i.h:824 struct member 'vdax' not described in 'fuse_conn'
+  fs/fuse/fuse_i.h:824 Excess struct member 'dax' description in 'fuse_conn'
 
-Problem was fixed at the beginning of November, thanks.
+Update the comment to name the member @vdax. Documentation only, no
+functional change.
 
-jon
+This issue was found with scripts/kernel-doc by an AI coding assistant
+(Claude Opus 5.5), which also drafted this patch. It has been checked
+with scripts/kernel-doc -none -Wall (the two warnings above are gone),
+and fs/fuse/dev.o, which includes the header, was compile-tested with
+W=1 and smatch on x86_64 allmodconfig without new warnings. Not
+runtime-tested (documentation-only change).
+
+Fixes: b6397651e5ef ("fuse: use "vdax" naming for virtiofs DAX")
+Signed-off-by: bob <bobmcd@tuta.io>
+---
+fuse: fix stale @dax kernel-doc for struct fuse_conn::vdax
+---
+ fs/fuse/fuse_i.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+index e0992fcbcc55..1f32c7a26a95 100644
+--- a/fs/fuse/fuse_i.h
++++ b/fs/fuse/fuse_i.h
+@@ -802,7 +802,7 @@ struct fuse_conn {
+ 	/** @vdax_mode: Virtiofs DAX mode */
+ 	enum fuse_vdax_mode vdax_mode;
+ 
+-	/** @dax: Dax specific conn data, non-NULL if virtiofs DAX is enabled */
++	/** @vdax: Dax specific conn data, non-NULL if virtiofs DAX is enabled */
+ 	struct fuse_conn_vdax *vdax;
+ #endif
+ 
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-fix-h1-fuse-vdax-doc-221fcc7f9194
+
+Best regards,
+--  
+bob <bobmcd@tuta.io>
+
+
