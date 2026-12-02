@@ -1,58 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183461;
-	b=joUhPw5pkMzKWYNclADWryrzHrMOV9Yr/pB/KpQEGU4Yh8avM4ReJgsweYNK5FGU+JKO
-	 JqP81m77JjkGZxdnzQdGyuCX2fvQQrBq2249dB9Co5Kjdbppc9kZJX9xrUCMNdfzBCYpq
-	 kifIsHlolkd7pg8Al9tYmzfvVgrY9lSqEA+BE8E7+5hTBO7eZoBDpU7pFuFgurgJm57AI
-	 B5Xgre1r6t2G4na/PYfjMLbkAyuJvyP5yOx2c0GAqSkAGhVMo9PRNJ6MUhe6tCTyz6jbV
-	 vtfz+BCl1tqbPxoD+1jXYG7/ztubT77u0K6lZG9C6OctSkXR7K0uIqAcMEZAI+zlDRA==
+	t=1796200250;
+	b=TeRKja/TQnwWStheXdQuzuTnHOEMQmDVBOca5ESwpPLHbYB/yor8YkGU7eYAdHZFIPzC
+	 AwP4lMlcgINPHidRS/vy5dmtnUXkWFzD6b9VvBkjjQ47hbaj0kRcQFdR3V7StDbPwMaH7
+	 f1vUpqAT+5TGHIltjFRVKD5t9u14sjWpAtwnYKcTvJXTvZDWDYQq988DrhMnx2KHraufu
+	 coPwcc2DUiwGbcvPwpTrQ3GbLHRf2r9aUGGdLDKQr+C+WYlAwkiIAqUiGkJyUH8eNKjey
+	 26cUYVHq6UxoeteK7ZuahD1Tj02QcQFbNRL0UEmER42XdZc1MN+EWLzcJVNCfmo/c9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183461;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ROqxQ2tcG5z0kC7s5BxJdkUI8rTIpw6YQyGtr7sCCFg=;
-	b=FmpJAWsuT0PoIhOaQS7MMZjOAmQ/YOWf+bytT5JzKR4W0xstrAOqjFawWNDLS++Wf06o
-	 x9N2IQbjz6oT54yVIUV/SmuvwQ1JVCdi7eYZiMz2mot845Tkn1UOqVmHG5HO/m3PTm61y
-	 KSoHt1b5NPBjPvPD4JAq1u1mPdPlV4/QPrKiA24URw9TYIC0F5uKOr5hGBPbJyWRLq4sE
-	 EGnoy/Ojr8iWHTajZBwCj1FY0YGrqQsQamLKprZg4jBlwXmUW8NGzKcSBcFqefeoU1qNF
-	 Qzn8c6TQTFs3SJdb5Hau2lkvxYg+2ME0QmoPyOsNX6N3ikAVKasIEqNuMWBrPIb9xmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200250;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=f7oM8ppR7a19BnQF7ecB+QIh78AD+JTEg9GfOb6XMbw=;
+	b=zMaMLXV0bb0DHf870FuJbcUChTp3IXpEHaTL+EzILQS53jNm4HLRhCkraOSxaKesMeZb
+	 XwT64+1CgyCbs4h7QM0qJ2PiQCGRFdlCRf2UshHZxiLl0mIJtyzCmhG5ZZBbW0JEV7+5f
+	 yl6Rfi+k2t8EZPWl2OO2JmwYfCfIHS1nfhRy6YmJ/IdJ8EMGjV+Szyn1zEhFBZb1MGGzy
+	 TFMMT0iuXJF3ktpv/6vRuLNBfglQ4coeAIaMVVQGNbfk+2g0h3xrl3AzmMANLJaTiHBl7
+	 ymcyuRDYC7ZFYwn0ZeBRt2pTAiKyYOtC3fhwqNWPl8DzkSAM9t1xgqwC7QbJVrN53ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8f37uJT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44DBF606A32E;
-	Wed,  2 Dec 2026 03:50:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44DBF606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 934f8cf6ee0311f19a56ed5b684f684d-20261202
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:f5147117-8b8a-4e7b-a7f5-4e7f0824ece4,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:0a0710b604c05a538589bed1cf6aa768,BulkI
-	D:nil,BulkQuantity:0,SF:80|81|82|83|102|865|898,TC:nil,Content:0|15|50|99,
-	EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
-	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 934f8cf6ee0311f19a56ed5b684f684d-20261202
-X-User: liwang@kylinos.cn
-Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 1329825053; Wed, 02 Dec 2026 11:50:54 +0800
-Message-ID: <a3cc57e2-5129-4d5f-8422-9fe39b4ff96d@kylinos.cn>
-Date: Wed, 2 Dec 2026 11:50:51 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4443606A322;
+	Wed,  2 Dec 2026 08:30:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8f37uJT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C2B1F00893;
+	Wed,  2 Dec 2026 08:30:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796200250;
+	bh=f7oM8ppR7a19BnQF7ecB+QIh78AD+JTEg9GfOb6XMbw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=W8f37uJTyxw5BY2lI8U/SECWMxpRAi6ZuIc3VRfSs+otm50dEt41O7hYlChtj6bUW
+	 zozPAKKXht6gJQ7XT9wWprSME08hXNeVDUD963rPS6+0kp0OknhPP3JTh46FH6U1UY
+	 UUi9YsJ0B1os0tjycbBivTlRpH9t21yzs9ow9nCsSd/5QAcGW+iSWvF/Wta0RlM8jF
+	 EQ6H1bGR5mg0B21uJXJCBPpPsGeYKLe4HR8U+Qv4xPrpoYeYKHNrs1awNdeSbuKc1y
+	 tNyR6K2IYxl81YuEeAmNup6AasSMDfeLDrP3yZb4tM9GA7zJ7DerNl9lWO2Fb2erhz
+	 nO9/eMVZgQSzA==
+From: Christian Brauner <brauner@kernel.org>
+To: Jan Kara <jack@suse.cz>
+Cc: linux-fsdevel@vger.kernel.org, 
+ Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, 
+ Mike Marshall <hubcap@omnibond.com>, 
+ Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, 
+ Dave Kleikamp <shaggy@kernel.org>, jfs-discussion@lists.sourceforge.net, 
+ Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+ linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, 
+ fuse-devel@lists.linux.dev, linux-block@vger.kernel.org, 
+ Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
+ Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org
+In-Reply-To: <20261123085601.21199-1-jack@suse.cz>
+References: <20261123085601.21199-1-jack@suse.cz>
+Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
+Message-Id: <20261202-korallen-unabsehbar-helft-97c2e9bd4c9c@brauner>
+Date: Wed, 02 Dec 2026 09:30:42 +0100
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -62,80 +68,62 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/5] fuse: don't take a lookup count on the root inode
-To: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev,
- virtualization@lists.linux.dev
-Cc: German Maglione <gmaglione@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-References: <20261201105855.430993-1-mszeredi@redhat.com>
- <20261201105855.430993-4-mszeredi@redhat.com>
-Content-Language: en-GB
-From: Li Wang <liwang@kylinos.cn>
-In-Reply-To: <20261201105855.430993-4-mszeredi@redhat.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-Hi Miklos,
+On Mon, 23 Nov 2026 10:00:35 +0100, Jan Kara wrote:
+> this series is a result of my audit of I_DIRTY_* state handling fixes. Over the
+> years some pointless code or code with smaller or larger bugs has accumulated
+> in filesystems around handling of inode dirty state. In particular testing
+> for I_DIRTY_PAGES is very subtle (and racy without holding i_lock), some places
+> forget that I_DIRTY_TIME also means inode has dirty metadata etc. So this
+> patch set removes direct checks of dirtiness state from filesystems and either
+> change them to directly testing PAGECACHE_TAG_DIRTY or to a helper function
+> which performs appropriate dirtiness check reliably. I think this has gathered
+> enough feedback to enter VFS tree now.
+> 
+> [...]
 
-On 01/12/2026 18:58, Miklos Szeredi wrote:
-> The root inode is not obtained through a lookup, so the server holds no
-> lookup count for FUSE_ROOT_ID and must never be sent a FUSE_FORGET for
-> it.  fuse_iget() increments nlookup for every inode it instantiates,
-> though, leaving the root with a lookup count of one that does not
-> correspond to anything on the server side.
-> 
-> This is harmless today: the root inode is pinned by sb->s_root for the
-> lifetime of the mount, and the only eviction happens from
-> generic_shutdown_super(), which clears SB_ACTIVE before calling
-> evict_inodes(), so fuse_evict_inode() never acts on the count.  That
-> makes the invariant depend on eviction ordering rather than on anything
-> explicit, which is a trap for future changes to that logic.
-> 
-> Drop the bogus reference where it is taken, the same way
-> fuse_fill_super_submount() already does for the duplicate root of a
-> submount.
-> 
-> No functional change.
-> 
-> Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-> ---
->  fs/fuse/inode.c | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-> index 344fcb55a64b..7849cbbdcab6 100644
-> --- a/fs/fuse/inode.c
-> +++ b/fs/fuse/inode.c
-> @@ -1085,12 +1085,23 @@ dev_t fuse_conn_get_id(struct fuse_conn *fc)
->  static struct inode *fuse_get_root_inode(struct super_block *sb, unsigned int mode)
->  {
->  	struct fuse_attr attr;
-> +	struct inode *inode;
-> +
->  	memset(&attr, 0, sizeof(attr));
->  
->  	attr.mode = mode;
->  	attr.ino = FUSE_ROOT_ID;
->  	attr.nlink = 1;
-> -	return fuse_iget(sb, FUSE_ROOT_ID, 0, &attr, 0, 0, 0);
-> +	inode = fuse_iget(sb, FUSE_ROOT_ID, 0, &attr, 0, 0, 0);
-> +	/*
-> +	 * The root is not looked up, so the server holds no lookup count for
-> +	 * it and must never be sent a FUSE_FORGET for FUSE_ROOT_ID.
-> +	 * fuse_iget() incremented nlookup, though, so undo it here.
-> +	 */
-> +	if (inode)
-> +		get_fuse_inode(inode)->nlookup--;
+Applied to the vfs-7.5.writeback branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.writeback branch should appear in linux-next soon.
 
-Just a thought: fuse_iget()'s semantics are simply to look up or allocate 
-the client-side inode by nodeid, which does not necessarily map 1:1 to a server 
-lookup (for example, fuse_get_root_inode() and fuse_fill_super_submount() are 
-local operations and do not issue a server lookup). It might be worth considering 
-adding a bool nlookup parameter to fuse_iget() to control whether nlookup is incremented, 
-avoiding the somewhat awkward nlookup-- dance in callers.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-Reviewed-by: Li Wang <liwang@kylinos.cn>
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-Thanks,
-Li Wang
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.writeback
+
+[01/13] bdev: Drop pointless loop from blkdev_flush_mapping()
+        https://git.kernel.org/vfs/vfs/c/ad65f26a4d9d
+[02/13] xfs: Drop pointless I_DIRTY_PAGES check in xfs_can_free_cowblocks()
+        https://git.kernel.org/vfs/vfs/c/7fd3a7d32e05
+[03/13] orangefs: Check PAGECACHE_TAG_DIRTY instead of I_DIRTY_PAGES inode state
+        https://git.kernel.org/vfs/vfs/c/966cc230ee14
+[04/13] fs: Provide inode_is_dirty() helper
+        https://git.kernel.org/vfs/vfs/c/f0a63a136559
+[05/13] jfs: Use inode_is_dirty() in jfs_fsync()
+        https://git.kernel.org/vfs/vfs/c/8a9e30dfe67f
+[06/13] gfs2: Avoid racy dirtiness check in gfs2_fsync()
+        https://git.kernel.org/vfs/vfs/c/f39090624122
+[07/13] fuse: Use inode_is_dirty() check in fuse_evict_inode()
+        https://git.kernel.org/vfs/vfs/c/a28313a320a9
+[08/13] fs: Provide inode_or_folios_dirty() helper
+        https://git.kernel.org/vfs/vfs/c/a97fc22490cb
+[09/13] gfs2: Fix dirtiness checks in gfs2_write_inode() and evict_linked_inode()
+        https://git.kernel.org/vfs/vfs/c/bf75fbb61590
+[10/13] afs: Use inode_or_folios_dirty() in afs_evict_inode()
+        https://git.kernel.org/vfs/vfs/c/d7119953e3ad
+[11/13] nfsd: Use inode_or_folios_dirty() for dirtiness check in wait_for_concurrent_writes()
+        https://git.kernel.org/vfs/vfs/c/2033323e6063
+[12/13] fscrypt: Use inode_or_folios_dirty() instead of explicit state check
+        https://git.kernel.org/vfs/vfs/c/42d96db8d6da
+[13/13] fs: Use inode_or_folios_dirty() in __inode_lru_list_add()
+        https://git.kernel.org/vfs/vfs/c/ed23fd396ee9
+
