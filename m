@@ -1,78 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796241097;
-	b=2qtJC6/T1F3h0WiYOE/qmZEm4Rl2iUxrIXI0BAFL3lLeT7XJem8VeeUWljm1g+QUeOQN
-	 sMHUtb1Y9pJLIqhxQGPL5CIAP0Qba0OILxa5l32dtkV5MhX7bFGIQGMA8psKGOrrHhP+f
-	 tmEmNgdKLXwpzf60sl7d5I8Sr6kxRgxtT+ObN8q5micxcI1/pgHfdYRe7a8uPho2bb2PQ
-	 jFcbyzAFfLLPM540JOsRyRI2K4Z+26WcT9uc4XWhxjIaJn9FL/6pYyfkdxw6x5QDxfqQN
-	 zmTXqh0MN+Hvmh/2IjpzKr0OZqIeI5ky8iqu1wJzlCVZf9dl4KtK255bj/lyQXdbXhw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241097;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ek5rd38t9KZ7/R1sbIIUQ8skhzto5j91HwqaL+Z1OW8=;
-	b=BdfOq4M3KhkZTGL9u/6v0qhOcQvBbf6gSAeC1uChVyiFam3hUyebNZMNShLtolOE/UC3
-	 VU228tYmH+CNi6NzeyW99kF+/hIBUqie2tPhkE0LOZlte8zCVFoT84dLHgfWEfikIEdmF
-	 V95iROvse1TA0itwSQ0pVspq4/umMbK5XD5eNdGuoBhlAjd9uevK/YMx193G1E910Yq9u
-	 OOvICOtF0uAazXloLa5Lo2Fx+D8UFkmEqBgschf4qQB39c/LGYQvYg7HcxfrW4VtrLyKn
-	 nl1Yw4WXetvcy+WhahuN23DiGYAf4sXEPHJZwCBnTjHBX99sNqpokUkM7P8RFD32B/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3wFXNcU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07993606A322
-	for <fuse-devel@lists.linux.dev>; Wed,  2 Dec 2026 19:51:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3wFXNcU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796241096;
-	b=YxGTz+MkveENTj4Y57isopUsxooDC+L5XDe+9wMwUqYkN6Cm5Fpo66PbSGghQHQ1CuUV
-	 zHTP7diwscDzgSSGn+GJicvHRPqGFbHlvw2T+kJfERhRtHeEYQxo2Tc9nHX33SiEq7ktJ
-	 BVaenxjccyaU9eQ2zZ53zZbTF9T820hrG4DFataRuZRIuuO3ryOUQ8GL9+cM0fiVTcsJq
-	 8yRcRaQeu782+swUrKAK2s++285gzt9T9jqrkxsVlcEoYp8yU6+uwNZhSRdjIynYdROXJ
-	 t1FuHDZylezapu3K41Tm7i0U9AJCJMhaC2gr3GWFbvspoXK1987A1kRDQzDhSCyGWmg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796241096;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ek5rd38t9KZ7/R1sbIIUQ8skhzto5j91HwqaL+Z1OW8=;
-	b=EdA/XhX/1P8V2wBXx607P3TyZJq55J90aUwYLDfr9rhzLgYiHQAntn/IJFenVU+/Ms0E
-	 nu+k8zosESyVbsudpM4O+HvhTLEMnl+xypWEy4w1JNuCEZzoYojUzsA8thpcQnDzerL5c
-	 RQH2M8bJcc5ccF1CoTePcmidOHqFZLOIbJLEgKT6yU8oLLJ9/PRZvwCdpYY7NKzWbIAfN
-	 rdE+EVtQYbHrlTh/3WyEzrbiITaUVONRre+gwnp/d3pvpeqMC6MxP3HNVt5s9/zn1a056
-	 9sShVyAK3OuW4mQlLGihKp8ndbm7i5/S8V/C4VSYQ1yKUGbdTOGzE76Ihlx9jjc2/dQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796283299;
+	b=p4XQramxpcTy/8A8j9QDfl5Fz9RwrrAPOW7zkm+qA8z4eetovmgzyluvs11BDZoEbdsJ
+	 LJoKAL8DQSyEFaeLnoqBZTLOU7WY5UhHhdEmiZxzE2hRsYe1lZG/Vq56pezHkvEbU2gDw
+	 2Ot2ZsIWwBmy57mMup73KRCxXLwDMxOmh3bWZ43p9Jfb7JiTnFxpWNjwDBvlr3K3QZkYu
+	 GccxfH/nBb+pp6gY0c8IXMPoSFVVDxJMJrPCLzOnD0Lc9wPNGTbyZJ8irw39pnDnL1gqR
+	 M4Bi9uS4hl3jwUNw+IYrTksLAPepa5+26Yudvq4rj057aBShCGuDIIC1PTWhXU1hKkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283299;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
+	b=eNnR9sj/Pn9SOMygYeSdLlBjZ0ZN2m+hokYeuH7QipPK0QtaGVW56EDRicH87bFXJDOa
+	 JsK5u7Kvi6XGSkSOGVC0OBRguq8NDEowQj8tT4UbskC8T/O+nszueLSjsEahujcLYDVeg
+	 3PbJmKUkVIW49OVZ44sg2FJeNzse3A0W9L+8GlzONx/mfcy/Q8TNXYrQ12G+AtO6tD4SN
+	 MDxVt01P4NhL+/W2Ys8OBTHV8U6zc/PDLJEfahhxuXO5EhiKFhG8nZaaH9eZwfC7VDrFP
+	 AGumtkSuBi97TOCYgzjj2uwPp/x1XZoB2nVn/LKSAYHGgdHihLkrHboEG7VyL/z1MiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9703A1F00896;
-	Wed,  2 Dec 2026 19:51:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796241096;
-	bh=Ek5rd38t9KZ7/R1sbIIUQ8skhzto5j91HwqaL+Z1OW8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=f3wFXNcUeVzagjFRXmTqsLGCZS1kdXIbB72o00gxNyB90LTLo9ZOQlIBqnfmfD8TL
-	 mp9olJK0kN7oUxxJ8zNL1a6CB0c2Oj/NgBW2N1mZiB8+i4n/L5d7K5JxYqs/nT70gJ
-	 DRfEt16Juu4sE7VHmEnQmikKJQZAlPEcjnlN+t9LOttZaN1A0SL0hU0gZ+Q13E24uU
-	 tRfsvS8VyqvJpkpwqopBYjpAhy/gIa2C7IIMt6O8PCvb7vUvx+xV01JsvZi9rZNGxT
-	 wHdmgaeKS7O9wz4SIWmszXMmQKWcFIldQ5MXxxJzRVCAnVGsK2lQL+o+c8L6phtKb3
-	 B+osIj7J97gaQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EBC934F60A;
-	Wed,  2 Dec 2026 19:51:32 +0000 (UTC)
-From: bob via B4 Relay <devnull+bobmcd.tuta.io@kernel.org>
-Date: Thu, 03 Dec 2026 01:21:25 +0530
-Subject: [PATCH] fuse: fix stale @dax kernel-doc for struct fuse_conn::vdax
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F325606A32D;
+	Thu,  3 Dec 2026 07:34:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F325606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 9671A34C1A;
+	Thu,  3 Dec 2026 07:34:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796283296; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
+	b=YsV67y2y4gkIAYEi0DGGCpWUFSxBOKOlUdf+cP3tVCFs5kiSguPsiPqjhVzK9ki+PqYMXe
+	WcOXX1m6OYipJ7+9vwNz3POE09Ub2v2oyYShJvuDuLfbW2wmeIPFqxw/Wmd231oEc45Nzz
+	Rw+FGfgU+c7Lar4NgPIj3zvMHyTVkkY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796283296;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
+	b=q2mGdFdG3f4hEnlmoUvOk3nlxGIMmNEprp6HiVZMtMGlqULUiWzlrn0NJrMuMaPmEI0dA2
+	SG8rQtHyZwDEfuDA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=YsV67y2y;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=q2mGdFdG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796283296; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
+	b=YsV67y2y4gkIAYEi0DGGCpWUFSxBOKOlUdf+cP3tVCFs5kiSguPsiPqjhVzK9ki+PqYMXe
+	WcOXX1m6OYipJ7+9vwNz3POE09Ub2v2oyYShJvuDuLfbW2wmeIPFqxw/Wmd231oEc45Nzz
+	Rw+FGfgU+c7Lar4NgPIj3zvMHyTVkkY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796283296;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
+	b=q2mGdFdG3f4hEnlmoUvOk3nlxGIMmNEprp6HiVZMtMGlqULUiWzlrn0NJrMuMaPmEI0dA2
+	SG8rQtHyZwDEfuDA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2B3B91348F;
+	Thu,  3 Dec 2026 07:34:55 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id xD0cAZ8bEWuzaQAAD6G6ig
+	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 07:34:55 +0000
+Message-ID: <b8729f7f-a273-4f53-bd46-c69aa8e5d72e@suse.de>
+Date: Thu, 3 Dec 2026 08:34:54 +0100
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -82,77 +108,125 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-fix-h1-fuse-vdax-doc-v1-1-266ddef82cf0@tuta.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDQAyF4atI1g2YVCx6ldKFZjI1LrRMqgji3
- TvW5Qfv/Tu4JlOHttgh6Wpu85RBtwJk6Ka3ooVs4JJr4vKO0TYcCOPiimvoNgyzIDNFkUdsqKk
- gXz9J8+6ffb4u+9KPKt+zBcfxA9Kvf7l4AAAA
-X-Change-ID: 20261203-fix-h1-fuse-vdax-doc-221fcc7f9194
-To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>
-Cc: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev, 
- bob <bobmcd@tuta.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796241092; l=1730;
- i=bobmcd@tuta.io; s=bobkernel; h=from:subject:message-id;
- bh=ctNCiw3VswF0Wwc/h3re6TjSP2B3VE3FZqziZHdgmIU=;
- b=t9GQ9dr6JBLkEjFCRfV5tnkWozBJsZrfHfhRDT4SGL0ZiSv45+c1YGVWyTTaF2T0j2kBmW85d
- b9XUF4cXMipAx4FARCW9grZU3cZWsZaPnh/ap4f1Swg1Flgf+F9+BTU
-X-Developer-Key: i=bobmcd@tuta.io; a=ed25519;
- pk=1I3MOmmgXLU7ne0uZsAkBoECke8R/Utq8jOgu673kT8=
-X-Endpoint-Received: by B4 Relay for bobmcd@tuta.io/bobkernel with
- auth_id=1726
-X-Original-From: bob <bobmcd@tuta.io>
-Reply-To: bobmcd@tuta.io
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in
+ isolcpus= boot parameter parser
+To: Aaron Tomlin <atomlin@atomlin.com>, axboe@kernel.dk, tglx@kernel.org,
+ aacraid@microsemi.com, James.Bottomley@HansenPartnership.com,
+ mkp@kernel.org, frederic@kernel.org, bigeasy@linutronix.de,
+ gmaglione@redhat.com, vgoyal@redhat.com, stefanha@redhat.com,
+ miklos@szeredi.hu
+Cc: dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com,
+ ionut.nechita@windriver.com, corbet@lwn.net, vincent.guittot@linaro.org,
+ mingo@redhat.com, peterz@infradead.org, radu@rendec.net,
+ akpm@linux-foundation.org, steve@abita.co, sean@ashe.io, chjohnst@gmail.com,
+ neelx@suse.com, mproche@gmail.com, nick.lange@gmail.com,
+ marco.crivellari@suse.com, rishil1999@outlook.com,
+ linux-doc@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-scsi@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261129045436.255364-1-atomlin@atomlin.com>
+ <20261129045436.255364-5-atomlin@atomlin.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <20261129045436.255364-5-atomlin@atomlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 9671A34C1A
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.00 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[37];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_CC(0.00)[suse.de,redhat.com,gmail.com,windriver.com,lwn.net,linaro.org,infradead.org,rendec.net,linux-foundation.org,abita.co,ashe.io,suse.com,outlook.com,vger.kernel.org,lists.linux.dev];
+	DKIM_TRACE(0.00)[suse.de:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	R_RATELIMIT(0.00)[to_ip_from(RLa69n94r1o5e7q6w56nwf4kxm)];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.00
 
-From: bob <bobmcd@tuta.io>
+On 11/29/26 5:54 AM, Aaron Tomlin wrote:
+> The "isolcpus=" boot parameter parser in housekeeping_isolcpus_setup()
+> contains an out-of-bounds memory read bug when handling unterminated
+> flags.
+> 
+> When parsing the boot parameter string, the logic expects flags to be
+> comma-separated. If a user passes an unrecognised or legitimate flag
+> at the very end of the string without a trailing comma (e.g.,
+> "isolcpus=unknown"), the strict strncmp() checks will fail.
+> 
+> The execution then falls through to a fallback for loop designed to
+> skip the unknown sub-parameter. This inner loop consumes characters until
+> it encounters either a comma or the NULL terminator ('\0'). When the loop
+> terminates due to hitting the end of the string, the str pointer rests
+> exactly on the NULL terminator.
+> 
+> However, immediately following this inner loop, the code unconditionally
+> executes str++. This advances the pointer past the end of the string
+> and into uninitialised memory. The outer while (isalpha(*str)) loop
+> subsequently evaluates this out-of-bounds memory. If the adjacent byte
+> happens to be alphabetical, the parser will continue reading garbage
+> data, potentially leading to undefined behavior or boot anomalies.
+> 
+> Fix this by adding a bounds check immediately before the pointer
+> increment. This ensures the parsing loop cleanly terminates when
+> reaching the end of the boot parameter string.
+> 
+> Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=" to skip unknown sub-parameters")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Valentin Schneider <vschneid@redhat.com>
+> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+> ---
+>   kernel/sched/isolation.c | 2 ++
+>   1 file changed, 2 insertions(+)
+> 
+> diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
+> index c0c8b8862cbd..9198f6dbdadb 100644
+> --- a/kernel/sched/isolation.c
+> +++ b/kernel/sched/isolation.c
+> @@ -380,6 +380,8 @@ static int __init housekeeping_isolcpus_setup(char *str)
+>   		}
+>   
+>   		pr_info("isolcpus: Skipped unknown flag %.*s\n", len, par);
+> +		if (!*str)
+> +			break;
+>   		str++;
+>   	}
+>   
 
-Commit b6397651e5ef ("fuse: use "vdax" naming for virtiofs DAX")
-renamed the member 'dax' of struct fuse_conn to 'vdax', but the
-kernel-doc comment above it still documents '@dax'. scripts/kernel-doc
-therefore warns:
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
-  fs/fuse/fuse_i.h:824 struct member 'vdax' not described in 'fuse_conn'
-  fs/fuse/fuse_i.h:824 Excess struct member 'dax' description in 'fuse_conn'
+Cheers,
 
-Update the comment to name the member @vdax. Documentation only, no
-functional change.
-
-This issue was found with scripts/kernel-doc by an AI coding assistant
-(Claude Opus 5.5), which also drafted this patch. It has been checked
-with scripts/kernel-doc -none -Wall (the two warnings above are gone),
-and fs/fuse/dev.o, which includes the header, was compile-tested with
-W=1 and smatch on x86_64 allmodconfig without new warnings. Not
-runtime-tested (documentation-only change).
-
-Fixes: b6397651e5ef ("fuse: use "vdax" naming for virtiofs DAX")
-Signed-off-by: bob <bobmcd@tuta.io>
----
-fuse: fix stale @dax kernel-doc for struct fuse_conn::vdax
----
- fs/fuse/fuse_i.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-index e0992fcbcc55..1f32c7a26a95 100644
---- a/fs/fuse/fuse_i.h
-+++ b/fs/fuse/fuse_i.h
-@@ -802,7 +802,7 @@ struct fuse_conn {
- 	/** @vdax_mode: Virtiofs DAX mode */
- 	enum fuse_vdax_mode vdax_mode;
- 
--	/** @dax: Dax specific conn data, non-NULL if virtiofs DAX is enabled */
-+	/** @vdax: Dax specific conn data, non-NULL if virtiofs DAX is enabled */
- 	struct fuse_conn_vdax *vdax;
- #endif
- 
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261203-fix-h1-fuse-vdax-doc-221fcc7f9194
-
-Best regards,
---  
-bob <bobmcd@tuta.io>
-
-
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
