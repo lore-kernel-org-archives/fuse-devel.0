@@ -1,97 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292875;
-	b=Gd51adfFHdY6yaSfhOiKUSj8n+/35kHZNWIID/k0Yzo6hRaH0rIkcCCtpOt/O5/r5duA
-	 QdJsxJCOjwseoT9KRHQy0PQBcePDxP/lPEAJBrxmeyryAQrmFBNcNYmlNWb6GRHA6l1Az
-	 W0OOqVp6hPJx7aPAa/T3M0ISs6+FF6WWJamv9uTCPhAbaW57tArAE9J4t0O1tsIw/2FwU
-	 Fh7ZHPetPeR0WXGFX6pjtvKKallFdkSlp8OzQ4hI1jLZV4CLaClmad7MbdUNByrMSRQ2R
-	 YfjC+3GL6eG89CZPg2gWsWc1SzOFh1EOx04yy69nPi+5Rv9ZV8keeaiGy4vHM2E7bUg==
+	t=1796311645;
+	b=04/1SCPJBBvBZgGTDJg1mLk3to3mQFzMqkntDG+5xy5xcZKYN/urHcbQyp122yhIiogZ
+	 N7tlQAxoQRPBeEo7aqC76ZvkLkMoxQoRTlt4J3po9boD0Cem19bWdCk29vJ+SDZ7IxkAb
+	 HSSgEndAgHNyFvdFrDkioBYeNCgbJx83DIVX5J0xy01Sl8XlRFRgnDUSh/MsPlL0TkYZP
+	 QXDdyJ6fjO1CbIBkOgPSNGQOwKbYMrzDsar1KANstm7npdmHLpBYHHvZl3icvpVviFxH0
+	 voRb/FY/t7jvu+WW2hBDYcfeA0eHo/PGcGeg0FD5i+hr8ssJKW9Yu5ipgg1FzmPYe5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311645;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1jtFTpZ/L7WYZ/I3mHgw6LoYGTPCC2fWFXFsZ3A2Skk=;
-	b=pjmE/qJswAiKu1BJQupvMn/c6cDlJhT1uVvRrm5UsSqSxMk/toqBLy6x5GDUSLSCgZkf
-	 vVWCzmYBoGSIxill+G60vjl3YwwjuJRcuyNqn/A3PL3CiV2e8Srm21KTAS1arXuVy+xIi
-	 URi3il1+WZv+h3RbemnqtrsMiNxVow3uKNM9ueqz00fwdzIao0DfkcAyeEX7eYo5x36Uw
-	 T+v05qPSWLXbhD4KM0yCIOeBBnt9lrDccZCMf1bczv9p5kMqsoFDBv1d7OPB8+inrFIhd
-	 ocruPSE0v9M8Gt+3PcCu7yzz+psHysU0eXmnL1pqhfh/6PHiSQelQ3CRe+UtJWcPIbQ==
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=Nynn3NJurKz55vzU+DMjAyH+6V7FTsbR/aewAM8Por4=;
+	b=YwK+17+EMGOm3nCvZGebXfEH9bND7Z1IxzuiypNsZ5yA8cf5ZtWq5MOIsgVx6FT0bl2w
+	 bobkFhId8VCfY+1LCl4yG7zQBlYoTl4bq4fJ+nIZ2x0VKkNEqo2UI+XBuqETf4RFz9CMY
+	 8RZfTQBN9tDZmgY6VTW7zrMbMYOfKzVYBweZNZ7GVWA7+n4d+gQ7JJXEtQMtQSNMJnAD9
+	 fWlybMyutZbIIWNJ4UcMeTkO37+fATKFVbVmx2OpIG+WyUsSC2JGArTUoeCIKV0pLUCJt
+	 thiGuiN650VeNTOFn2VgSTNsm7Y/Ufb6z2+A2xkg9yoaPTeeeUsPvnLXHttuWmp4Bfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.it;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=lqC0j2YJ;
-	arc=none smtp.remote-ip=35.83.148.184
-Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=t5HZ+ssx;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEDA960A2614;
-	Thu,  3 Dec 2026 10:14:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEDA960A2614
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85613606A322
+	for <fuse-devel@lists.linux.dev>; Thu,  3 Dec 2026 15:27:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85613606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=lqC0j2YJ
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=t5HZ+ssx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796292872; x=1827828872;
+  t=1796311645; x=1827847645;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=1jtFTpZ/L7WYZ/I3mHgw6LoYGTPCC2fWFXFsZ3A2Skk=;
-  b=lqC0j2YJ6KqBmM5/uaCwnrNMRjrZGYAPYLfuaV6Ihgz0PHlhPdv/3TRd
-   hlb/Nm6bgunnfVeIofLDX78kqzysCgnWXyYVhyk1A31e/x0DKFuGlZrfY
-   aWgVgfJeDZfXIyWDlbLg+g3VSWQgQjmI1p5V31LVXQJkzBrtCykQH5MV4
-   A4MUwDh9h97xHPmgCKJvnTE5WwFoO2O8ASc26qK5SNTzyag1bErCeqhVp
-   pHeAe4iXES7ZB8PQMZc/T97FsaKIqcoifIjgAB4hYtv5skS0ulWqTv0mR
-   nEImcBBevbyWpHHraKUDhOxrGQMpEr/Twd62twdQYXY55UGHwr72P4N99
+  bh=Nynn3NJurKz55vzU+DMjAyH+6V7FTsbR/aewAM8Por4=;
+  b=t5HZ+ssxVmUP+uCgH9w13r30dviOI7lXLqln7FeYig21O3/PrCIZtCum
+   3/pzWmdI41dHlkuaHD/yabnDvqCcrDH4xkcZ75d9jD+N6Q9BOvDOZEexM
+   DrSQqC2XzQFaBckDTkoRCm8SPU68ZRiRHAbYUaFcNzjpjn3g4c75fdf9r
+   C8tcHSbZrVtFUHKHi3Npxl9q2NDQzbDJyeUNrVFjbVnl3uw0NG+ILZ3xi
+   Wk/TtKtApDnmyZS11iRGGWy8AOZ/pBT34jkMzhbPhsW+dFJ3kLpDGk75j
+   24GeBXqkNXZl1JlLepBKlUSta9TaYx/0FeFlb9GlPtkMKR6MwFpbvDvR1
    w==;
-X-CSE-ConnectionGUID: wuCsT05sTcGaDFZ8EFmylQ==
-X-CSE-MsgGUID: X1dxy3eGTiKaii4tMeF4iQ==
-X-IronPort-AV: E=Sophos;i="6.27,248,1787011200"; 
-   d="scan'208";a="35597619"
+X-CSE-ConnectionGUID: u5T0wgFsQuSJGlo43mETrA==
+X-CSE-MsgGUID: 7hK3bA1gSDyqF7kBUA2peA==
+X-IronPort-AV: E=Sophos;i="6.29,248,1794873600"; 
+   d="scan'208";a="35734693"
 Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:14:28 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:13496]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.100:2525] with esmtp (Farcaster)
- id 3d1a0b1d-87df-4611-bd97-096c699b2920; Thu, 3 Dec 2026 10:14:27 +0000 (UTC)
-X-Farcaster-Flow-ID: 3d1a0b1d-87df-4611-bd97-096c699b2920
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 15:27:25 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.178:27278]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.230:2525] with esmtp (Farcaster)
+ id 074ee8bf-e12b-41ea-83c0-51bfafd084e6; Thu, 3 Dec 2026 15:27:24 +0000 (UTC)
+X-Farcaster-Flow-ID: 074ee8bf-e12b-41ea-83c0-51bfafd084e6
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 3 Dec 2026 10:14:27 +0000
-Received: from dev-dsk-dipiets-1b-77b833da.eu-west-1.amazon.com
- (10.253.66.177) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 3 Dec 2026
- 10:14:20 +0000
-From: Salvatore Dipietro <dipiets@amazon.com>
-To: <pfalcato@suse.de>
-CC: <abuehaze@amazon.com>, <agruenba@redhat.com>, <akpm@linux-foundation.org>,
-	<alisaidi@amazon.com>, <almaz.alexandrovich@paragon-software.com>,
-	<apopple@nvidia.com>, <blakgeof@amazon.com>, <brauner@kernel.org>,
-	<byungchul@sk.com>, <cem@kernel.org>, <david@kernel.org>, <dgc@kernel.org>,
-	<dipietro.salvatore@gmail.com>, <dipiets@amazon.com>, <dipiets@amazon.it>,
-	<djwong@kernel.org>, <dlemoal@kernel.org>, <exfat@lists.linux.dev>,
-	<fuse-devel@lists.linux.dev>, <gfs2@lists.linux.dev>, <gourry@gourry.net>,
-	<hyc.lee@gmail.com>, <jack@suse.cz>, <joshua.hahnjy@gmail.com>,
-	<jth@kernel.org>, <kirill@shutemov.name>, <liam@infradead.org>,
-	<linkinjeon@kernel.org>, <linux-fsdevel@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
-	<linux-xfs@vger.kernel.org>, <ljs@kernel.org>, <matthew.brost@intel.com>,
-	<mhocko@suse.com>, <miklos@szeredi.hu>, <naohiro.aota@wdc.com>,
-	<ntfs3@lists.linux.dev>, <ntfs@lists.linux.dev>, <rakie.kim@sk.com>,
-	<ritesh.list@gmail.com>, <rppt@kernel.org>, <rvvandan@amazon.com>,
-	<ryan.roberts@arm.com>, <sj1557.seo@samsung.com>, <surenb@google.com>,
-	<vbabka@kernel.org>, <viro@zeniv.linux.org.uk>, <willy@infradead.org>,
-	<ying.huang@linux.alibaba.com>, <yuezhang.mo@sony.com>, <ziy@nvidia.com>
-Subject: Re: [PATCH 0/2] mm, iomap: account dirty at page granularity for per-block dirty folios
-Date: Thu, 3 Dec 2026 10:14:00 +0000
-Message-ID: <20261203101400.257462-1-dipiets@amazon.com>
+ Thu, 3 Dec 2026 15:27:24 +0000
+Received: from dev-dsk-jamz-1e-e35f4cd9.us-east-1.amazon.com (10.189.35.140)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 15:27:23 +0000
+From: Jimmy Zuber <jamz@amazon.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+CC: <fuse-devel@lists.linux.dev>, <linux-kselftest@vger.kernel.org>, "Shuah
+ Khan" <shuah@kernel.org>, Bernd Schubert <bernd@bsbernd.com>, Jim Harris
+	<jiharris@nvidia.com>, Horst Birthelmer <horst@birthelmer.de>, Luis Henriques
+	<luis@igalia.com>, NeilBrown <neil@brown.name>, Joanne Koong
+	<joannelkoong@gmail.com>
+Subject: Re: [PATCH v9 0/3] fuse: atomic open
+Date: Thu, 3 Dec 2026 15:27:11 +0000
+Message-ID: <20261203152711.4058852-1-jamz@amazon.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <avdg_Q08T-ilyNmK@pedro-suse.tail5790ac.ts.net>
-References: <avdg_Q08T-ilyNmK@pedro-suse.tail5790ac.ts.net>
+In-Reply-To: <20261121001608.996811-1-jamz@amazon.com>
+References: <20261121001608.996811-1-jamz@amazon.com>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -101,33 +87,19 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 13, 2026 at 07:13 PM, Pedro Falcato wrote:
-> I think you'll face strong resistance to any of these options.
+Hi Miklos,
 
-That's fair, and I'm not pushing any of them.  They are just some
-tests we ran to understand the problem, not a proposal.
-
-I'd like ideas from the community on how this should be fixed.  In
-the fio test the regression cuts write throughput by 59% (from 9,984
-to 4,061 IOPS), and anything that reads files sequentially and then
-rewrites them in place with small writes can hit it.  
-The fio reproducer is in [1].
-
-What approach would you suggest to fix this?
+Friendly ping on this series. I've iterated based on Bernd's feedback to
+add dedicated types and a more extensible reply format. I'm hoping this
+shape can enable a richer create/open capability without depending on
+full compounds. We ought to be able to extend this operation rather than
+adding many new operations or flags in the future. Also happy to rebase
+if desired.
 
 Thanks,
-Salvatore
-
-[1] https://lore.kernel.org/linux-mm/20261027112702.3747009-1-dipiets@amazon.it/T/#m3e489f6e0f25f3499b1e95f36eecd4e346324342
-
-
-
-AMAZON DEVELOPMENT CENTER ITALY SRL, viale Monte Grappa 3/5, 20124 Milano, Italia, Registro delle Imprese di Milano Monza Brianza Lodi REA n. 2504859, Capitale Sociale: 10.000 EUR i.v., Cod. Fisc. e P.IVA 10100050961, Societa con Socio Unico
-
-
-
+Jimmy
