@@ -1,100 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796474439;
-	b=ZmS9ek7zcI2hv86SZ8iOffinyZqPfQBSgKXGLzdrTRRGg9V1BXJra+kt8Gh3qlDkNZ+Z
-	 oHEgE4aBlRHgdeJ4r2nmmWB2Nnzdv20SDMxRMH5jmZu5lxni341DZ3OBKmbI/D8Gs+lr2
-	 falgTnJFa0To+qPsJCmXoVW4foYHS2clXkjCph2MuMoU0cvJ+1jkZqPe9TD04KxwltCXp
-	 7SA2SEUrM/S3JEjSAorilzkaZjKimBOYqaSuv5kju3dJ+nHaxqngNdJMr6Dkw1fbdA0IQ
-	 Bl2UrotnoFZ8goCtw94Vvg+EWb5doYNl75B7tJ3do+tx5XWGAoCTeagesVd0WRu7HWQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796474439;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796575653;
+	b=W3uUwJjDlY4s/0VHAP5JDqMJqNumP47i2Q7QyxbnQPpPo9nt7HdQ2ARLikAeIzrPL3Jy
+	 WDnToSLiPv7nc1AcDjaL8Bh1rcif6+eIVQZD4d/gh9SURv9TjXFvmhm7alYsCARJYF7xG
+	 h/OLej1/zIk1/TltnGQp1qu4356VHX8Af9NtTxIAGbCv0yCu6b6/vcKBcsx/Of47vonXA
+	 W5ZHFyUICoE6i5Ya1jbEQ9yI3AdcuoTFagixWe+HfD9TdE9AfjHciQo/F3pXUHZLVyTv0
+	 p/832MJAn7M+KWL5walhSJv8GFyq7AVurFC4K6PnNfl+48omdej1ybTfppJ3XqSWmGg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575653;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
-	b=GucU61+JajB2z9JEQXi23i7yT4t6XG9M7o3mMp003LvliNLbYzcxmn4EJnr7AWeMr0Xs
-	 KYiInlMxzHmcM1KtZIfs4kAUEe7oAjlz/0BuEhi1F1SsT5ZqhhEEdENAR/tUG0cTEM8qE
-	 XQMzkTjZL9OwDoK2C/XU+Ffd+TVsGeOiyFVXvjA+3kBibcGSxdIgKouqHyE+kP8i8NpO/
-	 BKSMf1KCTsHlt+xc/MBiPRp0udVqW66r12E44NBdvi8BIj7zpNT6AZdAUVRtLRVIp63AU
-	 KS8D+23QW0DfLQFzWV5l4rvSUtRYMSf1fARO+qnc+NjOIE6LxGC2JK6n+gcwIMWDrsg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=RfH51KAQhsFW40nrbJdCCkojccDf1Fbo1L02XGq65EU=;
+	b=qw4xPMTjOe5wqWqiyso7kAuQ9tOzV2+0QVqXvNLL2cs2ChWjSrszZ9R2zePY8UT40jo0
+	 v5Gfm5tEqpTRPUtLq+hHDiflQmMonmBlaji/HUJw7oEY2i9NaHsJAm9qwhT6PTmdjDPhy
+	 GnP7Dx3jeM6Zm6+rzErBeNPOycOFZNYFzlOphlQLy6cQ4ZYnc2ZKedSTR0UCbDhTS3Ayj
+	 SNVDNNxVgUhZAeb7fL9H1ztcfjibDxEjnY7xqxgzq67RTugFdPBUN9C32K0fl4+4jqppm
+	 NWI29Nxb+3ATeOBtijGeEjmPX80wPAGtcxv02MHftG/pq9vX0yY9JXZM1dNRr8/tJHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NUA0nsRg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wpZ4/nXV";
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FBAC606A333
-	for <fuse-devel@lists.linux.dev>; Sat,  5 Dec 2026 12:40:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FBAC606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51CEA606A332
+	for <fuse-devel@lists.linux.dev>; Sun,  6 Dec 2026 16:47:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51CEA606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NUA0nsRg
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso1983034a12.1
-        for <fuse-devel@lists.linux.dev>; Sat, 05 Dec 2026 04:40:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796474437; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XRnYsN0sI8lmBxwNGT2ESSGIm2tIF9Ny2fLeeqDS4YSNxhha8gYWryY7CvHMdShujw
-         UmFd3PO45J7QUWxtunKcoh/V8oN8cFfujXDiFEI7QHMteYuAqUVKB/NlmAJpPC9TITCp
-         /wRTeFVs7a/a0K+l9hFxLIT7K8wSDKY+u6Ku0iuEYcNTdTM5vi50m+1QdCOBQ7T9F193
-         y37SP+6c8PCKTO4zG0MFnftYOqDjRIpr9J7bg1D2Ejn8Cy5Wh8CcW+mto2oJFMM3Kup+
-         pl3HC7CtEXkn3ozkxM/gLdLR5Pg4CGVdpoxOyndBKapyIv6YLLwaWzPUTcaXsjU12ciu
-         3Liw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
-        fh=0C3ecOAAh5BRbdw/DdX1EbTkR9tpB2kVxQteoDsi0z8=;
-        b=YRHUlL0xY8guQlRHRGmXMnAbVfnWzepStTwiTboW4jLSE8bUeO1xVI0qx55XJW/zhp
-         y+/NVs0WSQSh0pGNWtarDVGYQzRm+j46eRSrZFCCxGMjdC6Od9meG1c9N3YQWUH4NN6F
-         eag2Nk9PhpzpaAGvLDIlBb2jCATVo4p60hWO+vqfnqy6hBM/Ky++jqlTDTnZOnJ+qSY0
-         tTEI7GRDbMIpNBjx9VXcTzfyqjW5Hq51mbVh1SuA5mrLDoKCfG6PUwAc3pNzXpWtoubM
-         E4j2AEeaiosF+qj5l8Fj0tBtXmfRr+PajQeHjnZTKIZisMvyLQFjqizqm+m64BC0XWGN
-         5oQA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wpZ4/nXV
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f1d18fbb98so14304895ad.3
+        for <fuse-devel@lists.linux.dev>; Sun, 06 Dec 2026 08:47:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796474437; x=1797079237; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796575653; x=1797180453; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
-        b=NUA0nsRgiNadYsVd8My5eti27otWV63Lu8lroI+1V4KlhEc7urWPepP3Fns0EpvusQ
-         m8jgLAA+ujfTp6hR6lbLkZCJSztj0AwrQs9290frwdJUqgVgvb25uXMoAEXOKp12Xs8q
-         NqhAUgqnOa1roxITDx4JI/3KOG9eAHKpOHhlVb/to6bO9G7RAkyJMhVRBDEP+XVU0jii
-         MuJSnsJWpvsaE5TSmKpQLXMy+KnP2GbSv7DKVHoaWM5+yxZp165bQ6djrGHp1PLlgfln
-         nOq8hCfkIL/9cVpxTKSkpFi75xRF6CpR993G4xWPBWnDcgqOvh+QO2S/av5wCq0DIFNj
-         yocw==
+        bh=RfH51KAQhsFW40nrbJdCCkojccDf1Fbo1L02XGq65EU=;
+        b=wpZ4/nXVStu689mfYGjsFn+l3RNxDZS3mFFD4mj7jFHfCIuAX9TLJm4KKv/R4/GiVK
+         hFVj7ra8x+k3TzXEPsnHdyqGCxweOR4I1LSWHgJt97eUMye2bX/73hv/G5qUcelN3GGQ
+         Z1ajcZaqkxVovOv+CVS24uQ/S+2A9bUeADXWUP6GTrAT6FSBFQpMJ05r18y7N+qoGGfX
+         5a8rhYcQTrFxL8etFW23k3/q/Ow6sKged1ZLPsIxOagw0ypd5X9mtpOTOP9PGya4vfdG
+         1AjZeDg7iXl+Au482q2G6P0KwuJ8sxTeF5APGjPJ1vK3LGghXzqGJnXyzldFu7mM1qUB
+         QELw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796474437; x=1797079237;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796575653; x=1797180453;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=joS3rJbKVW2P5s9oHHjLGcfNA6l/EPnktilSO2BY1ag=;
-        b=ok0Hwl+hqYaIlj3KpAvjwrYupqD5rnhMbaIu58Xz1Sp4+VS2+FfYGlsTQXDgPLySmR
-         sZtqde14HimCcVs3dUNGWHxMv3tUxX/46Mt7gZD1WLz9Mrv/jJ62u4u+Up6X+RF2SfSL
-         NnKLV7/T+SOSHeCJp5HWecVWr/tTkmfXQGJgddL7UvLde6NqdsqDzczU819nJpPHw0qc
-         EHjoodCEFjZycSge3RptxwOlixqgabBgqsilGdcdTWEFU9Xtu8HMfz20qdkv7RRncgEr
-         N0DU+hiGyT1WFKi+E8M8yoZq5YedNMyMMiWP55y8CG95cG+gESXCdnTmDnXxaN/gMJHE
-         fbJA==
-X-Forwarded-Encrypted: i=1; AL+hErHo7Qx+aXtVxgIQxs5WiXzrJrRI0sWAdhxIZyS/9G7UydWNJuKQjvynurI0pl8XpB0kyu16TFMJYIWR@lists.linux.dev
-X-Gm-Message-State: AB4q+uHqtGZrWqHqf9t89ix6YtXOxsfGRvZkt0UhuD+LLTea5iqmQGQf
-	mNTohh1Qy7wFqN2WYFsSiTtjqYOMDN2XBsasMGcPQWUR3QH0nBsKycmmROQhCWUPlGOjJOjBd1b
-	2V9YV17f2QH9RLgFNWGq1xV9k5wSplK9ChhcEmSw=
-X-Gm-Gg: AZFdTZfsk6BPDwtpRGPwQ8UxGftCRG/Ts+XoXmLEU+j/EzHcB02srgKzOvsODn7wmWF
-	/k52JFXEiu5PdSz3KGTNRdEDwrrj+TckEMcnrWvFYH3KysZgkzsEnTeq3GvsBrK9ymXpgZnbRHp
-	cXtBbezvmyZF2XUoQL3oVhhVEqB9jFSbwDnd91I3edbpDEa0NRWbyTJlWClgyVI58cDMgYyQdzF
-	d2xCWNdCzNCmyEhEgOm0V4gsz+2x/ZN37ttxe18K5JA3Tc3/JNvxK42rIRJmWDLQS8rMCk/ytWx
-	rmKlxsD1ERCEB0m9NjmW8NMWq5Me7JXJBUcrNRaxYfBJy5becG3YZMr7kGKhyAmRppdTkhebxS1
-	oOydHFN2ameNE7bNQllMEMFsXvnGscAJnsb45BZR4nj6CHSxgKepvmMTW7+9uwz13LiMzJg==
-X-Received: by 2002:a05:6402:c746:b0:6bc:2470:e2f3 with SMTP id
- 4fb4d7f45d1cf-6bcc1c0cdebmr2992368a12.31.1796474436771; Sat, 05 Dec 2026
- 04:40:36 -0800 (PST)
+        bh=RfH51KAQhsFW40nrbJdCCkojccDf1Fbo1L02XGq65EU=;
+        b=NjIs6wdFZKxWiezr4fubDKQt6X+rPctt5xdzkea+zJYz5Nmux2cdpcC7NBoNAuZgPt
+         tlqWiAcPVQYK96oi3mb+TfzEGE043pDl0aU75DzF7GDt5rowA0jY3GRNaCQ9+5n5/4LI
+         /fHhJ0/qIKuobtqh1kG8OlsSmVtoF65fOSo4AGtIiNnfnFjZTA+JJxkaZIH60fJsy3UW
+         Iwb+voIphPJ6KDvwM1PEmaedJYZ4yq8ENk02pG5SQ0WeIUNgd/WLr62eMqel7+KJ7oXq
+         SR0D/wua/Vr9u2DtomBN7mvYbc3EAv/Om1a+X7xDuTGy5ceDIP8i2J65M3kqTxa48qSC
+         auvQ==
+X-Gm-Message-State: AB4q+uE7zVRpIT5sTmSHvCeT3Y5AqDT3+NP+bWKYY7JAihnNoE1NkFyN
+	AmygG/T469yUoBjXq6Ef6w6AgH/qtAYulcAIbWYyG8b3kb5hsea9h9mA
+X-Gm-Gg: AZFdTZcT+51FrTKzD5ukZ08b7S1Lmibn907bi9958Ajs8RCzLj6AoQ8YvTv+8wQxcWc
+	aU/tR5h7KJHJL6fp7xIGKXzX1iKss8rzyJ8HnyraGuBlBrXr2nzk+E43Km3DBgdQT/9kLqP2EUo
+	MwUIjp27VR8X8N6GzQVqx4FdM/IfuGW2T8B82OmsyhicdYzI1Q0j6R9RvER0mfaMy8meQm3j7ya
+	duHo7Rp9Dy994sUG6EJ/ivEM9tNxZ+hGMGEyxOhCAFqTq/fAMzd+CnULSnSX0YgHakYhk4lTcC2
+	NAbThcEYKByv6mGrv2pe3Kz17RHPJohGwVymZi9R1yRLLZ/Dy8Hh0bIo/izgzpPcQ2X0iKO1SvA
+	3ReLuVXloWqRYSNEcx00BpJ26pWYAQhbumN3Ne3PgAMIreb7+Jpf2zgw9gqYhaH6xSxEhiXOyJL
+	D4EBEuwXCcAKUPQCQouITohYAnCqV87r+r4UZ0LCqi+WflHkLsMOnuoqRsZg0QssNDtzkAAOn/J
+	eSgAVhGwjuMr+PJmaUXGscb631Af/VQg+kVuT7pf3O9GrcbC2gzVv9BBIheqItOg57WJWqz/bmr
+	lH4gsPuDmzp3EK2ejBZKyjiPc3fGN9o1
+X-Received: by 2002:a17:90b:5868:b0:3b5:2cc8:23a0 with SMTP id 98e67ed59e1d1-3b5e069471dmr7851511a91.41.1796575652679;
+        Sun, 06 Dec 2026 08:47:32 -0800 (PST)
+Received: from skinsburskii ([76.135.114.51])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166ab02esm4598217a91.2.2026.12.06.08.47.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 08:47:31 -0800 (PST)
+Date: Sun, 6 Dec 2026 08:47:27 -0800
+From: Stanislav Kinsburskii <skinsburskii@gmail.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Robet Byrnes <byrnes@wildpumpkin.net>
+Subject: Re: [PATCH] fuse: Cache unsupported ioctl requests
+Message-ID: <axWRn90ZveqkpYRL@skinsburskii>
+References: <20260914-fuse-cache-no-ioctl-v1-1-70a05053ef0f@gmail.com>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -104,113 +95,94 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com>
-In-Reply-To: <20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 5 Dec 2026 13:40:24 +0100
-X-Gm-Features: Aa3M54pVNq_02UNnD7x1kXoytcRVPb7eD7gpRdoDvdsWwnKpYt_gXjG0L4xVTAA
-Message-ID: <CAOQ4uxgKFzFpNTCJFCfXmCa+TEw6_HNkDtM05LeX06HzSfG9kQ@mail.gmail.com>
-Subject: Re: [PATCH v2] ovl: do not revalidate disconnected real dentries
-To: imeoer@gmail.com, Christian Brauner <brauner@kernel.org>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, linux-unionfs@vger.kernel.org, 
-	fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260914-fuse-cache-no-ioctl-v1-1-70a05053ef0f@gmail.com>
 
-On Sat, Dec 5, 2026 at 12:14=E2=80=AFAM Song Yan via B4 Relay
-<devnull+imeoer.gmail.com@kernel.org> wrote:
->
-> From: Song Yan <imeoer@gmail.com>
->
-> When looking up a copied-up non-directory file with a lower origin
-> after dcache eviction (e.g. drop_caches=3D2), ovl_lookup() decodes
-> trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
-> stores the resulting disconnected dentry (d_parent =3D=3D d, d_name =3D=
-=3D "/")
-> in oe->lowerstack[0].dentry.
->
-> On the next cached lookup, ovl_revalidate_real() invokes
-> d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
-> dentry, passing d's own non-directory inode as dir and "/" as name.
-> VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
-> lowerdir this fails persistently with -ESTALE: since v7.1 (commits
-> 2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
-> while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
-> immediately; on older kernels fuse_get_dentry() invalidates the entry
-> timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
-> which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
-> -ESTALE without dropping the overlay dentry, subsequent accesses keep
-> failing until the overlay dentry is evicted.
->
-> Reproducer with a FUSE lowerdir (index=3Don ensures origin decoding is
-> enabled for FUSE's null s_uuid even when redirect_dir/xino are off):
->
->   mount -t overlay ovl \
->     -o lowerdir=3Dlower,upperdir=3Dupper,workdir=3Dwork,index=3Don merged
->   echo copied >> merged/f
->   sync && echo 2 > /proc/sys/vm/drop_caches
->   stat merged/f   # ok
->   cat merged/f    # ESTALE
->
-> Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
-> and return 1, matching VFS behavior.  The upper dentry is still
-> revalidated as usual, and a root or disconnected lower origin dentry
-> has no parent-child name binding to revalidate.
->
-> Fixes: a9d019573e88 ("ovl: lookup non-dir copy-up-origin by file handle")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Song Yan <imeoer@gmail.com>
+On Mon, Sep 14, 2026 at 11:36:48AM -0700, Stanislav Kinsburskii wrote:
+> A server that does not implement FUSE_IOCTL returns -ENOSYS for each
+> request. Cache this response on the connection and return -ENOTTY for
+> subsequent ioctl requests without contacting the server.
+> 
+> Only cache request-level -ENOSYS. Errors in fuse_ioctl_out.result apply
+> to individual commands and must not disable ioctl support for the
+> connection.
+> 
+> Check the cached flag before preparing regular ioctl requests and before
+> opening a file for file-attribute ioctls, avoiding unnecessary allocations
+> and open/release requests.
+> 
 
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-
-Christian,
-
-Would you mind picking this one through vfs.fixes?
+A gentle ping on this patch. Can it be merged?
 
 Thanks,
-Amir.
+Stanislav
 
+> Signed-off-by: Robet Byrnes <byrnes@wildpumpkin.net>
+> Signed-off-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
 > ---
-> Changes in v2:
-> - Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
->   as suggested by Amir Goldstein.
-> - Update Fixes tag to a9d019573e88 ("ovl: lookup non-dir copy-up-origin
->   by file handle").
-> - Update the FUSE epoch regression version from 6.16 to v7.1.
-> - Keep index=3Don in the reproducer (FUSE leaves sb->s_uuid null, so
->   ovl_lower_uuid_ok() disables origin decoding when
->   ovl_allow_offline_changes() is true).
-> - Link to v1: https://patch.msgid.link/20261204-b4-ovl-disconnected-reval=
-idate-v1-1-f9bf277d1a43@gmail.com
-> ---
->  fs/overlayfs/super.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-> index e61aab199..94e1d00ce 100644
-> --- a/fs/overlayfs/super.c
-> +++ b/fs/overlayfs/super.c
-> @@ -95,6 +95,10 @@ static int ovl_revalidate_real(struct dentry *d, unsig=
-ned int flags, bool weak)
->                 struct inode *dir;
->                 struct name_snapshot n;
->
-> +               /* Like the VFS, do not revalidate a root or disconnected=
- dentry */
-> +               if (IS_ROOT(d))
-> +                       return 1;
+>  fs/fuse/fuse_i.h |  3 +++
+>  fs/fuse/ioctl.c  | 12 ++++++++++--
+>  2 files changed, 13 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+> index 97d356588d00..e9d8b48069dd 100644
+> --- a/fs/fuse/fuse_i.h
+> +++ b/fs/fuse/fuse_i.h
+> @@ -720,6 +720,9 @@ struct fuse_conn {
+>  	/** @sync_init: Is synchronous FUSE_INIT allowed? */
+>  	unsigned int sync_init:1;
+>  
+> +	/** @no_ioctl: Is ioctl not implemented by fs? */
+> +	unsigned no_ioctl:1;
 > +
->                 if (flags & LOOKUP_RCU) {
->                         parent =3D READ_ONCE(d->d_parent);
->                         dir =3D d_inode_rcu(parent);
->
+>  	/** @max_stack_depth: Maximum stack depth for passthrough backing files */
+>  	int max_stack_depth;
+>  
+> diff --git a/fs/fuse/ioctl.c b/fs/fuse/ioctl.c
+> index dc3a188f5d72..3ae50a25064b 100644
+> --- a/fs/fuse/ioctl.c
+> +++ b/fs/fuse/ioctl.c
+> @@ -23,9 +23,11 @@ static ssize_t fuse_send_ioctl(struct fuse_mount *fm, struct fuse_args *args,
+>  
+>  	ret = fuse_simple_request(fm, args);
+>  
+> -	/* Translate ENOSYS, which shouldn't be returned from fs */
+> -	if (ret == -ENOSYS)
+> +	/* Cache request-level ENOSYS only; outarg->result is per-command. */
+> +	if (ret == -ENOSYS) {
+> +		fm->fc->no_ioctl = 1;
+>  		ret = -ENOTTY;
+> +	}
+>  
+>  	if (ret >= 0 && outarg->result == -ENOSYS)
+>  		outarg->result = -ENOTTY;
+> @@ -233,6 +235,9 @@ long fuse_do_ioctl(struct file *file, unsigned int cmd, unsigned long arg,
+>  	struct iov_iter ii;
+>  	struct fuse_args_pages ap = {};
+>  
+> +	if (fm->fc->no_ioctl)
+> +		return -ENOTTY;
+> +
+>  #if BITS_PER_LONG == 32
+>  	inarg.flags |= FUSE_IOCTL_32BIT;
+>  #else
+> @@ -492,6 +497,9 @@ static struct fuse_file *fuse_priv_ioctl_prepare(struct inode *inode)
+>  	if (!S_ISREG(inode->i_mode) && !isdir)
+>  		return ERR_PTR(-ENOTTY);
+>  
+> +	if (fm->fc->no_ioctl)
+> +		return ERR_PTR(-ENOTTY);
+> +
+>  	return fuse_file_open(fm, get_node_id(inode), O_RDONLY, isdir);
+>  }
+>  
+> 
 > ---
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
-> change-id: 20261204-b4-ovl-disconnected-revalidate-58343ebb61ce
->
+> base-commit: 68142f986ff04b2b70b31db00f719bf690f64a9a
+> change-id: 20260911-fuse-cache-no-ioctl-1bb573a27597
+> 
 > Best regards,
-> --
-> Song Yan <imeoer@gmail.com>
->
->
+> -- 
+> Stanislav Kinsburskii <skinsburskii@gmail.com>
+> 
