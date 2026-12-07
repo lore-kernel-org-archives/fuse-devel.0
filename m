@@ -1,97 +1,97 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654336;
-	b=u4lfETNq0wa01esYLn6YQHRPTmMEbrOZt/lWUl49xzhgBEG0bLRqGpW53Ckvn2Of2R+K
-	 egAaFWtqORn8cabqhmzLsrrRyovAXfVC04oz0z+YfHHnIyo4eDNrwZnUIVreps6X+/Oq0
-	 ulJayxYpiBekKdLCCSk2t5oI7ljMz/VD2cZmk/4N0CGukOGOWjPMxpeH3Uo8NC6/r3xBd
-	 /LHETHLIVN/RM+WgtIw2kTsuv7a76+t7FoDnKSdm7n39WeXF6XGvy/lXXwC9k+7uL8waL
-	 oU9ZqhpAGBOmCuSdMwsN4Sd7Ca4ZtYi10ly7xgHmRm3TatWPacQ3Pgo7iEnYPCn2YxA==
+	t=1796654338;
+	b=bWpUtDhJl0JhuE4CQNsG+x8ybO+xGqgsn1VpSARpFBy5wnoESf8JcLc0W9QO/FToOri/
+	 TZcIyane0Lg/1SUC2DEOaLGCR0x8aiwTeB2g2DqtEmWVViyW5GQbsUxq1rTiujtlBYURM
+	 rX2prfU9xDtYaKme/Ok2YFKOZ6uMnerVl4l7iDqZ5wyGIMB6yD6UCOISy6gCmDHCKZAfe
+	 8tX5/SJhclk3RAHo/bXvkaxzmQWEXmq3LSEGSDRlsdzXJbd4HI3+GCwKRqFAc4U3YABGL
+	 7Tr4w3LhpaQJ7KINCZ4Akr/R6D/YypqUeExnsqf/AfOvJs5FpXGGlGxAi8pxHBnYI0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654336;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654338;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
 	 Content-Transfer-Encoding:content-type;
-	bh=rtfRitRSltwdpnmAjCeHTBgBpT64gfEB9hTKZ5VuBE0=;
-	b=S2q04QROpmXeT/EX2o05k51CkI2KSXI/bUKR7CJV62+uMuCax7xyMMqw0Q3RqAuZ4zSq
-	 CgB2+So+c3OXWfqhQVKdKgHLKBwBDOhZm67AAKZ/TSvlzIyJYCZjqWjnj35pGXmAjwmbV
-	 asimzxulcCb3Ddue5Q2S77XTW4nQKU7+W5j5mN+vLCXLDwAlC9jWq7IoceA4xf62qXNWx
-	 6qhYE4oOvdcdg9fgyDoFY4V7+vMMBoyDGXbS97ZT8nbBDgs/ZxlJQzjrWzKKt6pHee0bS
-	 bUHne7yS7idKZtJPWuGecfydwoWMVZYkBBwgdK13orL54dEWFWXoN7YK6clRULYL10g==
+	bh=OV9mu1tltvqmrkQkunSW23E1+0E/5ZKv8be6beBta6o=;
+	b=fRCSpesy7bxtiAtFo/2F2iTcw/0xjTfUVwlFU/vCDyU/H0D41hJDyeckMZ8p6Rv0IlKE
+	 rqhRVi/h8xeDqIJYUbfkHom6PjL8Mav1KJd2eHHipyuq4s6kIXpFKdf7cf7PwGp61bHrT
+	 n9TNks0CIwbYOURlRMaNwL+H6Vdx8rFrEETD6ljV/2Ab8t57sVTMFgB33PZQ4enHOM/CR
+	 viv7A2t2EyEb/ONWZgXsPTq34LsPbhvyfGUz1ZvvSYJdqshzqwIiQdbTypXt2AHk6GPHT
+	 DbQ/il52D02DgZ9bocQ9XHX2+qMYQLo9MJEttF0wMZkM3LauW6WdL6ek4st5ELnYkBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ghwg59QN;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YqHpYcUg;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED912606A32F
-	for <fuse-devel@lists.linux.dev>; Mon,  7 Dec 2026 14:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED912606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5878606A31F
+	for <fuse-devel@lists.linux.dev>; Mon,  7 Dec 2026 14:38:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5878606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ghwg59QN
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YqHpYcUg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796654336;
+	s=mimecast20190719; t=1796654337;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=rtfRitRSltwdpnmAjCeHTBgBpT64gfEB9hTKZ5VuBE0=;
-	b=Ghwg59QNZAnuONbi1w6r193Jq4C/xANJQHkJqfWPtDyMHriQ+tP1BHqiVtz/2anpygMddn
-	/Dtp+/RiGwkXk/PgDQ9xj9KIHDZqBmNZqSz4JxZzr24LHJL1gCM/30UcKBdPhIOxXRwcwq
-	ypqb4RWO1D6r1xFVof9f69dr88wbfjY=
+	bh=OV9mu1tltvqmrkQkunSW23E1+0E/5ZKv8be6beBta6o=;
+	b=YqHpYcUgQsuEF3Qx98oW4wEQ/lc8mmidqQmsAud/Howk7nFzVs0pLF9RT1jzOaHDVNNQK/
+	R48QJQr9sqasDGcaSbAaZTg3a2moyz1Y1ynLBkt1d1/wZs/d+7DJI7gsZzrKN8oRZsE42A
+	FNXDifFGUQn7rJmWQOp8a2s66C2GXnk=
 X-MC-Rep: binary re single
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-154-f67HWDUiPpit1UymYe4nIA-1; Mon, 7 Dec 2026 14:38:53 +0000
-X-MC-Unique: f67HWDUiPpit1UymYe4nIA-1
-X-Mimecast-MFC-AGG-ID: f67HWDUiPpit1UymYe4nIA_1796654331
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bbe8f1fe67so23513085e9.0
-        for <fuse-devel@lists.linux.dev>; Mon, 07 Dec 2026 06:38:51 -0800 (PST)
+ us-mta-306-Y7AZaE50MPKwlFkEt-fBdQ-1; Mon, 7 Dec 2026 14:38:53 +0000
+X-MC-Unique: Y7AZaE50MPKwlFkEt-fBdQ-1
+X-Mimecast-MFC-AGG-ID: Y7AZaE50MPKwlFkEt-fBdQ_1796654332
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48fcb657f32so2410265f8f.2
+        for <fuse-devel@lists.linux.dev>; Mon, 07 Dec 2026 06:38:53 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654331; x=1797259131;
+        d=1e100.net; s=20260707; t=1796654332; x=1797259132;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rtfRitRSltwdpnmAjCeHTBgBpT64gfEB9hTKZ5VuBE0=;
-        b=tqsSulBjma4WN+1bpX8AyEjX61EqV1vDes0qPO4ka5360igJbvPkIMEcQN6o/PM5j4
-         m086cwQo+WMZt4XFC00cQV34XZjJu8fdQGXoC8P6TWnauDu/fj3zg6uuC7P1keV0n0gz
-         wK5G1rm8b32Blc4QUiQP6N/y4MTdX/Wj6zM4ebX0AHssaCxgBBy6eocOrDbqit/zabr9
-         YYAJrzyqI3xdiLwRoFy92CX7LJ81b4bshCcVy8ncEauIn71Xc1SwEON+QSsyYM7517Yh
-         HOFK2h1h03GTP3+wNd7Dlk+NRf18pcHQIlEAhv5dKHM+onBWIqgq9jBDPESfryh4JTcU
-         idVw==
-X-Gm-Message-State: APuU4Z9XrcsPZJeFZNyIYrvMRrLBmqB0RpNt2e6n8rHws9RVhS16V8gx
-	YqtCpp4Uxm9+5LSfOC4mW1BBQzc9TCyfJn5N1bluIikJmkr0acPMTIXLQah51FksbqSQ9Y4E9rQ
-	lQ3H1errPegGO25n6z2CK60MBmq1dXFnbPeClkUv05UWDE91Pe8xhPG+vfJv8tmqqe0vHBB8o1x
-	Cn5uTF2ACcuYAypCoUY1p/WcaSbfZ7tYCm8tC6954AoTqRpK4=
-X-Gm-Gg: AZFdTZe0ByKI11T37ZX0HpePdKVR3QVzQJ9Leylim7tz/aqqzWexbLKCDAAwtjezyls
-	newFf1nIEmgw/CnPeVvLkYSuXpXxLl9V6IcZi07yBPaadTqeVo0ZOcgfUpRASJlVNnlwoBPf3L6
-	iDYJRkytKXg3l4IsN+LPrW4MX5uR91jyxmGXe5bx0FME1YTzS1NOtOJgnBvgWrF/jpANJm3xCP5
-	/GTxIPD0XIgjk4B0hHA7HY5Qg4xTTFghX+GVCj4SKCb3Bryk+uqWM4/VbfknoKt0dvQ2lpU6a61
-	MHM6UNFRQPc4/uCzUb7EFcGbE5SCm4xRKXgtsJabYyU7F07t7lha1BRHfFFI4hjsJlmyP6ALP7r
-	synAlxw2hWsTkI2fzEdDf3IhH0I9dib9pt80ESjAMNM16XjVZ0IlIMi0da76ir8BTIphHixgG4X
-	J/QJ4fm2AnccwG5KKq/qNm9A4I8AFksn014Pajzg==
-X-Received: by 2002:a05:600c:4f47:b0:4a8:cb23:f71b with SMTP id 5b1f17b1804b1-4bbeb89d91amr216996375e9.18.1796654330723;
-        Mon, 07 Dec 2026 06:38:50 -0800 (PST)
-X-Received: by 2002:a05:600c:4f47:b0:4a8:cb23:f71b with SMTP id 5b1f17b1804b1-4bbeb89d91amr216995955e9.18.1796654330344;
-        Mon, 07 Dec 2026 06:38:50 -0800 (PST)
+        bh=OV9mu1tltvqmrkQkunSW23E1+0E/5ZKv8be6beBta6o=;
+        b=Zb6g4BnvqFtKxda4BB94qt8gSvndpX3R01yCLsJAVWeFqhX6GzZpc+0nQYv/EdzfLw
+         VbbWCy8VIuqBWY5mvJct8p1ests6fZCe52mSaaWfqQ+Vk4+UDfV8/VrLGwobCYeEgk3N
+         QQeeOHyl3u5N2ay1q23RJ4kehoQiJdaAPty06E4oyfOgpiqmd9aRmAgLnhDO5aQ6kmAi
+         Rvdyq+vlfvOVDdaIzIHdQe0IcvvaXIGVeHEXjhMwaiMlnmGMHBojptCUY0rooenfiqjq
+         KJxgHMjBrorZzv+WbfgncSGbWO/Q5uUg5Ss2QXPQUGHuqKKDcFBMu2T3tNzjnjOno79E
+         C8fg==
+X-Gm-Message-State: APuU4Z8m33ZS8sbxu4tNaXn1fArY4JjyGdkupkKPm/jpJGDYhh6Upd3d
+	PixX53v3eMRKPz4ftCbE8hZdnJVl6uZTK8wzQgvGDZK64v52T+kAbLw3vOnE73+nXvmKomdr413
+	swmr3ZCEmDf39Bz7SX+DsjezqbPvSbwNamwJQgTliQEYrZfrps05fX6gdxjP1V7wmTc0aHMQt0s
+	Aq69YR3C+VRQwEufw1ig0TmEM3bSdBWvySYYVGO1aV9ZQn2IE=
+X-Gm-Gg: AZFdTZfUpzjTmQUqUbdFb0ZeB42xMNOdZA/Hs5pOHYhFcLCcFNMlCy3ziXLJth2fo4y
+	k+ywmHse2V41ep4XdC5vi26B2LWAAuALX1xsoukxXaCrqv7AwT9Ya/A91sZesCvepBQ2alVS81e
+	fL0zXP1Q4tcQxhAhFDeuRUebS5+uoPYALgltgKNASCS7ooCKiD9YhkHkNrT5d9bFY90hIisT2pp
+	Ug01979qzxjkhKwVjCm1WVDB8IhGPouI++Ma0Ng4yDQX8ySrOuXoHZi6hluikGLslWtVQAh7d7i
+	0VfXFAIiB6W1/G1HpXNDSNqC1Ol1Ou7a/4GxR/474eRFuUmABUQgxg7kMmJbAGEMsBa1ewH/Fox
+	TFy0bCf8q4elBZ7MxDChY0pOiS/KoRBZbsdolZwaJ5MLJLIRUdXcdzZX/2IXc3XbSVhsjSjPers
+	raRaqDQyJO8clhfvU49ElNWlqRzk5RPJHzVY3Y2w==
+X-Received: by 2002:a05:600c:34c3:b0:4bb:c483:ecac with SMTP id 5b1f17b1804b1-4bbeb6fcf2bmr208201375e9.3.1796654332511;
+        Mon, 07 Dec 2026 06:38:52 -0800 (PST)
+X-Received: by 2002:a05:600c:34c3:b0:4bb:c483:ecac with SMTP id 5b1f17b1804b1-4bbeb6fcf2bmr208200985e9.3.1796654332050;
+        Mon, 07 Dec 2026 06:38:52 -0800 (PST)
 Received: from mszeredi-thinkpadt14gen6.redhat.corp (91-82-183-160.pool.digikabel.hu. [91.82.183.160])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm423636635e9.3.2026.12.07.06.38.49
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm423636635e9.3.2026.12.07.06.38.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:38:49 -0800 (PST)
+        Mon, 07 Dec 2026 06:38:51 -0800 (PST)
 From: Miklos Szeredi <mszeredi@redhat.com>
 To: fuse-devel@lists.linux.dev
 Cc: John Groves <john@groves.net>
-Subject: [PATCH 2/4] fuse: don't clear the rhashtable key of a removed backing
-Date: Mon,  7 Dec 2026 15:38:43 +0100
-Message-ID: <20261207143846.1151497-3-mszeredi@redhat.com>
+Subject: [PATCH 4/4] fuse: check for zero 64 bit backing ID on open
+Date: Mon,  7 Dec 2026 15:38:45 +0100
+Message-ID: <20261207143846.1151497-5-mszeredi@redhat.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207143846.1151497-1-mszeredi@redhat.com>
 References: <20261207143846.1151497-1-mszeredi@redhat.com>
@@ -105,37 +105,39 @@ List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: I33KCwte5vUMLoCwlLEPnajP-56_6PvQPwuecHY4wqA_1796654331
+X-Mimecast-MFC-PROC-ID: Hu2TW6lV6seAyme4vQS4kArzm1BMp0O_MBYmfjaWk1A_1796654332
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 content-type: text/plain; charset="US-ASCII"; x-default=true
 
-fuse_backing_close_64() clears fb->backing_id immediately after
-rhashtable_remove_fast(), but this field is used for walking the hash chain
-with RCU protection only.
+Zero is a reserved backing ID, so a lookup for it cannot succeed, but
+fuse_file_passthrough_open() only rejects it in the 32 bit branch.  In
+the 64 bit branch the request goes to fuse_backing_lookup() and comes
+back as the generic "backing not found".
 
-Nothing reads fb->backing_id for anything but a debug print, so simply
-leave it in place.  The idr variant in fuse_backing_id_remove() is not
-affected, as idr_find() does not compare the field.
+Reject the 64bit ID case with "invalid backing ID" as well here for
+consistency.
 
-Fixes: 2f19d54c055d ("fuse: support 64 bit, server allocated backing ID")
+Fixes: c712cd362596 ("fuse: support opening 64 bit backing ID")
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 ---
- fs/fuse/backing.c | 1 -
- 1 file changed, 1 deletion(-)
+ fs/fuse/iomode.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/fs/fuse/backing.c b/fs/fuse/backing.c
-index 8c21a8a74efb..db2a093752ee 100644
---- a/fs/fuse/backing.c
-+++ b/fs/fuse/backing.c
-@@ -109,7 +109,6 @@ int fuse_backing_close_64(struct fuse_conn *fc, u64 backing_id)
- 		err = rhashtable_remove_fast(&fc->backing_64_ht, &fb->hash_node, fuse_backing_prm);
- 		WARN_ON(err);
- 	}
--	fb->backing_id = 0;
- 	fuse_backing_put(fb);
+diff --git a/fs/fuse/iomode.c b/fs/fuse/iomode.c
+index 38afe1f238ef..d9456735905b 100644
+--- a/fs/fuse/iomode.c
++++ b/fs/fuse/iomode.c
+@@ -189,6 +189,9 @@ static int fuse_file_passthrough_open(struct inode *inode, struct file *file)
+ 		if (outarg->backing_id != 0)
+ 			return fuse_EIO("32 bit backing ID set");
  
- 	return 0;
++		if (!outarg->backing_id_64)
++			return fuse_EIO("invalid backing ID");
++
+ 		backing_id = outarg->backing_id_64;
+ 	}
+ 	fb = fuse_backing_lookup(fc, backing_id);
 -- 
 2.56.1
 
