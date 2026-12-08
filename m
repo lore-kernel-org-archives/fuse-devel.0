@@ -1,105 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796771464;
-	b=h9AdyzbRm7jIPl7WC+T5+OT9nkYOJUin3Pr8TPfhtWUfsxq7UzQOo+qV8ZmcOtMLqJZI
-	 pN+pH/UruhrhuurQ2K8Xq8M26Z5cyfSQ7R4q5Qg75FkJGgn/lRn0rd7XHjnfrguretMoQ
-	 vYsICgE364wOHEp8ER7SVzJDs+PkRFLdq1XNiqdq6nmwLMOwj8NvvimeUHGYJMo9tlAbf
-	 bUVW4KNlxpuiF5zvegpEsfA4foZVIWvGqbqDP7URsu0dpEJXToT7jMu8r7YY7cDFPslUv
-	 fr2SY7RldIPHefgFemMiw6uPRE9xNkSeTagH5EKuF+Sc5nNUF1GgJnrR5fzqemi7Jpg==
+	t=1796771906;
+	b=DvE1lda/ufW1msNQdlr/Qg9PDENoKNFgPYjACIQoJ0YWivEE22DgWSXDREZ5XSuYHu4J
+	 vsj9U1pGyy/9NBOE7NHofVCKES1t81uKYoI5Oh5v54wFLbbQPq5UzROZCWX4vwyq/Oy2x
+	 4UJlA7JCdCiKZqEV6IQFtZi4nHsfU+q0iivmUubMhTnDWZ3oM/bS5+9MqoaCCXyLOcaKB
+	 DdrSlaqMTczYJNu0re452nvsO+M2WqKBXqy/SWaWeSWoOXvMC8lB49V8/eUwB1Z6L0Nvs
+	 xowgdaPKuHwgn29tvzesEDdJ/4TCxGykSRTv7fmJkEmHYDzp24YbBmzXOzqQxBDLKCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771906;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=8mxNkO+ehNvCl7W9ibxX0iFluDU11pP6GoTDdjydIfI=;
-	b=ahkELhv5zFcNdGPYUHajgNwPcGAKLuqNMfB2jwMfmlbcaRGKJ3MbjPAyDNP0c8FSa8Ip
-	 FAMQcPIDgp8qkzRq76nWp6j6Hvir4TSfb2a0bQy3jRH164kUo0cHG6Xj2kuaIcmuaxnN2
-	 u0RmycPQC/vlkQ+0+xOCSGN3A8a9Ke/iihB0BenXe3g90BMwdo3J/YX2tk5ipTNBouJSc
-	 3TEtrVOl4ZGLFOJKvuiyBwdmd4nkUN4nRQhOo84OTJBkhwTPq51dEdb5C1K5iH4hXgI5S
-	 u5zDbXgd4eY6YZA808phLIJhbnPovDMHFWmFJgtPxc7xMDqjxVYoldajHxfaXFBd8Bg==
+	bh=0h+Zez4NzbdhfZC5aaYAdXwbANk7YA7FyIaVnUzh32U=;
+	b=k9ly0FXozeUqel1WFQMrwrmqOUnKq4QHX6DKymzY/jUIVDN2EI1OkWCGy7Aoim+SCIRz
+	 yblHbm9LQp94ZCPBUGMy4AzQNSju5YiXO663w6iVSWn/V3JQtm0VZimUQ6ypCBfsypWeJ
+	 iW2fPJYAr6ZvN6fpPKUPmLr/e0lwGHQFrB7fWGShuNcDJNjpz9e9EnSU5BxdYMyYXoUZE
+	 2i6ZOgoWJ06ndtcLGc37FHHiCT+GkHhftlyoE1jGd5n9C8GEg+NxVFeH0Gq24yrcy0Y9c
+	 JRrX7s32Om7OopjC5adkawUamG2pvrnKMKkeqaoUBba5JMn+zwAbhodMImA/+/ncb1w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R7EznsBh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmtUYc0a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149D2606A334
-	for <fuse-devel@lists.linux.dev>; Tue,  8 Dec 2026 23:11:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 149D2606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3E7606A333
+	for <fuse-devel@lists.linux.dev>; Tue,  8 Dec 2026 23:18:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC3E7606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R7EznsBh
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-677d9c68d09so54292d50.1
-        for <fuse-devel@lists.linux.dev>; Tue, 08 Dec 2026 15:11:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796771463; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmtUYc0a
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67e722a6200so51097d50.0
+        for <fuse-devel@lists.linux.dev>; Tue, 08 Dec 2026 15:18:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796771905; cv=none;
         d=google.com; s=arc-20260327;
-        b=oWbwZUjFSuUvNpYlTr1nUtoag2EhyowzKV9He7X7x9YtWrdEjYP1hrt4Z0C6Q4hM3q
-         xMJQYFwYmO3a+HKui7WoPPr6h6dFO6m2cmjY4UeGMyBoVzQ3pBqS2j81jESxkwDojfcw
-         OZBtbjUTE5CSLtXXVYH6Rxdk8m5F+YQQnv6ZRW0i8eQalkPq7Wcwy8g7n4lLIM7AmaX8
-         G0Q3wfECylqUTj3QnVfEB63E9DMyu9nHLqjwUzs3vlfHZbCv3G0KeRs0UHFXPKVgyh3d
-         6vYraEPXZrgVZwMvu5C+obOPVrLZas1M/TKC/87pvwCzDsDNQPzvhx279colJh8eG6Ek
-         6Hcg==
+        b=DyFkXXp2WUdhEFjcBh1WNG8B1zfoR2N5gJiRTXJ6DFu2wsU+1Kw9ChZ95NMGjgLSSV
+         l3KY2pkCYqtR1zy2lpsRhANyKa+HjDS/lPc3WatTfgyZ0eZRou6mi41Y3I9Px8KaFFze
+         S1tKqizOibWANqvGjM/1z0u7RGhEOQu0POMWUxLn3UqLeqJy6GGqBmjy8+tdBJEV2/0z
+         2XDDeKhdVSrMOVK6xBMGzoR1/dzRGd9K9fOhiK1RtA2biJW1h8rKivmR4ktQYYUZF+xO
+         bEgUClw61z4xp9b1xvvtezGQzBqGS9Vin0P/rNWZQx2CUGx6HFkl4WHYLRfKR9nXxWW4
+         Fs5A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
          :from:dkim-signature;
-        bh=8mxNkO+ehNvCl7W9ibxX0iFluDU11pP6GoTDdjydIfI=;
-        fh=LsB4OEVfBPzgojlf38Z4RFflb5+1I0BCkB28gcblFD4=;
-        b=bKenT10n0PXldLHuk4Kj0c5jVwu2ZG1mn3pjfjA5gSXmAwPbeoOv3j6Iuvuz0W3ldF
-         VP4S8MMaaKUSbb8ygnDvnQOzoRUMpds3mUp3tG5iDGR79evPWVckgh1mF3Vr9JNLg3tF
-         oHrCE8StdB8Wdlhw5toWYHTW+m41apHryh90zMYOi/XFfoEyKU6d6M4pvvXZS2mP9w3V
-         nAMkimAh/PHTgfWzTzB8FsyGpnAVBTpvPf9DQfKr6q+8XIdbWicgBQ6+Ag/4VnD6VLMa
-         l1qBCGibZ9JeO4C3tYV0gEnC32wHV2h8ri+OnTlQbgrGiYq6hzSjQDOcKCYIH6WTfADz
-         AuKg==;
+        bh=0h+Zez4NzbdhfZC5aaYAdXwbANk7YA7FyIaVnUzh32U=;
+        fh=L5oRmHwyCZZlSyXCn//HVLuj2hmobGSZK8lZ7E8CdlY=;
+        b=fD5rhRrpj/sch8/Sdc9LeHM2GquJTfcvnC/pij7CMGKPJWao4V5o6muO/F9wff58el
+         CK175b50eVnbMOxqVrKBCfAXlyjmH2KkRIcJdTS83XQrSeC2+gOQDVu6gwh/mnPRaKNd
+         m7o4NYCxvx4SkJ9dadjaOJHDyK1s5c+eTI5uWRWh22BCE+4dnBYLTI2cpe6cedkiJbmO
+         bVugR/LdylzHM0a25mYmGYPY9tb8QhSjWKsyyXSd4IqCSh+42JFzuNdujBLxvJh9fA9l
+         994LBMgo5G0hR/k7JML4BPtOQkx6dN1kwYA4N0lsIItfBOaSTw/wU0rKll5o60OhcDOE
+         5F0g==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796771463; x=1797376263; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796771905; x=1797376705; darn=lists.linux.dev;
         h=content-type:cc:to:subject:message-id:date:mime-version:references
          :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8mxNkO+ehNvCl7W9ibxX0iFluDU11pP6GoTDdjydIfI=;
-        b=R7EznsBhtF3KscQ0MHtKxn4hgPa0bkSTfWtFU7s+5Q3dWnF4QWAhjUgaUiSfZ7RVWi
-         gm19R8hPVLxE2olDoqFKu6X2Oj0ZFnhdpRZjGXnwN7wBbCMoHnvW5e2ZyauF8vZTKQ5v
-         zmQrJ7OMHG56vSHG8gL8tDFcQW58dFjMDJb3x6uBY8FiiW0kSMIy/GITZnA7iUo2Pcz2
-         jVZqrxoFkESK0ADLd9ujChjVjLns05TTJh7TJlSTd6mrEP9z3WJRw5iIxxDNvDl9v2f9
-         p2nh/tJHIIBj2qwOASYW8KX3I9reo9vsV1wEKcDNtf7VFUiLUam05C5gw7wjaLaiTqPU
-         KpiQ==
+        bh=0h+Zez4NzbdhfZC5aaYAdXwbANk7YA7FyIaVnUzh32U=;
+        b=vmtUYc0aqLoR8dOVxFiXVQJTb3aPqPG9E368Yt5l665oX0mjjFaeBG9jOfMxJlFJGd
+         sNjTABTwfprRweDOtbRygi8tZJzBLrXSE1rbxJ2ubLd+Ul26dJ1n+Yxyd1MMF4pSaIPU
+         8OIscSwWTssvK4RUAr8C2rztVza7Yqhw3g1dkgBTpIT1i2UY0H9Ie2e7mWJ61qSwkf3M
+         ItATbF+hBW8Hb5M8s7eNNcuIuty6wQ0o1ZA8209RtSxDbrnavponN2Ji5NndQOPXZqkJ
+         a+AMzXOkgAeFJ/1mx0xEC0zjOzyCxL/SmE2gg0X6BiRRNxZghcsCthAZhr0BBcidLS0j
+         NU9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796771463; x=1797376263;
+        d=1e100.net; s=20260707; t=1796771905; x=1797376705;
         h=content-type:cc:to:subject:message-id:date:mime-version:references
          :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8mxNkO+ehNvCl7W9ibxX0iFluDU11pP6GoTDdjydIfI=;
-        b=G+pIUJCSta18DTBU+YixFt2pJMr8cqzpYJz5E9UX4S6kGS/itiPFCfZpGJVrvzGMMt
-         aacvetAiI9tblSA3IbBVmTj42G0Nc/Xxtl3+8ehwQRoJXEH+JSxp/Dqe8ipklmAoijaY
-         NoIe0/qSHt48ayc+DZje423BYdUnyGdjDvrFmUtWq9WBBppjgJbDRO6N8kbyDzDGoL4c
-         oGAw9movX0HMwt6XHf8Wt3uCtz3FHqKOAULghdL78xlOhkovFM158ikWn8jduguDIqLs
-         11DX6jfYeA64vNcvq6At+fNTShMgOqEGAvoUHTUPC+YIsWqlkQnshcz0NpJ5HhhJgdPz
-         D1uA==
-X-Forwarded-Encrypted: i=1; AL+hErEBOKzszh6/euzJMhKlB/5M1lBERYBo15zDUTJtiNxurvlqDOgoXAQiIZ2MIDR9cGKuL9zVXZGETb2w@lists.linux.dev
-X-Gm-Message-State: AB4q+uFRXLLj3Y6DP8BRZOvDYUIPxT16elVWhxEGwx7pMXkm8llSdiUu
-	IC8FyNdtkVyPqwJW3o0/iV0NcDzdTN1L+4mgsvtLPlhcnNg0lgT4fPKZzKh7i1mgCrBzFKjU3W1
-	6nbomqZrJM1rvmo+VnyBOg7sYSNe7SSs=
-X-Gm-Gg: AZFdTZe/dlykP5aMhpAu714TBLiiRrC/aASjyId01yVyCOGi1IjE9XrzXHBIgXlQ/Br
-	OMCNwcprGgyPtXoPLG4KirPzrMFp0O0L1UfAZZpH1TX/4Tx67cS2DXpJZUSCmLDd5fcLkLC/N89
-	cdAFWiYa+Rs9H4M8WGXGdukYha9J4H0qB0YUOBCX8Xm0czdXr4rgKtV5888IN6XM3erhwxENs2W
-	z/uVXkwik0DY9SzUOukQ6Zs2d/DFdJwgzjdlFkI62LznJDQkJHeWpxjukGXYQq6yF7y/CxHxEM8
-	FA/L3FFHDKZkOs2GZalSaD+B+5f4R/Dp+Es1oFR1LbPmmCIVhaWKSANfALCmsG/P3dSB4LS2ulG
-	mrTOT7g+lesGZzSj5mA6PJ/xbaLC7FBYxf4f8
-X-Received: by 2002:a05:690e:1389:b0:67d:b1bf:c41a with SMTP id
- 956f58d0204a3-6802da88a6fmr652754d50.3.1796771462871; Tue, 08 Dec 2026
- 15:11:02 -0800 (PST)
+        bh=0h+Zez4NzbdhfZC5aaYAdXwbANk7YA7FyIaVnUzh32U=;
+        b=n+bilEtbKvWOHToIB1ULKIBoNUOdJMZhYxFM3QziX5zBMCXBOfe5SNtgBY2XtD4AvT
+         ORrm5z0RLnOVDjecjq7H39sIJDxl2CuKa6ePhRVVbcZbjPY/ftHAJabjjPl8XKc2Zugq
+         wB7Em6FbZ+ulRKxDayK1lUoy75Qgw8MquE1aO8Z/KM5o7YrsgTTJgLf7yJTH4IfeQlNC
+         75pvaRIlVoCnQj9QO/UvC4qP2SCX4mUXH/HSVyyxAoqDQOg3UzfUShN9Gxxb9eXhPMmp
+         Vo1DJMVjUC/C3pekr+7Qmb0dyyNM0C5f0BsXNbuiGwLEvixOxHqBDwhGaQckwMWhDjHT
+         k/rw==
+X-Forwarded-Encrypted: i=1; AL+hErHJg+gnEdrt9bvyxFpQwtv90hZovJxx6FyNr4T4Gsa37W8KUZKa+EoXVePqHPuBMpMJJEwLCbwngc/z@lists.linux.dev
+X-Gm-Message-State: AB4q+uElEs1C0HcHJdVJ9FHAkiTDGxPFOzfUwtbQckBST8mJJMIrO+gg
+	4otja5fp1q5VSWhqDnSv5CA1j8af2U8EqA0KW54RZEkTO/h1129Yl/rTEH95c3Z5QsMDidsAn/K
+	gnr56Wrq0w91VL9tTGp1AVeHql+O38/8=
+X-Gm-Gg: AZFdTZeKEUuLObEOXehXnWGv8yr2EUmqg2N0O0bUlBoRRuillFFf4bPlqvjo58F5EZW
+	us1fsEtf8SfQckstAbyFN8IT71a2zNDtVlnc2Z8hQQmOisfS1P012M6Voo0/pcOtXZAdXc42BsJ
+	21xSryuNlrIQ36b8dgaFBDgrf4GAj0BoePp6tDY9+FsLzf4TQzzVm1Tq2ey48RdK5P6Lj3PA5uC
+	nW/L7CVodYeGsnI0Gya3jNh7W+zHTm98pwoFGosYyfecUXONbdoQrX536ynGA6Vc3pg9gpzdKLl
+	3lpOOyk2eerHclhkmk/gmXcIiCc8Ggjv/ld42DGsBnSQWEjJgHsQF1BrIF+DJDTTq5CQ4qyM89h
+	8bZExPLuze2Smv1SBncSzHhO+hccOUWqMMu+/
+X-Received: by 2002:a05:690e:1186:b0:67c:f0d:82e1 with SMTP id
+ 956f58d0204a3-6802d96dd96mr588522d50.2.1796771904935; Tue, 08 Dec 2026
+ 15:18:24 -0800 (PST)
 Received: from 95991385052 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 15:11:01 -0800
+ Tue, 8 Dec 2026 15:18:23 -0800
 From: Andrey Ryabinin <ryabinin.a.a@gmail.com>
-In-Reply-To: <20261203191131.329097-1-jeffxu@chromium.org>
+In-Reply-To: <20261203191148.331955-1-jeffxu@chromium.org>
 References: <20261123033111.2349160-1-jeffxu@chromium.org> <20261123033111.2349160-2-jeffxu@chromium.org>
- <CAPAsAGyQ8K3vkx+zPewKguYFwFcYc=iqri9ehtHowfGiKPoyqw@mail.gmail.com> <20261203191131.329097-1-jeffxu@chromium.org>
+ <7ed1f755-5759-4b5b-ae00-a814f16b7903@kernel.org> <20261124195455.164425-1-jeffxu@chromium.org>
+ <CAPAsAGwQ7n1jDjtpfwNsphmBGs349XuQKbu+WQ2V4VUcM7ae5A@mail.gmail.com> <20261203191148.331955-1-jeffxu@chromium.org>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -109,12 +110,12 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 8 Dec 2026 15:11:01 -0800
-X-Gm-Features: Aa3M54rfVO0mWUrlSnRprW3KC0qCsK2Vg0fBzCWBJxV3znL3p5bdPwnKkgTBaho
-Message-ID: <CAPAsAGy_yvpv2+qZw6ezV4f95b-JdrcbW51=hHRe17+UBTOq5g@mail.gmail.com>
+Date: Tue, 8 Dec 2026 15:18:23 -0800
+X-Gm-Features: Aa3M54rgXZqU3r1vnCrzkbIXyTbw1_U3lJQuBL0evADN8uNMTIFPgVuqEJZMkK8
+Message-ID: <CAPAsAGym1iLFMyBw=RMvdTOa3qUYrf9spYB=1uvL+LUHa9PT2A@mail.gmail.com>
 Subject: Re: [PATCH v2 1/2] mm: kasan: skip KASAN for GFP_HIGHUSER
 To: Jeff Xu <jeffxu@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+Cc: David Hildenbrand <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
 	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Lorenzo Stoakes <ljs@kernel.org>, 
 	"Liam R . Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, 
 	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
@@ -142,46 +143,41 @@ Content-Type: text/plain; charset="UTF-8"
 
 Jeff Xu <jeffxu@chromium.org> writes:
 
-> On Tue, Dec 01, 2026 at 12:33:56PM -0600, Andrey Ryabinin wrote:
+> On Tue, Dec 01, 2026 at 12:55:53PM -0600, Andrey Ryabinin wrote:
 >> Jeff Xu <jeffxu@chromium.org> writes:
 >>
->> > On an Armv9.2-A device (6.12 kernel, kasan.mode=sync), this reduces
->> > 32 MB /dev/dma_heap/system alloc+free latency by ~80% (~59% alloc, ~98%
->> > close) and improves an app-loading OpenGL benchmark by 15-23%.
->> >
+>> > /*
+>> >  * GFP_HIGHUSER (and GFP_HIGHUSER_MOVABLE derived from it) sets
+>> >  * __GFP_SKIP_KASAN to skip HW_TAGS tagging on allocation and poisoning on
+>> >  * free. These pages are meant for userspace data (e.g. anonymous and page
+>> >  * cache pages, DMA-BUF, GPU/DRM buffers) rather than kernel data structures,
+>> >  * and tagging every granule on allocation and free is expensive.
 >>
->> The changelog describes this as a performance change, however for at least the
->> HugeTLB allocated with GFP_HIGHUSER case this looks like a fix for a
->> false positive.
->>
->> Since the 25c17c4b55de ("hugetlb: arm64: add mte support") can be
->> mapped with PROT_MTE.
->> Anything that can be mapped with userspace tags shouldn't have
->> in-kernel KASAN tags,
->> otherwise it would lead to false positive.
+>> I think the comment should say that pages which user space
+>> can map with PROT_MTE must not have a KASAN tag, and that __GFP_SKIP_KASAN
+>> is what guarantees it for these allocations.
 >
-> Good catch, I agree with you. I'll update the commit message in v3 to
-> describe this PROT_MTE false positive fix (referencing 25c17c4b55de)
-> alongside the DMA-BUF/GPU performance numbers.
+> Makes sense. How does this updated comment look for v3?
 >
-> Should I also add Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
-> for stable backporting?
->
+> /*
+>  * GFP_HIGHUSER (and GFP_HIGHUSER_MOVABLE derived from it) sets
+>  * __GFP_SKIP_KASAN to skip HW_TAGS tagging on allocation and poisoning on
+>  * free. Pages that userspace can map with PROT_MTE (such as anonymous,
+>  * shmem, and HugeTLB pages) must not carry an in-kernel KASAN tag,
+>  * otherwise userspace tags will mismatch page->flags and cause KASAN false
+>  * positives; __GFP_SKIP_KASAN guarantees the match-all tag (0xff) for these
+>  * allocations. Skipping tagging also avoids expensive per-granule MTE
+>  * tagging on large userspace buffers (e.g. DMA-BUF and GPU/DRM buffers).
 
-Yes please, add CC stable and add Fixes tag.
+I'm not sure that the last sentence here is needed. It's rather obvious that
+without KASAN it's faster. Otherwise looks good to me.
 
->> > Callers that access GFP_HIGHUSER pages through kmap_local_page() or
->> > page_address() (such as ramfs, pipe/FUSE buffers, kexec, and RDS) lose
->> > HW_TAGS checking on those pages. None of them store kernel structs
->> > there; this matches the trade-off already made for GFP_HIGHUSER_MOVABLE.
->>
->> I think the main reason GFP_HIGHUSER_MOVABLE skips KASAN tags today is that is
->> because userspace might use tags and has nothing to do with not storing kernel
->> structs there.
->
-> Fair point. I'll reword the commit message in v3 so the PROT_MTE
-> requirement is stated as the main reason, with the per-granule tagging
-> overhead as the additional performance benefit.
+>  * Security impact: under CONFIG_KASAN_HW_TAGS, kernel accesses to these
+>  * pages via page_address() or kmap_local_page() use the match-all tag
+>  * (0xff) and lose HW_TAGS out-of-bounds and use-after-free detection.
+>  * Callers that store kernel data structures in these pages should not use
+>  * GFP_HIGHUSER. Generic and SW_TAGS KASAN are unaffected.
+>  */
 >
 > Thanks,
 > Jeff
