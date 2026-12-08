@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719564;
-	b=jKPVKgxnTDPqYwIzjW8lEdnku8kOZXCPDlF0joWMPlrfhItfTX561udX88Ixr5AKh2B4
-	 pQdLmOLVxBBsR9QmIpuS7VQe9vzjlqcihItc04KQ/PRHIszkD81C+HrVu8Dvol/OCxTy3
-	 22eGm0e907cCZydQc8jMXXRygi2f+YTjMARjYuNwKsRaYe8GBJAFpVqctDT5uRWkaiidD
-	 qQAk5P9nkwKfyQK6ArpIpSNIAGo4QXLFPl9ymS3bdWJbG8pU741oQSOvcqIsAQuwY20ex
-	 HONsWVuSo3SxxqdDHFIHZUg/S0SolBwktlYrFFSJBqJwLkgHhiO7ps2pDPokHO3BGlw==
+	t=1796735750;
+	b=40USzkmwBa5ETgu+52m/gvAbF0GqSZTD9HwWVf37yEeEq/rzMeE7a9MHAMOachleZtEf
+	 N3HK0/dww0/YHHAB8nsWT4Yg59otX0kh7ZpHFI4SCHYM/TscDMr/G4TSdJRUeQZZJ4/oV
+	 iB0iPYaGQzpuIb0JpKuzo/vF6UE9Hnw8BHGQ+MTOHqzhGaVAqRXwByrHxnrZ5oCGpw2K1
+	 YGzzOm/CsLErNYyLlK1RadZ+4+qOOw9I7jlf3eAr1hMDzSwEnlInhXtBf7RGucPVvO22v
+	 npDDgtFE/Gd0L3TRHPktR0lreRzyptEUj9tWItvXj/ru0jfdbR9z1tkbz4XuJ6wUomw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719564;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=H9PwbR8DOzgJYcLzKa5dVL/SJue88hEmexz9U2lQvrw=;
-	b=wvWHOPJfnszMqJ5t7PTITDZH0T0x/CyYSKd4seaC74frn3zEnBg6bQhDTd0vPdFs61me
-	 9ovoKboDcfbUbyS7MOpgXO6JLGXuekTz1MMXXuBT5/YcYO4n2cWsBLxF1PgykysS4557E
-	 nTlu566tC/V6yeq2A6vwbBc47HUma616NiP0paWMkaRHR+2RD3ab19GP0RpLWMYm2mmBw
-	 Q2coCAbOsjvk4jY0TGm0NXaW4L5T3PhjS7nM3sW/ixCHt4/ABxe7gDUfLeKhbzYrUiy/T
-	 YsPWTw9qoOAvMITMw+9ubmhWHbB1qltg7E5hGUpMlthyXXtop6FOSpVOUo2GgrXlVUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735750;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=OzeIpslnv2u/ywpRx1R7HPW/dgJhrgekXs3KbIZBvhY=;
+	b=QLJqbxDXjUeYI1I5rE383PGwQAFijkfkyi4U21K7yM34s35aSjPiE/LRV9F4d+Ax7aDx
+	 k4oPp8KTc69zNmvFO+ULKDsdrDW4yvYRTLGLvbWPAOL4XjuUym0r60apcUVokY9sgiewD
+	 Y6QErIOXtlF564hum6Yjuqxm1RftPizH/SpWUR5DEYlnN9tk5sbNRWEhAnIKUS960xHWf
+	 R3Aa4DIuqdngEDt5Oc+DN/pApnU9Y+30VDuC5VCiRuFpyhCIlWDQR2KZuWtrcU9bmFN3f
+	 9gvdssCL0vReftDy0VkZlatqw3m3hVqD/wSmegacp9qdzPMtpJC+pbe+diVi8a65xdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.160.69
-Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=AwjYdrfQ;
+	arc=none smtp.remote-ip=79.135.106.105
+Received: from mail-106105.protonmail.ch (mail-106105.protonmail.ch [79.135.106.105])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7830606A334
-	for <fuse-devel@lists.linux.dev>; Tue,  8 Dec 2026 08:46:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7830606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-47cfa971c9eso822006fac.0
-        for <fuse-devel@lists.linux.dev>; Tue, 08 Dec 2026 00:46:03 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796719562; x=1797324362;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=H9PwbR8DOzgJYcLzKa5dVL/SJue88hEmexz9U2lQvrw=;
-        b=YaaTMzA/gXIxBGX8MQNFa7YcvTWFpBZU777nXO0uDa7PSrIvJcs8q2jWXkbEssTbIK
-         8+qHZdJ9+hNj+Qxa+86az/NDhD2cOtjLS20klxGQXg1WQghcYWxY1XpXkzEEezaBy5GK
-         oBZsQFuyGPq+A/PWQ0o1ZTVoAkD+x5uhlS8L8H0Qf9ZA0WQTJxUrsJh7oQdzn9K1GPKI
-         sliCTx67cTOD/ISIzKy1TvoWu+B/0EbMr5nZG9KYuhnjuNVRU0jZU4e1KthsO/sBEw/b
-         Ji8cbM6IDAEKcMulyfVe2HvRW0oFl1+08n9OyiYakqvPooXIJ8OgmahuWtgSJrFpVQhB
-         oztg==
-X-Forwarded-Encrypted: i=1; AL+hErGbtDhCbnah8l1jLvFCCfCtjZLS3NTx3ouTfAu2cwZu2WaWLJ/3pwiFuA4SWIjq5NUMB2Kd1schxtmB@lists.linux.dev
-X-Gm-Message-State: APuU4Z+CB9/rf6RtFOAXQ8HvuAnNRIALu302yTRkN4XO0CGC25NyFo2C
-	4Rcbxu09n8jYJ+lRBNquhWkxpV0IEkLqcl+lBZfyIWqg+1OofmnZopyCWwv48w32Zdt2sqqYsMT
-	eTQaQOz56pT5/cbZMH2igFDo0eLhU0lx1xRvJyUvn/h7t9iwtE9PsshydNb4=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B69C606A31D
+	for <fuse-devel@lists.linux.dev>; Tue,  8 Dec 2026 13:15:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B69C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=AwjYdrfQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1796735746; x=1796994946;
+	bh=OzeIpslnv2u/ywpRx1R7HPW/dgJhrgekXs3KbIZBvhY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=AwjYdrfQAnIu2kKYAKyIf8oMXbGIBSpbhqhf5XzAo0qtQEyVKX7CY1NmYm+wj11r0
+	 68dBMNscsBAAMOYDaK4scets53IyUTW5FPQIm1vR6sMyhwI/tF/Dob0C6W7pyc2Q7y
+	 HThgBIl98Pxfjcn2uF4TzZTG0b2avX28fd7rIWA57N6KrIHLxJJW27KV4C3KS5XhzE
+	 5NsSI9TMGXXB5JxR6IO46lYjZDU7YSqO7zmh0p+JcTBTiIRoKXC4/SyxTER5y5R2um
+	 q++8q9f6NkarGaUgH8WFjqNQ/v/Sy9uwYYCG3NKsb9XtDDrJ6izGdCLHMm7Hb7goJO
+	 7WnBakU+xX17A==
+Date: Tue, 08 Dec 2026 13:15:43 +0000
+To: Jens Axboe <axboe@kernel.dk>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Bernd Schubert <bernd@bsbernd.com>, Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev
+Subject: Re: [PATCH] fuse: honor IOCB_NOWAIT when reading requests
+Message-ID: <b3MpzsnO_HWQNbzcGKTAGg3Im3lWbahjuR0IOEqbeOZwoQurGckEnB2-nI-J6JMTzmir1JH5OnzAjBk_NUmyWzoCdlt_NZZXHLLggccEGpI=@a7snv.com>
+In-Reply-To: <54c904b8-5bb8-4dd4-9057-5a6c295d806b@kernel.dk>
+References: <20261207-nowait-fuse-v1-1-93cac973f9d0@kernel.dk> <8c72ffb4-5cf5-43c8-b81a-86f3687026e6@bsbernd.com> <91028593-3f77-4e09-8124-1b64a859cf02@kernel.dk> <e9d73266-ecba-4004-ab13-f48e82897e66@bsbernd.com> <52d79427-5848-4d67-9d01-827d3b55d0c3@kernel.dk> <96bc4bf9-2b05-4d85-93c2-a81afc58f9e6@bsbernd.com> <54c904b8-5bb8-4dd4-9057-5a6c295d806b@kernel.dk>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 7f306e2d665de5046906fc92794feb415a7d90f6
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -58,150 +64,73 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:448b:b0:57e:989d:e941 with SMTP id
- 5614622812f47-57f7ae41220mr2096661b6e.18.1796719562711; Tue, 08 Dec 2026
- 00:46:02 -0800 (PST)
-Date: Tue, 08 Dec 2026 00:46:02 -0800
-In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b17c3ca.5bcce40b.3b9993.009d.GAE@google.com>
-Subject: [syzbot ci] Re: fs: return ERR_PTR() from iget_locked() and friends
-From: syzbot ci <syzbot+ci2f3c6065b9875b66@syzkaller.appspotmail.com>
-To: adilger.kernel@dilger.ca, agruenba@redhat.com, al@alarsen.net, 
-	alison.schofield@intel.com, almaz.alexandrovich@paragon-software.com, 
-	amarkuze@redhat.com, amir73il@gmail.com, anna@kernel.org, 
-	anton.ivanov@cambridgegreys.com, asmadeus@codewreck.org, 
-	bharathsm@microsoft.com, brauner@kernel.org, ceph-devel@vger.kernel.org, 
-	cgroups@vger.kernel.org, chao@kernel.org, chengzhihao1@huawei.com, 
-	coda@cs.cmu.edu, codalist@coda.cs.cmu.edu, code@tyhicks.com, corbet@lwn.net, 
-	dave.jiang@intel.com, devel@lists.orangefs.org, dhavale@google.com, 
-	dhowells@redhat.com, djbw@kernel.org, dlemoal@kernel.org, 
-	driver-core@lists.linux.dev, dsterba@suse.com, dwmw2@infradead.org, 
-	ecryptfs@vger.kernel.org, ericvh@kernel.org, frank.li@vivo.com, 
-	fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
-	glaubitz@physik.fu-berlin.de, gregkh@linuxfoundation.org, guochunhai@vivo.com, 
-	hannes@cmpxchg.org, heming.zhao@suse.com, hongbohbli@tencent.com, 
-	hubcap@omnibond.com, hyc.lee@gmail.com, idryomov@gmail.com, 
-	info@massivetech.ru, jack@suse.cz, jaegeuk@kernel.org, jaharkes@cs.cmu.edu, 
-	jefflexu@163.com, jfs-discussion@lists.sourceforge.net, jkoolstra@xs4all.nl
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-syzbot ci has tested the following series
+On Tuesday, December 8th, 2026 at 6:30 AM, Jens Axboe <axboe@kernel.dk> wro=
+te:
+>
+> On 12/7/26 3:23 PM, Bernd Schubert wrote:
+>> I don't think Miklos has picked it up yet and I'm also still hesitating
+>> with the part in io-uring, because it basically reverts what Joanne had
+>> added. Maybe we should do the other way around and first take your
+>> patch, which is smaller and then rebase Yun's.
+>
+> I think that makes the most sense honestly.
 
-[v1] fs: return ERR_PTR() from iget_locked() and friends
-https://lore.kernel.org/all/cover.1796132090.git.info@massivetech.ru
-* [PATCH 1/3] fuse: return ERR_PTR() from fuse_iget()
-* [PATCH 2/3] hfs: return ERR_PTR() from hfs_iget()
-* [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
+Sounds good, taking your patch first is much cleaner. I'll rebase on
+top of it.
 
-and found the following issue:
-general protection fault in fuse_fill_super_common
+Actually, I ran into this whole set of FUSE non-blocking issues while
+digging into liburing #1631 (and opened a PR with tests for it). Since
+I wasn't sure how you wanted to handle the IOCB_NOWAIT side, I left
+that out and decided to tackle the sync-init parts first.
 
-Full report is available here:
-https://ci.syzbot.org/series/ec83714d-a265-4f5b-9208-95c48615c79f
+I ran the selftests from 5/5 on v7.4-rc6 without and with your patch:
+11/24 pass without it, and 16/24 pass with it. poll(2), epoll_ctl(),
+io_uring POLL_ADD, and non-blocking read no longer block on a
+sync-init device before the mount, and the READ_MULTISHOT case from
+liburing #1631 now gets -ENODEV after umount.
 
-***
+The remaining failures with your patch applied:
 
-general protection fault in fuse_fill_super_common
+- Non-blocking splice(2) still waits for the mount, since
+  fuse_dev_splice_read() calls fuse_get_dev() first. (2/5 covers this;
+  happy to leave it for my rebase unless you want to fold it in.)
 
-tree:      linux-next
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/next/linux-next
-base:      29beb21c21ada7207692b2d69fc58dcd15dab6e9
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/1cb576ac-6670-493a-afe5-2bdb2200d703/config
-syz repro: https://ci.syzbot.org/findings/b98303b3-4ccd-41a3-95ca-e9db7d5fb476/syz_repro
+- A persistent poller armed before the mount misses subsequent
+  requests. In mount.*.wake (epoll, EPOLLET, EPOLLEXCLUSIVE, io_uring
+  multishot POLL_ADD), the waiter gets FUSE_INIT, but the first
+  request after the mount isn't signalled within a second. Before the
+  mount, ->poll() queues it on fuse_dev_waitq only, and epoll /
+  io_uring don't re-queue wait entries later, so it never gets onto
+  fiq->waitq. That's what the forwarding in 4/5 is for.
 
-RBP: 00007f4ce903a18b R08: 0000200000000380 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f4ce9236038 R14: 00007f4ce9235fa0 R15: 00007fff90ed6868
- </TASK>
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000087: 0000 [#1] SMP KASAN PTI
-KASAN: null-ptr-deref in range [0x0000000000000438-0x000000000000043f]
-CPU: 1 UID: 0 PID: 5989 Comm: syz.0.54 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:fuse_get_root_inode fs/fuse/inode.c:1120 [inline]
-RIP: 0010:fuse_fill_super_common+0xae4/0x11c0 fs/fuse/inode.c:1900
-Code: 4c 89 f9 45 31 c0 45 31 c9 6a 00 e8 96 9d ff ff 48 83 c4 08 48 89 c3 48 85 c0 74 5b 48 8d bb 48 04 00 00 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 74 05 e8 80 fc cd fe 48 ff 8b 48 04 00 00 48 b8 f8
-RSP: 0018:ffffc9000397fa80 EFLAGS: 00010207
-RAX: 0000000000000087 RBX: fffffffffffffff4 RCX: 0000000000000000
-RDX: 0000000000000006 RSI: ffffffff8e8d2a8a RDI: 000000000000043c
-RBP: ffffc9000397fbd8 R08: ffffffff91dfbbbf R09: 1ffffffff23bf777
-R10: dffffc0000000000 R11: fffffbfff23bf778 R12: dffffc0000000000
-R13: 1ffff1102cf7789d R14: 1ffff9200072ff5c R15: ffffc9000397fb00
-FS:  00007f4ce9ed66c0(0000) GS:ffff8882a756a000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000200000001000 CR3: 00000001af30e000 CR4: 00000000000006f0
-Call Trace:
- <TASK>
- fuse_fill_super+0x98/0x120 fs/fuse/inode.c:1952
- get_tree_super fs/super.c:1548 [inline]
- get_tree_nodev+0xbe/0x150 fs/super.c:1568
- fuse_get_tree+0x29d/0x3b0 fs/fuse/inode.c:2025
- vfs_get_tree+0x92/0x2a0 fs/super.c:2171
- fc_mount fs/namespace.c:1300 [inline]
- do_new_mount_fc fs/namespace.c:4067 [inline]
- do_new_mount+0x325/0xb00 fs/namespace.c:4143
- do_mount fs/namespace.c:4507 [inline]
- __do_sys_mount fs/namespace.c:4734 [inline]
- __se_sys_mount+0x31d/0x420 fs/namespace.c:4711
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f4ce8fa9b59
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f4ce9ed6028 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
-RAX: ffffffffffffffda RBX: 00007f4ce9235fa0 RCX: 00007f4ce8fa9b59
-RDX: 0000200000000340 RSI: 0000200000000300 RDI: 0000000000000000
-RBP: 00007f4ce903a18b R08: 0000200000000380 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f4ce9236038 R14: 00007f4ce9235fa0 R15: 00007fff90ed6868
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:fuse_get_root_inode fs/fuse/inode.c:1120 [inline]
-RIP: 0010:fuse_fill_super_common+0xae4/0x11c0 fs/fuse/inode.c:1900
-Code: 4c 89 f9 45 31 c0 45 31 c9 6a 00 e8 96 9d ff ff 48 83 c4 08 48 89 c3 48 85 c0 74 5b 48 8d bb 48 04 00 00 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 74 05 e8 80 fc cd fe 48 ff 8b 48 04 00 00 48 b8 f8
-RSP: 0018:ffffc9000397fa80 EFLAGS: 00010207
-RAX: 0000000000000087 RBX: fffffffffffffff4 RCX: 0000000000000000
-RDX: 0000000000000006 RSI: ffffffff8e8d2a8a RDI: 000000000000043c
-RBP: ffffc9000397fbd8 R08: ffffffff91dfbbbf R09: 1ffffffff23bf777
-R10: dffffc0000000000 R11: fffffbfff23bf778 R12: dffffc0000000000
-R13: 1ffff1102cf7789d R14: 1ffff9200072ff5c R15: ffffc9000397fb00
-FS:  00007f4ce9ed66c0(0000) GS:ffff8882a756a000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f852e1193b0 CR3: 00000001af30e000 CR4: 00000000000006f0
-----------------
-Code disassembly (best guess):
-   0:	4c 89 f9             	mov    %r15,%rcx
-   3:	45 31 c0             	xor    %r8d,%r8d
-   6:	45 31 c9             	xor    %r9d,%r9d
-   9:	6a 00                	push   $0x0
-   b:	e8 96 9d ff ff       	call   0xffff9da6
-  10:	48 83 c4 08          	add    $0x8,%rsp
-  14:	48 89 c3             	mov    %rax,%rbx
-  17:	48 85 c0             	test   %rax,%rax
-  1a:	74 5b                	je     0x77
-  1c:	48 8d bb 48 04 00 00 	lea    0x448(%rbx),%rdi
-  23:	48 89 f8             	mov    %rdi,%rax
-  26:	48 c1 e8 03          	shr    $0x3,%rax
-* 2a:	42 80 3c 20 00       	cmpb   $0x0,(%rax,%r12,1) <-- trapping instruction
-  2f:	74 05                	je     0x36
-  31:	e8 80 fc cd fe       	call   0xfecdfcb6
-  36:	48 ff 8b 48 04 00 00 	decq   0x448(%rbx)
-  3d:	48                   	rex.W
-  3e:	b8                   	.byte 0xb8
-  3f:	f8                   	clc
+- fuse_uring_cmd() still sleeps until the mount with uring_lock held.
+  With your patch, a NOP submitted by another thread to the same ring
+  100 ms after an early REGISTER stays in D state in io_uring_enter()
+  until the mount 400 ms later (or until the REGISTER task takes a
+  signal if there is no mount). With POLL_ADD or READ in place of
+  REGISTER, the NOP now returns immediately.
 
+- The fasync case fixed by 1/5. 1/5 doesn't conflict with your patch
+  and applies cleanly on top of it, so it could also go in on its own.
 
-***
+> I sent out 11 series trying to sort these annoying lack of IOCB_NOWAIT
+> support issues.
 
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
+If I remember correctly, besides the FUSE one (#1631), the other
+missing IOCB_NOWAIT case reported in liburing is tty (#1623)? If you
+don't mind, once your patch is in, I'll follow up with the FUSE parts
+it doesn't cover, listed above.
 
----
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+Bernd, regarding the io-uring patch (3/5): the uring_lock stall above
+is the main reason I touched that path. Before I send the rebased
+series, could you share which part of Joanne's change you're most
+concerned about preserving? I'm happy to adjust it to keep her
+intended behavior, or split it out separately so the rest of the
+series isn't held up.
+
+Thanks,
+Yun
+
