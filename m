@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796815756;
-	b=cC5z72M+XomSY+vgASgqBbPYTPLYQaXpeun33PVJ2ZcNkIg1pLuT+TEQkP7OYqqhP5Ck
-	 8u8zJvpBKCoN1cW4Izjq6O5oSZbI5egR76hu/N2rBIor3t+wahCd6xN53tUcRRfkIIkD+
-	 uHaavfHNBrEKO9vsg9KVtr4KL7OgVQv+6Uvef08nfGW9F92SV7ejHqkGy6lTLjyelrOra
-	 jWqhgx9e7B7qSYQ29AcFEzOTx/YHrJxhJJ9n23hcQGRWKgDBvC4lh45R6+p2a+0LOfwG3
-	 vDI4SQZR0LFmBUJS4XcpfaT0kyL+qfd1CHwFX5pExCX+vM0fFPOas3EWxxMU4cGLRhQ==
+	t=1796819350;
+	b=zxbU3ZnrrFasx9rV0L6Oqw1oD5UjXKiBrcmtihUHk8IWmA0JB/U2/H51zYS2aOKhvVP2
+	 FVJnwxbNJSECzRySl1U3Zt77mpmePnVs4+OY60Y2AXDcFAvSq3T8395qx7YNKDuGPt5st
+	 aeJoTCyjx+bgpmQZBFpCgJICUAHzEOVk77Fc+LBilH0C8zv0IObxLS8g9ti5wrf28cA5e
+	 uxMunuGsvPutQpLCnZtzTWVVeZR19Jfm/5AG/57/ffISlIWVwOt3oktl973GiJBXUEe9O
+	 4C9RYRzaeGHec7wvOBXlDJV/MXu2ePqOuyzYgwB33oqKNNqSIC4BA43eoWZScTDxzHw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819350;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=kRmuKTanl/ngZLB4OAqWD27A+ehuFhY5r7I3KI3ih6M=;
-	b=BXt8G5+4Fuz2V2l0/8sdn0kv37rIzGv15yfRX9AUc+orNfP98nPCuKrvvrB/pjZHW5s8
-	 /qHUFXfB2qivelhrwm4ujZhizENZ5KAVgAQjMvoKLF3la0dJMNtcHpGIxuAxpbVC5JLb+
-	 srnUzD4Yx1u5mquA4F4CVKzTAWt//GqlsL+XnoyyE0075Fn3IKPbI5M+ouEJFeHsR32Tz
-	 uu3doZNYD4naoBE3MLXG9Jb2Y4LiWeuMCKHFWpPWulG88CWICNye3Upmn/ClwwydDeLjX
-	 m21QGynaKOh2QwxzkVKd+6H3PTpIRvWUlrP7U+NER+xCIs5AzRZ8kvI6kzqEGp//HGg==
+	bh=AaSRbscDjrasTZmJx08fKc6JQbu5qy+r65TJZwKDETY=;
+	b=wfKJ0nbzuLHJU0by6JiEPvuZXt03vk50ogXaxNyrCIMCqMvo30ghhY3kwYEkrvD779oC
+	 lc86PTzayLCUclQxsPWrxf/NyTXWqNmpr7oy5AXXtaGFTtCWgvmMMn9W+LLjfBM6xlRq2
+	 Z1G8XH+URauKCbSbGKQXsoqK32FIhZmaDrAEIeDwaoqKgUHa75J3+VbofHKsUBjFhrcjG
+	 9YNhza+l8T3+cjGeE57Orfk8CTeduv8fM/oEAuh2ciwf523vPc3K+IoTYXgi7eTe9jI4I
+	 JIqobbhSg9wBqrHJDsdbErWyB+9F+Idd/UpsUO81SCHE6Z+2NQ/g1WDbWVRgW/DIb5w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=szeredi.hu;
 	spf=pass smtp.mailfrom=szeredi.hu;
-	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=Abxg14vy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=JzwuqSdC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B093606A31D
-	for <fuse-devel@lists.linux.dev>; Wed,  9 Dec 2026 11:29:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B093606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01672606A31D
+	for <fuse-devel@lists.linux.dev>; Wed,  9 Dec 2026 12:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01672606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=Abxg14vy
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-53664b4860bso7525951cf.1
-        for <fuse-devel@lists.linux.dev>; Wed, 09 Dec 2026 03:29:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796815754; cv=none;
+	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=JzwuqSdC
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55d03bfd477so9039521cf.1
+        for <fuse-devel@lists.linux.dev>; Wed, 09 Dec 2026 04:29:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796819349; cv=none;
         d=google.com; s=arc-20260327;
-        b=istyM/EAtkbQMs0Ky+AqbQxmhLBCskPR1XR0GwZSAuYKfhD4FmXD9TAwBwp3YE47/S
-         TZZRgeRM6GUwO8AUho6nckIih8cMCrA9IkfPK9raxUoqXsduyq/Ej4X8N+Mx7aZPcogu
-         VencKHpY3o77YLV6qz0qTiD6F88djaVNAZn9sfMwQ93i+vnpbkcbTWTcbqGLcYkj8ywr
-         psAw3HYxsffGGbdKv5IvMhDotjjHvw8URnFqR5QSQtM3O3AuY9M4HnINDjJEzhzHPOWv
-         IQednBJlWvqCFihkaf6V9IRjw1T+SGtZEabmtnZQFESEAMVj6wc8OnmHw1GYh2oSim+Z
-         o6QA==
+        b=jQ1velVrbH6HQIoDF4N+iuomWO1afGkUBYAHz5OgE+mPiadyCx8uQeV4F6HQV9viWj
+         SWU9gyxUSje352VYswFIbqOlu+pMjrknfJKBi4yAurbwFZOfq6SuO+vK471kQzES3DSm
+         104QfpZ3yzEgfEOCBpW68hhl0zufVQYfLBGlk920v5BDyhvUoFWuy2n14b271HwqYEm9
+         4DQdn5GRaGHXkj2YUNEWZtBg9BZaedM6Zxlfm68jhYY+djqQ029KQMVKn1xqfcHkBvDw
+         LGiOzeUGjDR1Pwr70lTQ5jP+Yar4YfG38r9boK7K42e9bfjWpe+scN1vQMxsBaqRucWX
+         BCZA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=kRmuKTanl/ngZLB4OAqWD27A+ehuFhY5r7I3KI3ih6M=;
+        bh=AaSRbscDjrasTZmJx08fKc6JQbu5qy+r65TJZwKDETY=;
         fh=I8djJu4LSY47bTMDDVtYcIyVv7dHLLpMv9C5sRJSgZA=;
-        b=gny49fD3xODKRG4puurIxKaA6Su1BKVJaFeCxsSN0VUqbtGAVfIp56IPXczdJE8i03
-         csboQtX5tm18nIjHOEGFI3lpHOc5VLUlAUbPQPJXGGUbFL/aGP/fmlFYo28c0eB0xBHO
-         12UbDvu+RRSR2TJXC+/UMspJxaT/a7KpYHumphFVmiEJ/OrIIl2lcMnuQa6G3o8K3HKq
-         aY1O9AKr+8WcLMjFY8fHCFqa8wPwuATjgJdcNGgA1rNkfwRnIw/+IiJZ72r5yhWFj7t8
-         tSq0nxoUgKWTPrxCyOZIBja1UqHQDlsOIk2bgtwDpnMoERqt6TURFkEEZOKd2syunSeL
-         WHJg==;
+        b=nctYACgAwdEz8cTEFcB040j0ckWGaZQ4ZxDGVNoyHXP8cHRnmrTTp9DP0ntP66XJNp
+         rlP5yx2geckE2d2ufTrufhNKgFjRU88ipFpOmkY4AeabJtNd6WBOQwbX183L8UvtSMIP
+         Josi0nIULDwvnyk2x8EhCY5GfsROCiPzCSqABBUUwitaBqw0y9hWbWSMq/sMWe1GVv+9
+         gIDAIrjNf4pdBtjZUjnhdkVda0Q9UmPjhK+WNUiSUKX10XC9kVcbEBwfM3MDsy/UZYCT
+         0WyIngUbPXZGQW0txaShHexwGFZSenY/X5bJowALyK7yvg10pExE8pSeOlzXFgUA9SUf
+         ONEA==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=szeredi.hu; s=google; t=1796815754; x=1797420554; darn=lists.linux.dev;
+        d=szeredi.hu; s=google; t=1796819349; x=1797424149; darn=lists.linux.dev;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kRmuKTanl/ngZLB4OAqWD27A+ehuFhY5r7I3KI3ih6M=;
-        b=Abxg14vyrpwuSg/b07Kj46dWhwOWjt3vLzsTYe+WhdSnxHDJcwV7Sq31UIZOsWbCBL
-         NWQseKHhqdoKNnI94cpAn+sbN1PQuzZvwIBLas+nbz012mHk/KWFfnjzo82F3kNPWp9E
-         hEcd+rXo1Rt5RhtDo5nLx94U3JVeRK1NLzPRQ=
+        bh=AaSRbscDjrasTZmJx08fKc6JQbu5qy+r65TJZwKDETY=;
+        b=JzwuqSdCR7XpoIrVeJW2IlzBzRN05xLIwcq7o7wRPBBKv6GjzN285ndqtKDlUzCAM8
+         b9/I0QMfNQ6HtaA3Jdq0a2WWeH5+ctxgltlpBuJtXr8zB/vOQt1rCV7ApLTBEn7IyqgI
+         OvFlbVKwXgUZo3vCbHgR6wlOrAsQscC3yuTl8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815754; x=1797420554;
+        d=1e100.net; s=20260707; t=1796819349; x=1797424149;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=kRmuKTanl/ngZLB4OAqWD27A+ehuFhY5r7I3KI3ih6M=;
-        b=zCJ2GMhUGQiVDGDmM6/c66PjS2Q8GB7IRk/jHCRqP+SQg99CR9braW9NwLZ0tsPBJX
-         Yivv5cACF5V5d+1kDBJ8Ip5BkVmbJ6R6y2I/yVdeEaMBqeOEAJHX9fkl0p3EvkfnWAXQ
-         TWMqC8ggknIXqS5bQ0HS2UXUmAfB5MIsMUMdMVQ00d66ytgiR07IdiPk87j19QAxDdCN
-         9JKu/cJ5Aotl8CXNqCS9cxFMIRicLKwNbb5dilsg0+zaX0ITONA+Fm+M3n1JeTY9JidQ
-         IsfxG2O0ORqO6X//xg9dWMkv44J1AH8Di+MWagXiwvGjzT/+OCJrEoyC0qw7bjSRo7Kk
-         F85w==
-X-Gm-Message-State: APuU4Z8CgnDbDxEuigJBZSr5n8KzhOXdMvv9Wik/7H0cemb3KLm4JBvD
-	yI3jOZLPH/IJaOwcUaN8gusgSu967gPsLc1yc/FY4H34IDLHnZkNxYjhQs/3UdGkkcsFnUA9Roi
-	hVnYDvCYQ6KtYQa5bdXoS72zf03iCXPsQGfWX25HI3g==
-X-Gm-Gg: AZFdTZeAEy9jRxrKqk96du0X4Em9rPlKCn1kGyAQb1gUprWcPmJhoHKL8OSFogI3dA8
-	ma3OjTxfpDVFRff+uvbxrX5CoRJjkWgOcAqOSamh1kez3w4kbzMoY3iQ+fBUjUCPOfYWZbm/isy
-	n1dE0FdT4dVXzdNrhY6KZFAzNHP46B4KX7luPCP77Mam+Csj1h9x7jRiq4IBpSV8n95WjoBaK3A
-	vh3104XJTffeFzseHEhWqW6za0549nsuteSGWh88WO27kP4WBhw2/q2AQ5CvDR1nXWzd4scQvHF
-	P4lnfNSm2+NVRiXc6FcMWwmidjNXXOs+EBcXENF6eZ8/H8pfilsumLno0qvtsufsle/fbhzXYz2
-	EjazPHlO/fL0x/XDg8C30bzFnCSdjRpIWB7P2V9WV/Q+bglTL2tbVKYJQsgIJizgM8XIpI0U=
-X-Received: by 2002:ac8:6549:0:b0:55b:90c0:69f8 with SMTP id
- d75a77b69052e-55e7da75330mr28862351cf.56.1796815753613; Wed, 09 Dec 2026
- 03:29:13 -0800 (PST)
+        bh=AaSRbscDjrasTZmJx08fKc6JQbu5qy+r65TJZwKDETY=;
+        b=YY+1HGTzGTCpKESXW7bYAb/LJy4TefM38YWEAcasVOSMtSrSNqPo4PrwbUQ6Ew8MxZ
+         W8B4SnrvLF85uB787LTkVclr8AH7UEwuciv3co4U+8+zSgc49/INTGpphyJVd3vZ2ese
+         L8a1B4fg1SuSiB8YzOSExdMFvsBrkXghY1aIk1a4wBrhziOitS/giSFYpV63fWqFS+jY
+         Aypn7Ng4diVOeYo3CFPAhxUa08/IjtWRAlBsr9qWX2FF95tFr3JqO9moHRvRQNM3MAV1
+         SVdtgdobAoQHjV565tWqsyZ1ZvuDClk7o7U6TASrEghFbOu7g3AZnm0dua7IZz8JD1YN
+         bqHQ==
+X-Gm-Message-State: APuU4Z/gwQSapaTFHqWmkBAO4r7HLjyH3JiV8k4KeEny9VXH2VovezYD
+	/qiW2DLoCJN+J6l72ZlxYvZVpOyTXztFT5rutbfZ81eVA03AzjlTfhrrsbxI7ysbUHdlwbWu6Ry
+	4IHUnP9rjzU7xWeTAmuUj7TU7vREeKNk0/iOvX39ZzA==
+X-Gm-Gg: AZFdTZdsfdPoBR38HYxl8rQzvcK3Rr2h9p5NzRJxz0krTrglmKxkjX2uzs6xTaIajGk
+	Td/80yyzFOCtDzpoZ5OZdkOYK6fNZr27IaRildee3dwXcl+lq8X65CoFy6y4oMxjCN3fm3dI242
+	o86LlwEw8PkRqUjBYwzdkdukuESAWB3SOkiZKl5+vOhCFjEtME//OY/miDYMKEajX3hlxric9E2
+	MawBzhE9kVli8BLEfQqTCN+zzKFR5SWFYReOatGAD3xvp62AOh+iZOVavpUtsP3367mVzy8JCVY
+	7A7fvldFy+aVRRyhOH2OI/aLHmzlh8KQrzODNtq710a+SJrcci52wWJqg2LkQVTi9e/nXjZgYFm
+	uAidZiiZMJA6ERK1IHOkvIvJMGFuBNcLGUJVG+AlJJwkZUOO77aohXZbH0EWBBc8s1iIYvUg=
+X-Received: by 2002:a05:622a:314:b0:55d:8486:afe with SMTP id
+ d75a77b69052e-55e7da7f294mr30212091cf.74.1796819348835; Wed, 09 Dec 2026
+ 04:29:08 -0800 (PST)
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -99,105 +99,35 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20260914-fuse-cache-no-ioctl-v1-1-70a05053ef0f@gmail.com> <axWRn90ZveqkpYRL@skinsburskii>
-In-Reply-To: <axWRn90ZveqkpYRL@skinsburskii>
+References: <20260914-fuse-cache-no-ioctl-v1-1-70a05053ef0f@gmail.com>
+In-Reply-To: <20260914-fuse-cache-no-ioctl-v1-1-70a05053ef0f@gmail.com>
 From: Miklos Szeredi <miklos@szeredi.hu>
-Date: Wed, 9 Dec 2026 12:29:01 +0100
-X-Gm-Features: Aa3M54q-S4HTzZlF4GBSR9-ObM8kiuefIrqPehoUfTkAvu5KlAv6He5trpLEhu8
-Message-ID: <CAJfpegu_TjnmjqnMjYyBwRFpTA8tWhmFNRQKFi1VuHBX-pryzg@mail.gmail.com>
+Date: Wed, 9 Dec 2026 13:28:57 +0100
+X-Gm-Features: Aa3M54pIZFHNrG_se7k-jKFjvdv566O6tAZkC1WgidScz_14njZRf8syBOIyYsQ
+Message-ID: <CAJfpeguunDYzrENrRKFQpMU8gN=5uat-F-YeQt+Y++RJEUmc8A@mail.gmail.com>
 Subject: Re: [PATCH] fuse: Cache unsupported ioctl requests
 To: Stanislav Kinsburskii <skinsburskii@gmail.com>
 Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
 	Robet Byrnes <byrnes@wildpumpkin.net>
 Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 6 Dec 2026 at 17:47, Stanislav Kinsburskii
+On Mon, 14 Sept 2026 at 20:37, Stanislav Kinsburskii
 <skinsburskii@gmail.com> wrote:
 >
-> On Mon, Sep 14, 2026 at 11:36:48AM -0700, Stanislav Kinsburskii wrote:
-> > A server that does not implement FUSE_IOCTL returns -ENOSYS for each
-> > request. Cache this response on the connection and return -ENOTTY for
-> > subsequent ioctl requests without contacting the server.
-> >
-> > Only cache request-level -ENOSYS. Errors in fuse_ioctl_out.result apply
-> > to individual commands and must not disable ioctl support for the
-> > connection.
-> >
-> > Check the cached flag before preparing regular ioctl requests and before
-> > opening a file for file-attribute ioctls, avoiding unnecessary allocations
-> > and open/release requests.
-> >
+> A server that does not implement FUSE_IOCTL returns -ENOSYS for each
+> request. Cache this response on the connection and return -ENOTTY for
+> subsequent ioctl requests without contacting the server.
 >
-> A gentle ping on this patch. Can it be merged?
->
-> Thanks,
-> Stanislav
->
-> > Signed-off-by: Robet Byrnes <byrnes@wildpumpkin.net>
-> > Signed-off-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
-> > ---
-> >  fs/fuse/fuse_i.h |  3 +++
-> >  fs/fuse/ioctl.c  | 12 ++++++++++--
-> >  2 files changed, 13 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-> > index 97d356588d00..e9d8b48069dd 100644
-> > --- a/fs/fuse/fuse_i.h
-> > +++ b/fs/fuse/fuse_i.h
-> > @@ -720,6 +720,9 @@ struct fuse_conn {
-> >       /** @sync_init: Is synchronous FUSE_INIT allowed? */
-> >       unsigned int sync_init:1;
-> >
-> > +     /** @no_ioctl: Is ioctl not implemented by fs? */
-> > +     unsigned no_ioctl:1;
-> > +
-> >       /** @max_stack_depth: Maximum stack depth for passthrough backing files */
-> >       int max_stack_depth;
-> >
-> > diff --git a/fs/fuse/ioctl.c b/fs/fuse/ioctl.c
-> > index dc3a188f5d72..3ae50a25064b 100644
-> > --- a/fs/fuse/ioctl.c
-> > +++ b/fs/fuse/ioctl.c
-> > @@ -23,9 +23,11 @@ static ssize_t fuse_send_ioctl(struct fuse_mount *fm, struct fuse_args *args,
-> >
-> >       ret = fuse_simple_request(fm, args);
-> >
-> > -     /* Translate ENOSYS, which shouldn't be returned from fs */
-> > -     if (ret == -ENOSYS)
-> > +     /* Cache request-level ENOSYS only; outarg->result is per-command. */
-> > +     if (ret == -ENOSYS) {
-> > +             fm->fc->no_ioctl = 1;
-> >               ret = -ENOTTY;
-> > +     }
-> >
-> >       if (ret >= 0 && outarg->result == -ENOSYS)
-> >               outarg->result = -ENOTTY;
-> > @@ -233,6 +235,9 @@ long fuse_do_ioctl(struct file *file, unsigned int cmd, unsigned long arg,
-> >       struct iov_iter ii;
-> >       struct fuse_args_pages ap = {};
-> >
-> > +     if (fm->fc->no_ioctl)
-> > +             return -ENOTTY;
-> > +
-> >  #if BITS_PER_LONG == 32
-> >       inarg.flags |= FUSE_IOCTL_32BIT;
-> >  #else
-> > @@ -492,6 +497,9 @@ static struct fuse_file *fuse_priv_ioctl_prepare(struct inode *inode)
-> >       if (!S_ISREG(inode->i_mode) && !isdir)
-> >               return ERR_PTR(-ENOTTY);
-> >
-> > +     if (fm->fc->no_ioctl)
-> > +             return ERR_PTR(-ENOTTY);
-> > +
-> >       return fuse_file_open(fm, get_node_id(inode), O_RDONLY, isdir);
-> >  }
-> >
-> >
-> > ---
-> > base-commit: 68142f986ff04b2b70b31db00f719bf690f64a9a
-> > change-id: 20260911-fuse-cache-no-ioctl-1bb573a27597
-> >
-> > Best regards,
-> > --
-> > Stanislav Kinsburskii <skinsburskii@gmail.com>
-> >
+> Only cache request-level -ENOSYS. Errors in fuse_ioctl_out.result apply
+> to individual commands and must not disable ioctl support for the
+> connection.
+
+Regression if server returns ENOSYS on some ioctl cmd but success on
+other. This needs to be mentioned in the patch header.
+
+I think we should take that small risk and revert if a regression is reported.
+
+Applied, thanks.
+
+
+Miklos
