@@ -1,83 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825251;
-	b=hWXRMQna7470EsGlpstHpbVQaAUmfDhEj5mn99hB9tCmFMeXWCRFMTY6I7GGlD0RgnJq
-	 i9d49+GqFwpHmXQQXFYh4UGcO8Iy+9BtIDd2+7o3DjFGNcMFk1CjtxcL+yObkqoMuvOJV
-	 yo+ncyOv6oZY7FfDdnZbLMcLtH/ESm1P7ZHW1QElJXQBd3bHix91VP/hBbraDLfzC9Xxd
-	 5ntFd0r3pP9X3wOkuctlXuU9e6CKJau/imLJhnylJ8bt7Bxju/yapZba3v4Ocg7rhfzOp
-	 C9PPEJWo3KsYd+c2OQQA8Stqu5PVjZzZqZe+lyD4HF1vqkJOmgWsPvM70H6Hu8suaDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825251;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=e0E3YJdhVhMRGhaJVCovUf0WuYyRGcWVMAkicnT3Sjs=;
-	b=cMbfa5dfmgs1+Hht79eDyN/sMqV3zT1P2ypAKRPhtQkDqZsebAa1DFylvBFqHxNRk/bb
-	 LwLH9lTV7oXN8U6VtuxeGJewPVjhOESHEEr8NWFdt5QENrKDOD9zuY/AcBIFLXLRmWRtH
-	 ZSPDYCGQObr3VMOtiWHdBIMP7Ln7HgpkT1MWzMlG3N7wSIw8drqdWdefWXh5DV0y10g/s
-	 UiXdm50jD0YpGTzrm3m5PVGkFZSogL1fXrI91ndgqVO8VIxEmePQYTwpSnblHhWRB236l
-	 ZS3sTs8L8mBBX7kpDVGjylArb3TkZMqAXbvStMg/YBvmoOmsHfwQZR096yHZFw36+/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=RNYzHnWM;
-	arc=none smtp.remote-ip=52.42.203.116
-Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796832679;
+	b=NwSCxd00XuT4YpbeKQHemYBHNSRACoau0Q3Ih1GWr0fdBfS4d0S/fLV+dfuch+Vv3kat
+	 05OCD2lQtmjSo6Vc0lYXM5nVYbo6k1fCjdT+W9H5VuKTxnzX4SvEQNfXHkSbkJeN7gWQj
+	 RK1GRsakITyOS6qy/h4xi7v6dZFv0QNUY4kc+x04rwXNcMHVZvjrErW+SlSlyPnDOWdsq
+	 cK8VneRMN+6/8SH2D3mbHvX9e7XDwQNR5Wq/53uVrofL70BJcG+p5td7ZMZo0AJS3Hg2g
+	 qKgsWBjvOMeD+A8uXGLPEQoGtXP6r4xHAPirQjLGnxeeni8mM+04xbwDQOD83sS3U2w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832679;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=ulZ6x2BHO/Oe21oEPBznhJDnGfWkWAeIc1W2mQpfQLU=;
+	b=HsAAG5stoyevt/2JaoO0c6fhhGZZ67JXsjwT1oE7FwTv/9yI5DkcmzBLPKdP4Gwlzlrl
+	 UOLkCxWFnHnQN9Jsa0K5Kr/TL4u3ddOoXoN2HV+0sEa0TAX9B1Mkw2NUjOq38lJlqCgLH
+	 UaonK7a/BRdYb+GXv9TSRlwV01zXi7BXekGM4BTdW13vRNLvb+AfPV+oc7sKcJ64HwTWr
+	 /qhjJRnTxG/zEvbXLjROQSEN59WqtKNaTRAGewErcH7FlHSBSZsmpFGzi8AZYqzBuLoiw
+	 PQ2BnLqm+pt8eiPNb26RKAQA2qIY6hbi+EC5/SOob7b3rkwy93Db9+0y26Pp8aUkzzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=szeredi.hu;
+	spf=pass smtp.mailfrom=szeredi.hu;
+	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=H89azCGO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69347606A689
-	for <fuse-devel@lists.linux.dev>; Wed,  9 Dec 2026 14:07:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69347606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A214606A31D
+	for <fuse-devel@lists.linux.dev>; Wed,  9 Dec 2026 16:11:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A214606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=RNYzHnWM
+	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=H89azCGO
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-53634b8328eso10016391cf.0
+        for <fuse-devel@lists.linux.dev>; Wed, 09 Dec 2026 08:11:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796832677; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MV3qiaoYSgR1XzGEtfPsZeSYvf2J058tOdsqHk+0ZcLUTSJp49x5PBEF8jnTN/J7VJ
+         +fgfv6C4VPicBpVYuNrfxGCdrEcEMj4vV1K9n2UQn+DjSuLgFj8WHqkO3ODRJkxQ1UzK
+         TTLgTJwnnhUMFfI7XMJn8um1b1jpuie7HbRKvM29+I8L1MDIsLeR9VjazxsIc6c458bU
+         l4/W6YU0hlGPNrslCFl4qAlBRlwU/m9FwxbqXE6m+3NV6+c6u0VuNz/H8i3di8fH7Q8W
+         iyGoGl95fAe/i5UZlKGj2/bMyJb/Vdybjs4VjNYPPLaUVy7J3G4QWhWdj8imZ2cbEw1Y
+         GCxw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ulZ6x2BHO/Oe21oEPBznhJDnGfWkWAeIc1W2mQpfQLU=;
+        fh=rDpucCsTX4CCx0LtljPpikvm6jZkJQG+XyS37cma3Qk=;
+        b=UQ7LMZHU/jPz03eiU278oX38VvSKEvSTqit7IIaA5FygyiwjPrRT7lcI8jwEc0RaCL
+         OTlFm/F1e6UpinbS5gZhLQWcLApp4oX7MT9w3uNpe2e+YmeEZPKjKuV+/Hkqc2qGBfKF
+         VKfZnBSpI/0qXJqU/Kj3fewoumXZA2aEm0ezs75sdQImMHm2YVdxB2oAdmllFn5F1Hou
+         tbXzctvPlImJMoJ8BH46A2fntrJrdC/2uu5suW5AaV/cYzfHMnh5hBrBt++XhJRfMKog
+         eRskmFRLpagiVgY1m0gfeN0uV+kbZNdFPkQC/0W+AOV6HXVc+mifPzXz5wgA9QQpwHBd
+         JgYA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796825251; x=1828361251;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=e0E3YJdhVhMRGhaJVCovUf0WuYyRGcWVMAkicnT3Sjs=;
-  b=RNYzHnWMGwFEkuCAi3el2jcOIWzOVWPOD6EGEtDKCnx+BLd8Zhv7BGLp
-   Ju862oU/H2RqdErCX+7zD/hblHfwlgBm55IHUAxG2twq8sPDYKjBY0pq+
-   iT6nX5AT8Zem7FxpdJLGC2LJJRb96n6gAfhc+oNv/hK++g3Sak/pA62l4
-   X2vDKJ5uJ06gzDoQNKAdLlOwwfV27Nq+x2+5kyGKqJKjr3w+IOA4h/dGI
-   UpOasHvT1GkhJ3ZIWDFKLxMNZwGZAVQBunkOqHEzwz9SJbLdZAqEYBZZv
-   tFITM4S3gGBNIw/D60bKPEreTUuqtecSI+wC4kUx9ckLZTpu942vxG22N
-   Q==;
-X-CSE-ConnectionGUID: fASG0sXETROC8wZPuCdz3Q==
-X-CSE-MsgGUID: CsROaMArSJupQgOeq75LXg==
-X-IronPort-AV: E=Sophos;i="6.29,87,1794873600"; 
-   d="scan'208";a="36454583"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 14:07:31 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:3559]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.71:2525] with esmtp (Farcaster)
- id edede4ca-521b-45f0-afd5-f15477044a4b; Wed, 9 Dec 2026 14:07:30 +0000 (UTC)
-X-Farcaster-Flow-ID: edede4ca-521b-45f0-afd5-f15477044a4b
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 9 Dec 2026 14:07:30 +0000
-Received: from dev-dsk-jamz-1e-e35f4cd9.us-east-1.amazon.com (10.189.35.140)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 9 Dec 2026 14:07:29 +0000
-From: Jimmy Zuber <jamz@amazon.com>
-To: Miklos Szeredi <miklos@szeredi.hu>
-CC: <fuse-devel@lists.linux.dev>, <linux-kselftest@vger.kernel.org>, "Shuah
- Khan" <shuah@kernel.org>, Bernd Schubert <bernd@bsbernd.com>, Jim Harris
-	<jiharris@nvidia.com>, Horst Birthelmer <horst@birthelmer.de>, Luis Henriques
-	<luis@igalia.com>, NeilBrown <neil@brown.name>, Joanne Koong
-	<joannelkoong@gmail.com>
-Subject: Re: [PATCH v9 0/3] fuse: atomic open
-Date: Wed, 9 Dec 2026 14:07:18 +0000
-Message-ID: <20261209140718.726721-1-jamz@amazon.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261121001608.996811-1-jamz@amazon.com>
-References: <20261121001608.996811-1-jamz@amazon.com>
+        d=szeredi.hu; s=google; t=1796832677; x=1797437477; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ulZ6x2BHO/Oe21oEPBznhJDnGfWkWAeIc1W2mQpfQLU=;
+        b=H89azCGORQ6wm2f1FoXe9cIONsL/OitSobZJmAHeGX+YsjIojFjIfmxLpPT5X9gAXK
+         HXOkZXNt8mPiVwGUzX1EFyib5meLAO7bUwOj+BOhdz8Heg0j3Vt0snRU/fWWYddDX2LX
+         0p2GfqwmdU7xyLXCAKsiG7NRTu3d8OrV6zPWE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796832677; x=1797437477;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ulZ6x2BHO/Oe21oEPBznhJDnGfWkWAeIc1W2mQpfQLU=;
+        b=WCGWSCLnRkqIf8+QHAggN9/y9dusGQWm5pcFW9raPhr5t0gWmaMLJtZ5+hpVLG9S5u
+         yiHZgBn5KihtF83PDG3xz1nAT8txowXKcMVDlMPuwZux0SovHRvef0nEoCwasLoiUxGF
+         TF6dY3pv+9ZIrBaSsRZj/uGLl7lGr4B5me48Ae1A7usOzBuWN5g1HjZeQNroqmlSkf0/
+         IlmtyJk5dUqPIXGhSCV0ArQdYRgsbuWw8DZ8dgqlX8Mvbu5KccDJp8+z0LR633Qe0Qym
+         NHmjxuceP+sZzqO6HYS0IXCf0xLBuCxaw5cj6TJioZyCjJZ1jXQUCtGIx/iF0AKECFI+
+         j5GQ==
+X-Gm-Message-State: APuU4Z8B87Lzjk6y3lds80zk2H3TX6g5AxiqbWoN3plSFxGVXXx0W12S
+	Oqh9uKdyFjdMgOwt/+BK1XqpjWMOChzxZx2JHTufOGcJjbt97wgXK5NIlLsgT63HFatBu4tBo05
+	nX4C5atSxeYfBr6DPzyf7rAfd2Ftael8sTA0zd1Jd2g==
+X-Gm-Gg: AZFdTZcqjT3L5QSEWmDZvMCWS8DReFPlQsf52OCYyYihVLqmX40zctud7zFlBcpsDqh
+	7lj+6p+yTol4AO2PndTGHSuXqaH0dFw+e78fnxDgFE7yqBNoYPyJV485Ajn5hHciUlWRlSN171q
+	7MB8NGv+wU9yq8J6Ca9yOs4Y8M4G/pucObpvM+KjJU1woNcT2CF1eTMOV838ysxmC+uxDghCT0M
+	R++slnT4UENf74pi6+T5Oz3H3GU0wKCi8mfci7BS5vBgXIws6XxOtlS03ZcrIMLwAMWDB4+d4l0
+	gsP9E/HC85B+qn+bIrLlBWnR3Zd/jhs60Q0jYOOBdnsi8el6vKu6Y1Ws1utOP6aoO8M1oj6Hx8F
+	pYC1RgwGeLDSPGJU0blsP7RIaclZOEUfBxSkUSRbsaG/NYnZ36nAGYiMmtz3DcuSKWnuG24bOLe
+	Vqc3xu0Rlsc5UpzTv7jg==
+X-Received: by 2002:a05:622a:164b:b0:55c:d707:5994 with SMTP id
+ d75a77b69052e-55e7da5a083mr51447821cf.32.1796832677364; Wed, 09 Dec 2026
+ 08:11:17 -0800 (PST)
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -87,16 +100,29 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+References: <20261121001608.996811-1-jamz@amazon.com> <20261209140718.726721-1-jamz@amazon.com>
+In-Reply-To: <20261209140718.726721-1-jamz@amazon.com>
+From: Miklos Szeredi <miklos@szeredi.hu>
+Date: Wed, 9 Dec 2026 17:11:05 +0100
+X-Gm-Features: Aa3M54ofIqf-Eal_afIvigw_sssHbpBK4dumn6zrHKk5BbsP496HKpGaluE2cWA
+Message-ID: <CAJfpegs3VUTFMsARxOWCpoD2+RZjL9=SNerKnLCCkPBod5D9-g@mail.gmail.com>
+Subject: Re: [PATCH v9 0/3] fuse: atomic open
+To: Jimmy Zuber <jamz@amazon.com>
+Cc: fuse-devel@lists.linux.dev, linux-kselftest@vger.kernel.org, 
+	Shuah Khan <shuah@kernel.org>, Bernd Schubert <bernd@bsbernd.com>, Jim Harris <jiharris@nvidia.com>, 
+	Horst Birthelmer <horst@birthelmer.de>, Luis Henriques <luis@igalia.com>, NeilBrown <neil@brown.name>, 
+	Joanne Koong <joannelkoong@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Miklos,
+On Wed, 9 Dec 2026 at 15:07, Jimmy Zuber <jamz@amazon.com> wrote:
+>
+> Hi Miklos,
+>
+> Bernd has reviewed all three patches. Would you like me to post a
+> rebased v10 with his feedback folded in? Let me know if there's anything
+> I can do.
 
-Bernd has reviewed all three patches. Would you like me to post a
-rebased v10 with his feedback folded in? Let me know if there's anything
-I can do.
+Will get to it.  Sorry for the delay.
 
-Thank you!
-Jimmy
+Thanks,
+Miklos
