@@ -1,100 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.196.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892771;
-	b=vncGt1+4jzLQJcZqIGeJG1dxYarLuFhVDcdbb7QKXkcqrApeLjFtOWYVwTfrKonP4+0s
-	 cBXzmIlveh67uR3A+85l0O2cWAuEj8UsHEvDbvpIW/vnXrSPSqMeM0rB2d7Tszy1U+qH1
-	 fVX9zlDAZwYjIMRIC+ETeuNT5d3THy1ZsD6w+JVF/Xk7kL9Csd8vxNw4CxjlRbNKPwBvJ
-	 ulYigxqjdHAHPQO3eclSyJt8Xvw/CBbiFxgWtF+t1K909xB4Tv4H/zTRM3rrlmtta3MLE
-	 2WyqnhGtCN3uZzNx1OgK9mQQr/3SdbYmgN1MmN+fyVili4RGhIMa3VZCDH5YVw77/4g==
+	t=1796893089;
+	b=L2PtY5KXNTGxoanQvqyakmCzzNoZwmVl1kgZy95FHhvBhYE/FRYbBM32GLn+Nog4/GS9
+	 p6lmIkKVxKXqi9pdR3Ms4VUIooD/QuSzIiBJihPtS6J96Zqf+9vYQYOAeZJp3L7kK842G
+	 tGaGNQoeuhgP6yjD6hfQSivJMS7bLqxBfkgDEXUktjsVHA/UdQDhEsJNuwc7q5SXzlmQG
+	 UOWddKjrkC6d5LU71ZOQKG2bUvYwbBHEZE/x/dtktczx/+ZTef128kNqN4J/AqrXAeQvm
+	 Bt4/57qbB6nExsRRr2fy+93UIEYM+YjUJx7hQex7Z4tuyMJYLaATImUZ6J6t9NgFyBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892771;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
-	b=vpOfWupwk0biJCW2ebr7oOQZH328QeW1gV3NVXUrm956hfkKoqu8CnBdHD4clUqia/m5
-	 7wuV5xiEpuiiqPN2JA2jJRpOcDofqdOV2QRiZG+APKo30uboLaTt/PKcSwG7rIpk41Bnr
-	 FP8H3/meUbQwwR7TZVJ+NjzMTg6OgO9/bGbQFcD5riiPYXG9zADIdHByX8idl1NN8K61X
-	 4+vw5H4yfR4zQ5Ea2rKEoegcl/e8d1+X73TBTQpTQl3yp039G2bOhT1xNikOGfNBMWrpm
-	 8nmFdzxqAdcbXCXakpazI4bkwoBmMp/S9RdGKh9I3siqzWY+PbwMe3M7IWfmvEtZB4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893089;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CCf5rWGKawZ5aGfneK2mxYyUVzFWFq3Z6XPDu6VQAbA=;
+	b=ftkHeQklDxYjTuhqfvnRorrbrnyb3qWB6DXhBbepSwsMMZk98idVc9Zx+09PsgltOEY8
+	 ozUmC2IF03AtX78KXdFDDcnCDNwpu8nHMM1a8CA2QqtdWNI7Yy23W6gLwd492un4gCrum
+	 Ru73W4UiolJxVPIvMB2WFX1REPUakCucTHLmqT13QcIu645e+/b09ea7cAPzLeZeabgyI
+	 PT8F2HV0D8n7iFBw0Q6ENMOnWR3Ep6zZ9RPJXLIMagYGoEugGWGkVtOhPg7xqdJ4sxzUY
+	 63tuxBMPwxbGyKB1dpZwfp+nYyoKX+c5D8vNONRtQOcEul6xO86kt88mB0yAL5uWi6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nod.at;
+	spf=fail smtp.mailfrom=nod.at;
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=MFAL8YuB;
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=aO+7Y5zl;
+	arc=none smtp.remote-ip=188.245.196.96
+Received: from calculus.sigma-star.at (calculus.sigma-star.at [188.245.196.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEE8606A325;
-	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BA5606A31A
+	for <fuse-devel@lists.linux.dev>; Thu, 10 Dec 2026 08:58:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15BA5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nod.at
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nod.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
-	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892771;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
-	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
-	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
-	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
-	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
-	 AJEk0Gp0vtb9A==
-Date: Thu, 10 Dec 2026 09:52:27 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
-	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
-	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
-	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
-	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
-	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
-	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
-	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
-	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
-	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
-	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
-	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
-	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
-	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
-	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
-	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
-	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
-	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
-	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
-	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
-	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
-	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
-	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
-	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
-	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
-Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
-Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
-References: <cover.1796132090.git.info@massivetech.ru>
- <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
- <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=MFAL8YuB;
+	dkim=pass (2048-bit key) header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=aO+7Y5zl
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260901; d=nod.at; c=relaxed/relaxed; r=y;
+	h=Date:Message-ID:Subject:To:From; t=1796893049; bh=CCf5rWGKawZ5aGfneK2mxYy
+	UVzFWFq3Z6XPDu6VQAbA=; b=MFAL8YuB6sVk9ttgGfV0ERgVlaS+GrsF03d+8ojKUObOOG1i6u
+	qsu3gfEZorJrwVad32zcH5yxkFEjcUVb2fDA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260901; d=nod.at; c=relaxed/relaxed; r=y;
+	h=Date:Message-ID:Subject:To:From; t=1796893049; bh=CCf5rWGKawZ5aGfneK2mxYy
+	UVzFWFq3Z6XPDu6VQAbA=; b=aO+7Y5zlEYWzMhVDpfkalp6KN9YqlX+ghkKcq3SfjkocUzAXpm
+	hyz0e5C4piJnD3CtIysuKROtJl4c+TdXAHCL9Uiof3u5HaSmhPJOXPwBJskpNEaW3YeDncntIUL
+	fnYajpdnAbkRLc9c4sQBYMSJ06cPqFSc9r7KqOMY/8lxa30e9Tu3JIdnWWE0z608MVD8LSCE8bv
+	IelOKkOqPyUUNWv5FSNB0PcoybO7AoV2IqBzgTWPRcWYLaZslFULZ+nCAbVyYB8pU/4WiS3pE/5
+	ZUTaXU7z2O2adPX3a+kTge4oNV+tHM4sv1RQipmBQ2fsSSuCny2totFjL/Iiey4aoPw==;
+From: "Richard Weinberger" <richard@nod.at>
+To: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>,
+ <linux-mtd@lists.infradead.org>
+Cc: <fuse-devel@lists.linux.dev>, <netdev@vger.kernel.org>,
+ <horms@kernel.org>, <pabeni@redhat.com>, <kuba@kernel.org>,
+ <edumazet@google.com>, <davem@davemloft.net>, <miklos@szeredi.hu>,
+ <vigneshr@ti.com>, <miquel.raynal@bootlin.com>,
+ <david.oberhollenzer@sigma-star.at>, <upstream+linux@sigma-star.at>,
+ "Amir Goldstein" <amir73il@gmail.com>
+Subject: AW: [PATCH 0/10] MUSE: Userspace backed MTD v4
+Message-ID: <mxhbq6aq.a580e384-4aeb-4f0e-a6ad-0a37bcbe3673@nod.at>
+In-Reply-To: <20261130082634.2750846-1-rw@kernel.org>
+References: <20261130082634.2750846-1-rw@kernel.org>
+Date: Thu, 10 Dec 2026 08:57:29 +0000
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -104,25 +69,135 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
-> Thanks for the patch! How did you generate it? I'm just slightly worried
-> that merging this is error prone - if this patch races with anybody adding
-> new user of these converted functions, we'll get mostly silent breakage.
-> More robust would be to add a newly named function like iget5_locked_err()
-> and iget_locked_err(), convert everybody and remove old functions, and then
-> in the next release rename iget5_locked_err() and iget_locked_err() back.
-> But I'm not sure if it's really worth the hassle - we don't get that many
-> new iget users. I guess up to Christian how he feels about merging this.
+Miklos, Amir,
 
-That is an insane Cc/To list...
+do you want me to send a v5 with Sashiko's findings folded in
+or shall I want for further review comments?
 
-Whenever feasible we won't do incremental conversions anymore. Part is
-LLMs now and the other part is that the actual conversion never happens
-and we sit around with gazillion helpers. Let's just convert everyone in
-one go. We don't get many new iget users. A new caller that still checks
-for NULL is easy enough to catch in -next. I'd rather not carry *_err()
-variants and then have the pinky-promise to fix it later.
+Thanks,
+//richard
+
+Am Mon, Nov 30, 2026, 09:26 schrieb Richard Weinberger (sigma star gmbh) <r=
+w@kernel.org>:
+
+> From: Richard Weinberger <richard@nod.at>
+>=20
+> After a long hiatus I finally found some time to work on MUSE again.
+>=20
+> Rationale:
+> ----------
+>=20
+> A common task when working with flash devices is emulating them, to run
+> tests or to inspect dumps from real hardware. The MTD subsystem has plent=
+y
+> of emulators for that: mtdram, block2mtd, nandsim.
+>=20
+> Each of them implements an ad-hoc MTD and has various drawbacks.
+> Over the last years some developers tried to extend them, but these attem=
+pts
+> were often rejected because they just added more ad-hoc features instead =
+of
+> addressing the overall problems.
+>=20
+> MUSE is a novel approach to address the need for advanced MTD emulators.
+> Advanced means in this context: supporting different (vendor specific) im=
+age
+> formats, different ways of fault injection (fuzzing), and recording and
+> replaying IO to emulate power cuts.
+>=20
+> The core goal of MUSE is to have the complexity on the userspace side and
+> only a small MTD driver in kernelspace.
+> While playing with different approaches I realized that FUSE offers every=
+thing
+> we need. So MUSE is a little like CUSE, except that it does not implement=
+ a
+> bare character device but an MTD.
+>=20
+> Users of MUSE:
+> --------------
+>=20
+> mtdsim[0] is a MUSE based MTD simulator written in Rust I'm currently wor=
+king
+> on. So far it can simulate NOR, RAM and NAND style flashes. It can operat=
+e in
+> memory and read/write nanddump style images. It also supports injecting
+> bit-flips, and recording and replaying IO for deterministic power-cut tes=
+ting
+> of the users on top of the MTD.
+>=20
+> [0]: https://git.infradead.org/users/rw/mtdsim.git
+>=20
+> Changelog:
+> ----------
+>=20
+> Changes since v3:
+> - Moved MUSE driver to drivers/mtd/
+> - Moved transport related FUSE header defines to include/net/fuse.h,
+>   including CUSE specific adoptions.
+> - Many minor bug fixes
+> - Support for in- and out-band within the same MTD operation
+> - Code rebased to 7.4-rc4
+>=20
+> Changes since v2 (RFC):
+> - OOB support
+> - MUSE_READ/WRITE opcodes are no longer a min IO MTD unit
+> - MTD partitions support via mtdparts string
+> - More code cleanup
+> - Code rebased to 5.11-rc4
+>=20
+> Changes since v1 (RFC):
+> - Rewrote IO path, fuse_direct_io() is no longer used.
+>   Instead of cheating fuse_direct_io() use custom ops to implement
+>   reading and writing. That way MUSE no longer needs a dummy file object
+>   nor a fuse file object.
+>   In MTD all IO is synchronous and operations on kernel buffers, this
+>   makes IO processing simple for MUSE.
+> - Support for bad blocks.
+> - No more (ab)use of FUSE ops such as FUSE_FSYNC.
+> - Major code cleanup.
+>=20
+> This series can also be found at:
+> git://git.kernel.org/pub/scm/linux/kernel/git/rw/misc.git muse_v4
+>=20
+> Richard Weinberger (10):
+>   fuse: Share cuse_parse_one() as fuse_kv_parse_one()
+>   fuse: Add a public header for users outside of fs/fuse/
+>   fuse: Add an interface for userspace backed devices
+>   fuse: Convert CUSE to the interface for userspace backed devices
+>   fuse: Allow three output arguments per request
+>   fuse: Add MUSE specific defines to FUSE interface
+>   mtd: Add MTD_MUSE flag
+>   mtd: Allow passing a custom mtdparts string to the cmdline parser
+>   mtd: Implement MUSE - MTD in userspace
+>   MAINTAINERS: Add entry for MUSE
+>=20
+>  Documentation/ABI/testing/sysfs-class-mtd |   8 +
+>  MAINTAINERS                               |   8 +
+>  drivers/mtd/Kconfig                       |  15 +
+>  drivers/mtd/Makefile                      |   1 +
+>  drivers/mtd/muse.c                        | 995 ++++++++++++++++++++++
+>  drivers/mtd/parsers/cmdlinepart.c         |  99 ++-
+>  fs/fuse/Kconfig                           |   4 +
+>  fs/fuse/Makefile                          |   1 +
+>  fs/fuse/args.h                            |  44 +-
+>  fs/fuse/cuse.c                            | 114 +--
+>  fs/fuse/dev.h                             |  12 +-
+>  fs/fuse/fuse_dev_i.h                      |   3 +-
+>  fs/fuse/fuse_i.h                          |   8 +-
+>  fs/fuse/helper.c                          | 242 ++++++
+>  include/linux/mtd/partitions.h            |   2 +
+>  include/net/fuse.h                        |  98 +++
+>  include/uapi/linux/fuse.h                 | 249 +++++-
+>  include/uapi/mtd/mtd-abi.h                |   1 +
+>  18 files changed, 1736 insertions(+), 168 deletions(-)
+>  create mode 100644 drivers/mtd/muse.c
+>  create mode 100644 fs/fuse/helper.c
+>  create mode 100644 include/net/fuse.h
+>=20
+> --=20
+> 2.55.0
+>=20
+>=20
