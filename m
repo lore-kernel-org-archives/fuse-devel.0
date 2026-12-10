@@ -1,65 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.196.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893089;
-	b=L2PtY5KXNTGxoanQvqyakmCzzNoZwmVl1kgZy95FHhvBhYE/FRYbBM32GLn+Nog4/GS9
-	 p6lmIkKVxKXqi9pdR3Ms4VUIooD/QuSzIiBJihPtS6J96Zqf+9vYQYOAeZJp3L7kK842G
-	 tGaGNQoeuhgP6yjD6hfQSivJMS7bLqxBfkgDEXUktjsVHA/UdQDhEsJNuwc7q5SXzlmQG
-	 UOWddKjrkC6d5LU71ZOQKG2bUvYwbBHEZE/x/dtktczx/+ZTef128kNqN4J/AqrXAeQvm
-	 Bt4/57qbB6nExsRRr2fy+93UIEYM+YjUJx7hQex7Z4tuyMJYLaATImUZ6J6t9NgFyBg==
+	t=1796899621;
+	b=GEj1OujVcQyiYjlen9zruj8OY1ttdXIBJt6mg3elFrof6bW6r4Idqqcy12NDbGRF/6TD
+	 T9t04WXI34TH+ybadhArDIk7Io9tZv16Hcx6Tn0eEBgtbUcqcURrsLlwM2GEetDmwFLX1
+	 Jgc5TuU9aHuPqyYj88nSLZ7LMxk8VxVvXYrEjU/zQzkruqyLJQP/cwPDJWwY6In2UbMu6
+	 oVkDJ2TaADs7hDPUMABI3O1cLw04wDUz60M7zb5e1ojePUpobZkI5gi/VnK8yY7Qwv+Bi
+	 Zn0mazsqBIZo+L4Q/5pQ4U0iknCN2libLtnVl5MwNHN9w458EcXLFWQZhwnP3BVvvxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893089;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CCf5rWGKawZ5aGfneK2mxYyUVzFWFq3Z6XPDu6VQAbA=;
-	b=ftkHeQklDxYjTuhqfvnRorrbrnyb3qWB6DXhBbepSwsMMZk98idVc9Zx+09PsgltOEY8
-	 ozUmC2IF03AtX78KXdFDDcnCDNwpu8nHMM1a8CA2QqtdWNI7Yy23W6gLwd492un4gCrum
-	 Ru73W4UiolJxVPIvMB2WFX1REPUakCucTHLmqT13QcIu645e+/b09ea7cAPzLeZeabgyI
-	 PT8F2HV0D8n7iFBw0Q6ENMOnWR3Ep6zZ9RPJXLIMagYGoEugGWGkVtOhPg7xqdJ4sxzUY
-	 63tuxBMPwxbGyKB1dpZwfp+nYyoKX+c5D8vNONRtQOcEul6xO86kt88mB0yAL5uWi6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899621;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
+	b=dIc4Mzin6mLlOAn9oE5tZT9WXJcyqiHWfh1SkMG3YN7k9Qg+fcz1b05UW8vk9P6aU1rV
+	 YccOmLritPWS8YMrcMer5V+HW0Ogss1odVD5rrORUiW8syNZSDGLLNsXktFO+997nQAsl
+	 LLL8w8wP81PtQ6lwC5hXoNRlRGvN2EDiZe26YtLICjjxnoxwtP+YPh8uG1krcXpD4rfa6
+	 y5U5NmKhNJPtdS1bp+Efcfg+nvS3TDeMnQgK7L/zJ0HD5BcARQGnQm/bAt3iWAEeaYgUA
+	 2VD4E+6ytKTb1t7BVrV0Rqd4iJ7EcRbF+ajSpkdgUr8sRWDu1rdAg09I4450Ie/040Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nod.at;
-	spf=fail smtp.mailfrom=nod.at;
-	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=MFAL8YuB;
-	dkim=pass header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=aO+7Y5zl;
-	arc=none smtp.remote-ip=188.245.196.96
-Received: from calculus.sigma-star.at (calculus.sigma-star.at [188.245.196.96])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LxuTSkQw;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BA5606A31A
-	for <fuse-devel@lists.linux.dev>; Thu, 10 Dec 2026 08:58:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15BA5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nod.at
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nod.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F35F606A325
+	for <fuse-devel@lists.linux.dev>; Thu, 10 Dec 2026 10:47:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F35F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=MFAL8YuB;
-	dkim=pass (2048-bit key) header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=aO+7Y5zl
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260901; d=nod.at; c=relaxed/relaxed; r=y;
-	h=Date:Message-ID:Subject:To:From; t=1796893049; bh=CCf5rWGKawZ5aGfneK2mxYy
-	UVzFWFq3Z6XPDu6VQAbA=; b=MFAL8YuB6sVk9ttgGfV0ERgVlaS+GrsF03d+8ojKUObOOG1i6u
-	qsu3gfEZorJrwVad32zcH5yxkFEjcUVb2fDA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260901; d=nod.at; c=relaxed/relaxed; r=y;
-	h=Date:Message-ID:Subject:To:From; t=1796893049; bh=CCf5rWGKawZ5aGfneK2mxYy
-	UVzFWFq3Z6XPDu6VQAbA=; b=aO+7Y5zlEYWzMhVDpfkalp6KN9YqlX+ghkKcq3SfjkocUzAXpm
-	hyz0e5C4piJnD3CtIysuKROtJl4c+TdXAHCL9Uiof3u5HaSmhPJOXPwBJskpNEaW3YeDncntIUL
-	fnYajpdnAbkRLc9c4sQBYMSJ06cPqFSc9r7KqOMY/8lxa30e9Tu3JIdnWWE0z608MVD8LSCE8bv
-	IelOKkOqPyUUNWv5FSNB0PcoybO7AoV2IqBzgTWPRcWYLaZslFULZ+nCAbVyYB8pU/4WiS3pE/5
-	ZUTaXU7z2O2adPX3a+kTge4oNV+tHM4sv1RQipmBQ2fsSSuCny2totFjL/Iiey4aoPw==;
-From: "Richard Weinberger" <richard@nod.at>
-To: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>,
- <linux-mtd@lists.infradead.org>
-Cc: <fuse-devel@lists.linux.dev>, <netdev@vger.kernel.org>,
- <horms@kernel.org>, <pabeni@redhat.com>, <kuba@kernel.org>,
- <edumazet@google.com>, <davem@davemloft.net>, <miklos@szeredi.hu>,
- <vigneshr@ti.com>, <miquel.raynal@bootlin.com>,
- <david.oberhollenzer@sigma-star.at>, <upstream+linux@sigma-star.at>,
- "Amir Goldstein" <amir73il@gmail.com>
-Subject: AW: [PATCH 0/10] MUSE: Userspace backed MTD v4
-Message-ID: <mxhbq6aq.a580e384-4aeb-4f0e-a6ad-0a37bcbe3673@nod.at>
-In-Reply-To: <20261130082634.2750846-1-rw@kernel.org>
-References: <20261130082634.2750846-1-rw@kernel.org>
-Date: Thu, 10 Dec 2026 08:57:29 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LxuTSkQw
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdece95eca4so908814a12.1
+        for <fuse-devel@lists.linux.dev>; Thu, 10 Dec 2026 02:47:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796899620; x=1797504420; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
+        b=LxuTSkQwsNL3p0LF4nMFpLrrMCO+b36YycLwLNx5WNFx8KZg7LFeNPh/ICKDnQ2TnO
+         iczoAauKoZu6MhaxBxEImOJBEI3NVWN/gg0j/KOpx/5H51M7tGQa0rgusRSiR/Ziw5xy
+         GywooBtATPwE6UBpUQtD8adi//pOig62ChcfBSNZQcvHazO9maXJmQb/SCF/FJ5E4+yu
+         BTN9Id0vf/5qbV5BDiMYFjsJ3Ahy17nMUxdHEfSMpyZLlzDevSvvPUeZtIVCpIIH73f1
+         KLfDjuyBcatq5hlD3phxzT+3VMrBw4Tig87DdKVkrZ7WFBVPjmUl34XtkrfihWvEd7kv
+         mBUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796899620; x=1797504420;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
+        b=bsd6YhB1Bjbj+uueXC2I62ylXd0alIEb+182988o7QLkS3fU8LclalYFRsWEsUbpKl
+         FgPPQazsdLUoWFMgeVn0fB1m0wvmWR070kfPwK0vHBFUogfMzgJeYFUyTiknYgzTgKCE
+         T5I/0MlIXdnU3SaQHSq22nuYFHZwdvwjAxSoXKEchfE8jp1m+30cEtbEqlYsrAGSPuXn
+         agb6Eiy0SG/yPcDyapICdi8IqZ+eVnyHxVZ3BFtjbTKKTc5+Y9tSkkxjsOtlwXzn/yZB
+         Ycl8CCTIHDhS/gea4DknZ5BzNLs29iOtnFGP0lqylXjyB1Sl+pcG5vMCcwq/RlC1tg/y
+         UmeQ==
+X-Forwarded-Encrypted: i=1; AL+hErEVxvtrB7wPaCnal0t8HO8vTIYJY2oLYAYwjXg+urgZu9Pd7OeagrHXYGhRce1juvVvn7Ksnoiq/TXy@lists.linux.dev
+X-Gm-Message-State: AB4q+uH/W4uWOZIG/cfbfU7OKXl/uFM9q+XGYPiglxtXOEDkhT/f7bCx
+	II9B74SFWWOIFjfb4eW9GFgMQX2kDvhTmbhG6pKGIWCUafBOppVGwgigeYnoHA6g
+X-Gm-Gg: AZFdTZdHvumch4sKDp8UKdjzworiCY/r428Lo/O7KD9yJFNwzbBO2U4e8uZcBwc2/7Q
+	NuZ000b1imw4CPWxoaOQF7DIY45xGrmM36Wo3Yh2ukz4cIC9Os2jnLcYnQVxZ2HlKEqJ7ShytIS
+	UtjLj6sMkVXYedSkqeIkl09Ndu/tgACLXUCxf+3YUs4JXVWJrWshrH/OcPxBkoXe0dg8kUl5kI+
+	9rCGDHGWotHlkd3u43Olp3pqoxJUynu3fUB0Pr4eD+J+XwFw7A+yQo/BBG0qAOeXd4fEYwd/bnK
+	PbMUbijktb12fDMOVA1kTGxCzaFT2k+a67N9BacQ3SkQ9WQuNLnGU9ThPJcQeB4lEO65eTM0Ezp
+	IKgXtZlF7VEcv471E4ZwCfpciIuR5Qtg90PPFgHvCPKxmxFlYqQ9lJLFJPiNfebx+1yM45SAiUU
+	HCzJ3vnZHXWMFW79cI8LYgUoUtCB0+P2jQ47siwvf8MXqbcd0yZh8YXNtYE9WSGxRiB+PsWWfOi
+	7uN4ZrXFo6ONS3BC2a/mJTy5M/SLvRLZF3H189sw36O4blIC+FqOI+dnDnd2ikEd/1IzeFY/Ju6
+	nQMxZ8a1d9SlqGGCT7De1jQKbklU+ssvdfGreUPl2XHWpZzjCeS7jFNW6MrHlF275fwTn0D27XQ
+	cWYfWpaR21p0HJEhD
+X-Received: by 2002:a17:90b:562f:b0:3ac:17c:6e89 with SMTP id 98e67ed59e1d1-3b86f596ff6mr5094674a91.19.1796899620027;
+        Thu, 10 Dec 2026 02:47:00 -0800 (PST)
+Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a055f9casm2932479a91.14.2026.12.10.02.46.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:46:59 -0800 (PST)
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: David Crawshaw <david@exe.dev>
+Cc: Miklos Szeredi <miklos@szeredi.hu>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	fuse-devel@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] fuse: fix data loss when writeback races a write-through extending write
+Date: Thu, 10 Dec 2026 18:46:20 +0800
+Message-ID: <20261210104620.2316004-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
+References: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -69,135 +106,32 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Miklos, Amir,
+I ran v2 on v7.4-rc6 in QEMU (TCG, 2 CPUs) on x86_64 (q35) and ARM32
+(ast2600-evb, Cortex-A7), with the same kernel config as for v1.
 
-do you want me to send a v5 with Sashiko's findings folded in
-or shall I want for further review comments?
+Passes out of 50 runs of write_extend_eof_test (v2 version) per kernel,
+"base" being v7.4-rc6 without the series:
 
-Thanks,
-//richard
+                                       x86_64          ARM32
+                                       base   v2       base   v2
+  extend_beside_writeback              0      50       0      50
+  extend_beside_writeback_multipage    50     50       50     50
+  each of the five older cases         50     50       50     50
 
-Am Mon, Nov 30, 2026, 09:26 schrieb Richard Weinberger (sigma star gmbh) <r=
-w@kernel.org>:
+None of these 200 runs hung. On the v1 kernel (not in the table),
+extend_beside_writeback_multipage is terminated by the harness
+timeout on both architectures (one run each) while the other cases
+pass, so the new case does catch the v1 deadlock.
 
-> From: Richard Weinberger <richard@nod.at>
->=20
-> After a long hiatus I finally found some time to work on MUSE again.
->=20
-> Rationale:
-> ----------
->=20
-> A common task when working with flash devices is emulating them, to run
-> tests or to inspect dumps from real hardware. The MTD subsystem has plent=
-y
-> of emulators for that: mtdram, block2mtd, nandsim.
->=20
-> Each of them implements an ad-hoc MTD and has various drawbacks.
-> Over the last years some developers tried to extend them, but these attem=
-pts
-> were often rejected because they just added more ad-hoc features instead =
-of
-> addressing the overall problems.
->=20
-> MUSE is a novel approach to address the need for advanced MTD emulators.
-> Advanced means in this context: supporting different (vendor specific) im=
-age
-> formats, different ways of fault injection (fuzzing), and recording and
-> replaying IO to emulate power cuts.
->=20
-> The core goal of MUSE is to have the complexity on the userspace side and
-> only a small MTD driver in kernelspace.
-> While playing with different approaches I realized that FUSE offers every=
-thing
-> we need. So MUSE is a little like CUSE, except that it does not implement=
- a
-> bare character device but an MTD.
->=20
-> Users of MUSE:
-> --------------
->=20
-> mtdsim[0] is a MUSE based MTD simulator written in Rust I'm currently wor=
-king
-> on. So far it can simulate NOR, RAM and NAND style flashes. It can operat=
-e in
-> memory and read/write nanddump style images. It also supports injecting
-> bit-flips, and recording and replaying IO for deterministic power-cut tes=
-ting
-> of the users on top of the MTD.
->=20
-> [0]: https://git.infradead.org/users/rw/mtdsim.git
->=20
-> Changelog:
-> ----------
->=20
-> Changes since v3:
-> - Moved MUSE driver to drivers/mtd/
-> - Moved transport related FUSE header defines to include/net/fuse.h,
->   including CUSE specific adoptions.
-> - Many minor bug fixes
-> - Support for in- and out-band within the same MTD operation
-> - Code rebased to 7.4-rc4
->=20
-> Changes since v2 (RFC):
-> - OOB support
-> - MUSE_READ/WRITE opcodes are no longer a min IO MTD unit
-> - MTD partitions support via mtdparts string
-> - More code cleanup
-> - Code rebased to 5.11-rc4
->=20
-> Changes since v1 (RFC):
-> - Rewrote IO path, fuse_direct_io() is no longer used.
->   Instead of cheating fuse_direct_io() use custom ops to implement
->   reading and writing. That way MUSE no longer needs a dummy file object
->   nor a fuse file object.
->   In MTD all IO is synchronous and operations on kernel buffers, this
->   makes IO processing simple for MUSE.
-> - Support for bad blocks.
-> - No more (ab)use of FUSE ops such as FUSE_FSYNC.
-> - Major code cleanup.
->=20
-> This series can also be found at:
-> git://git.kernel.org/pub/scm/linux/kernel/git/rw/misc.git muse_v4
->=20
-> Richard Weinberger (10):
->   fuse: Share cuse_parse_one() as fuse_kv_parse_one()
->   fuse: Add a public header for users outside of fs/fuse/
->   fuse: Add an interface for userspace backed devices
->   fuse: Convert CUSE to the interface for userspace backed devices
->   fuse: Allow three output arguments per request
->   fuse: Add MUSE specific defines to FUSE interface
->   mtd: Add MTD_MUSE flag
->   mtd: Allow passing a custom mtdparts string to the cmdline parser
->   mtd: Implement MUSE - MTD in userspace
->   MAINTAINERS: Add entry for MUSE
->=20
->  Documentation/ABI/testing/sysfs-class-mtd |   8 +
->  MAINTAINERS                               |   8 +
->  drivers/mtd/Kconfig                       |  15 +
->  drivers/mtd/Makefile                      |   1 +
->  drivers/mtd/muse.c                        | 995 ++++++++++++++++++++++
->  drivers/mtd/parsers/cmdlinepart.c         |  99 ++-
->  fs/fuse/Kconfig                           |   4 +
->  fs/fuse/Makefile                          |   1 +
->  fs/fuse/args.h                            |  44 +-
->  fs/fuse/cuse.c                            | 114 +--
->  fs/fuse/dev.h                             |  12 +-
->  fs/fuse/fuse_dev_i.h                      |   3 +-
->  fs/fuse/fuse_i.h                          |   8 +-
->  fs/fuse/helper.c                          | 242 ++++++
->  include/linux/mtd/partitions.h            |   2 +
->  include/net/fuse.h                        |  98 +++
->  include/uapi/linux/fuse.h                 | 249 +++++-
->  include/uapi/mtd/mtd-abi.h                |   1 +
->  18 files changed, 1736 insertions(+), 168 deletions(-)
->  create mode 100644 drivers/mtd/muse.c
->  create mode 100644 fs/fuse/helper.c
->  create mode 100644 include/net/fuse.h
->=20
-> --=20
-> 2.55.0
->=20
->=20
+The big_writes reproducer from my v1 reply (two dirty pages, EOF in
+page 1, sync_file_range() against pwrite() past EOF) now runs 5 of 5
+runs of 15 s to the end on v2 on both architectures (about 10,400
+writes per run on x86_64, 4,600 on ARM32); v1 hung there.
+
+Tested-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com> # x86_64 and ARM32 QEMU
+
+--
+This reply was prepared with the help of an AI coding assistant
+(Claude); I reviewed it.
