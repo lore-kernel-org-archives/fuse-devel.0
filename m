@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796883678;
-	b=dSPvKoVUwXzwg+jkWgikoNv4/ySKQHIoemGV42OEROUh6bYD4pHHA6K/rAKYNx9v+JtF
-	 RxYjxIK7hXeeWJP29RWF62uba2FZOaUtNhtWmX44CsXoqANSE7kBiuYCWhLxmW55KGGHl
-	 SWWC4cp65SWNCPpOlkoNBZXduUZRgdHcpFPhqPUgPFCbQnwf2EZd3y7ef8uKjOfVdyMBn
-	 T7JV9ltLTZsEzoYUab/cDtuBEwAlCfnbdY8QFIalfbcWR0Z3lV7tV5vecgrZu0cENayHc
-	 J2wjt7j/AqJhhQKJjDIeJ/dPTPZlHhTfBmdVBO9YH/9+d0CmMQLEAn1wx8DIZvnYpAw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796883678;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jaMTV5zX0PIAiuhK706pc5SSpEkmxr31qNU70BT6xS0=;
-	b=pTsagmi+R5WL91oUdam3WqzSuW0jmi2l2AfvSfTsRUyOpF5TXkxrm4vaWT3ShwX8rOhg
-	 B9zaEIHEIUwemYYe6LMgoYgnmo4FtcOT95KjSdCaHJSDl7tg9ifMNkEZxASh3kjxrNUWa
-	 YDu4jA0eS/+srANVpx5W5lnjeXwQr5JKUXf6rrlGlNcFAA3GjLG18CV0NXt9+tSbfMJG7
-	 qlZaskDG3Fl1tF0wBl+83PEj1aJ4bN3sOltlaUwKE9+jxhKM/oCD01x+xfaRoChVe8RCB
-	 Oa3t6mQrPeOaFiQaDEOVqDCye6NsScQpGfxdnGTrXfIoQlwVmuxK53t/2jNY57D4jkg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U31EEHq0;
-	arc=fail smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796892771;
+	b=vncGt1+4jzLQJcZqIGeJG1dxYarLuFhVDcdbb7QKXkcqrApeLjFtOWYVwTfrKonP4+0s
+	 cBXzmIlveh67uR3A+85l0O2cWAuEj8UsHEvDbvpIW/vnXrSPSqMeM0rB2d7Tszy1U+qH1
+	 fVX9zlDAZwYjIMRIC+ETeuNT5d3THy1ZsD6w+JVF/Xk7kL9Csd8vxNw4CxjlRbNKPwBvJ
+	 ulYigxqjdHAHPQO3eclSyJt8Xvw/CBbiFxgWtF+t1K909xB4Tv4H/zTRM3rrlmtta3MLE
+	 2WyqnhGtCN3uZzNx1OgK9mQQr/3SdbYmgN1MmN+fyVili4RGhIMa3VZCDH5YVw77/4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892771;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	b=vpOfWupwk0biJCW2ebr7oOQZH328QeW1gV3NVXUrm956hfkKoqu8CnBdHD4clUqia/m5
+	 7wuV5xiEpuiiqPN2JA2jJRpOcDofqdOV2QRiZG+APKo30uboLaTt/PKcSwG7rIpk41Bnr
+	 FP8H3/meUbQwwR7TZVJ+NjzMTg6OgO9/bGbQFcD5riiPYXG9zADIdHByX8idl1NN8K61X
+	 4+vw5H4yfR4zQ5Ea2rKEoegcl/e8d1+X73TBTQpTQl3yp039G2bOhT1xNikOGfNBMWrpm
+	 8nmFdzxqAdcbXCXakpazI4bkwoBmMp/S9RdGKh9I3siqzWY+PbwMe3M7IWfmvEtZB4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 734F9606A339;
-	Thu, 10 Dec 2026 06:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEE8606A325;
+	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U31EEHq0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796883678;
-	b=k36HiI8RhxwyJEWRe0UMj9kPP5PCytCxfpJT+6KTbekdfJxhEWGmTjX2QJhQ68BOVTrJ
-	 1+ut3FoN2Yaip39OuVBIVw2p5qj3tIwmfAwTQlpqvaQ4roGaSiXckkJNvwMv7J9+QAnEF
-	 dRV8RBcSWR+lO4SaQ64FPEqS2gzywq2fHIBViiPDMT61gsuVoTNoZQ0FIEkKIJKTGd8v3
-	 QHKSvflir3ULL5S9MC1KC52zVU4ZC0xxKCKeB3AS42EWMORvRlUvHrs+OKAiVbCYvEWqi
-	 r7WHkJzT/6v4DKN/a/NCiizXFU8W/OzsH9Lm0JMv34s80M1pmIWDfNGlHrDyNXo39bA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796883678;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jaMTV5zX0PIAiuhK706pc5SSpEkmxr31qNU70BT6xS0=;
-	b=EdfXhTx0EP/ui7M/jheOKcKBNdbrnqj2SEPyso38i0XhywNxB7TfEWxH5kcLumbdHWgn
-	 mDneSr/XBw4TFPiJWHUGvsdmNTqNdNdOGd3IMA4HJHBitNgfyFXmDXhZ/cuM0P2XMczGm
-	 1iNwRlP0WFe1DvkYZsfpLSo2srbk7XHUcosMuAUEvhBVCRN66fH1sLZRA/D46bFQW4J77
-	 gVsOPtFF+EnaUi3vrS/4rJ7bYuHjz/DYaDIyayRbnySgmyqV8WK832buovUda4ipX/zXp
-	 8+/X2DmX/T3pQvE7tj0TouUdrxEaGyuZp/uFAjDrApDkkbxFCyCxecpP5/O3T7CIHSg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8A7AF1F00A07;
-	Thu, 10 Dec 2026 06:21:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
+	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796883678;
-	bh=jaMTV5zX0PIAiuhK706pc5SSpEkmxr31qNU70BT6xS0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=U31EEHq0LUSSwqmWQuImhsl0okKyt9zjiNAa1qqKN25JpfQj2MDmFHaueIhCHSb5u
-	 mZLB9+S9EaEYWYEVzYLb5Oyusxzq7L4VOw55CLmkh43ac8qBCnCvTtCmLsolb9nvYu
-	 CgImg4GjWn2eLVw4M6uwBvx/zuAS1bwXdD4e6Gsxwi5ZYvCs5F4VE4Lj/v+SB5aBOx
-	 Ab9dpWUzOjOqeL4G3MGgtyGPNYNsiGdHu3irtRogptInCZAnol3Hy2hqnsT2VeKeL0
-	 8J0l0a7RZr5/c/T8o1R8v50L14P2x/VI56yt2CRumY/yUNzZNIoQvqA/cHqey/B9QS
-	 0YcCfcWawb3OQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 17FBD51E0D;
-	Thu, 10 Dec 2026 06:21:17 +0000 (UTC)
-From: David Crawshaw via B4 Relay <devnull+david.exe.dev@kernel.org>
-Date: Thu, 10 Dec 2026 06:21:11 +0000
-Subject: [PATCH v2 2/3] selftests/fuse: test a write extending the file
- beside writeback of the EOF page
+	s=k20260515; t=1796892771;
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
+	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
+	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
+	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
+	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
+	 AJEk0Gp0vtb9A==
+Date: Thu, 10 Dec 2026 09:52:27 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
+	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
+	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
+	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
+	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
+	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
+	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
+	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
+	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
+	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
+	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
+	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
+	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
+	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
+	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
+	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
+	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
+	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
+	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
+	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
+	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
+	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
+	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
+	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
+	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
+	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
+	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
+	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
+	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
+Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
+Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
+References: <cover.1796132090.git.info@massivetech.ru>
+ <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
+ <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -83,142 +104,25 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-fuse-wt-eof-v2-2-9d4e15c43dae@exe.dev>
-References: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
-In-Reply-To: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
-To: Miklos Szeredi <miklos@szeredi.hu>, 
- "Darrick J. Wong" <djwong@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- Joanne Koong <joannelkoong@gmail.com>, Shuah Khan <shuah@kernel.org>
-Cc: fuse-devel@lists.linux.dev, linux-kselftest@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, regressions@lists.linux.dev, 
- Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>, 
- David Crawshaw <david@exe.dev>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796883676; l=3427;
- i=david@exe.dev; s=20261127; h=from:subject:message-id;
- bh=qOOaxwLFrTNcXJw6jwuVCpa0ioptdiRJjfw7LoJ36Lo=;
- b=qQfoxQnBd1z8vh39+4Ve65hPNifdfbnP+M+2XLVwLA8CfUp1MZKAQNKeY+siFAzrGkw+CVc6r
- 8FJ/UWPaxEuAzRr5fjrZAgrLCQms9hH/iZ/DOz/hJlPx6rrBlktLUjT
-X-Developer-Key: i=david@exe.dev; a=ed25519;
- pk=eQfKiR9S2peqiHuuNGCAaWlxwP+RerhKT2wVxakCrjQ=
-X-Endpoint-Received: by B4 Relay for david@exe.dev/20261127 with
- auth_id=1661
-X-Original-From: David Crawshaw <david@exe.dev>
-Reply-To: david@exe.dev
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
 
-From: David Crawshaw <david@exe.dev>
+On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
+> Thanks for the patch! How did you generate it? I'm just slightly worried
+> that merging this is error prone - if this patch races with anybody adding
+> new user of these converted functions, we'll get mostly silent breakage.
+> More robust would be to add a newly named function like iget5_locked_err()
+> and iget_locked_err(), convert everybody and remove old functions, and then
+> in the next release rename iget5_locked_err() and iget_locked_err() back.
+> But I'm not sure if it's really worth the hassle - we don't get that many
+> new iget users. I guess up to Christian how he feels about merging this.
 
-Add a case to write_extend_eof_test: while a pwrite() that extends the
-file inside its mmap-dirtied EOF page is held by the server, write that
-page back with sync_file_range().  The written data must be in the page
-cache afterwards, and on the server after fsync().
+That is an insane Cc/To list...
 
-Written with an AI coding assistant (Shelley using Opus 5.5).
-
-Signed-off-by: David Crawshaw <david@exe.dev>
----
- .../filesystems/fuse/write_extend_eof_test.c       | 71 ++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
-
-diff --git a/tools/testing/selftests/filesystems/fuse/write_extend_eof_test.c b/tools/testing/selftests/filesystems/fuse/write_extend_eof_test.c
-index d6d5de8dac2..cdefe459359 100644
---- a/tools/testing/selftests/filesystems/fuse/write_extend_eof_test.c
-+++ b/tools/testing/selftests/filesystems/fuse/write_extend_eof_test.c
-@@ -57,6 +57,8 @@ struct backing_file {
- struct server {
- 	int fd;
- 	unsigned int copy_ops;			/* FUSE_COPY_FILE_RANGE* seen */
-+	uint64_t hold_off;			/* delay the WRITE at this offset */
-+	int held;				/* ... and set this when it came */
- 	struct backing_file file[2];		/* FILE_INO, SRC_INO */
- };
- 
-@@ -179,6 +181,13 @@ static void *server_thread(void *arg)
- 			uint64_t off = in->offset;
- 			uint32_t size = in->size;
- 
-+			/* Leave time for writeback while the write is pending. */
-+			if (s->hold_off && off == s->hold_off &&
-+			    !(in->write_flags & FUSE_WRITE_CACHE)) {
-+				__atomic_store_n(&s->held, 1, __ATOMIC_SEQ_CST);
-+				usleep(200 * 1000);
-+			}
-+
- 			if (off < BACKING_SIZE) {
- 				uint32_t c = size;
- 
-@@ -472,4 +481,66 @@ TEST_F(fuse, extend_into_eof_page_preserves_data)
- 	free(rd);
- }
- 
-+struct writeback_args {
-+	struct server *srv;
-+	char *map;
-+	int fd;
-+	off_t base;
-+	long page;
-+};
-+
-+/* Once the extending WRITE is pending, dirty the EOF page and write it back. */
-+static void *writeback_thread(void *arg)
-+{
-+	struct writeback_args *a = arg;
-+	int i;
-+
-+	for (i = 0; i < 5000; i++) {
-+		if (__atomic_load_n(&a->srv->held, __ATOMIC_SEQ_CST))
-+			break;
-+		usleep(1000);
-+	}
-+	a->map[a->page - 1] = 1;
-+	sync_file_range(a->fd, a->base, a->page, SYNC_FILE_RANGE_WRITE);
-+	return NULL;
-+}
-+
-+/*
-+ * Writeback of the mmap-dirtied EOF page that starts while a write extending
-+ * the file within that page is in flight must not zero the written data:
-+ * the write has copied it into the page cache, but i_size is only updated
-+ * once the server has replied, and writeback zeroes the page past i_size.
-+ */
-+TEST_F(fuse, extend_beside_writeback)
-+{
-+	struct writeback_args a;
-+	pthread_t t;
-+	off_t base, wr;
-+	char rd[4];
-+
-+	pollute_eof_tail(_metadata, self);
-+	base = self->eof & ~(self->page - 1);
-+	wr = self->eof + 100;			/* in the EOF page, past EOF */
-+	ASSERT_LT(wr + 4, base + self->page);
-+
-+	a.srv = self->srv;
-+	a.map = self->map;
-+	a.fd = self->fd;
-+	a.base = base;
-+	a.page = self->page;
-+	self->srv->hold_off = wr;
-+	ASSERT_EQ(0, pthread_create(&t, NULL, writeback_thread, &a));
-+
-+	ASSERT_EQ(4, pwrite(self->fd, "data", 4, wr));
-+	pthread_join(t, NULL);
-+	ASSERT_EQ(1, self->srv->held);
-+
-+	ASSERT_EQ(4, pread(self->fd, rd, 4, wr));
-+	ASSERT_EQ(0, memcmp(rd, "data", 4));
-+
-+	ASSERT_EQ(0, fsync(self->fd));
-+	ASSERT_EQ(wr + 4, self->srv->file[0].size);
-+	ASSERT_EQ(0, memcmp(self->srv->file[0].data + wr, "data", 4));
-+}
-+
- TEST_HARNESS_MAIN
-
--- 
-2.43.0
-
-
+Whenever feasible we won't do incremental conversions anymore. Part is
+LLMs now and the other part is that the actual conversion never happens
+and we sit around with gazillion helpers. Let's just convert everyone in
+one go. We don't get many new iget users. A new caller that still checks
+for NULL is easy enough to catch in -next. I'd rather not carry *_err()
+variants and then have the pinky-promise to fix it later.
