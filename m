@@ -1,102 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899621;
-	b=GEj1OujVcQyiYjlen9zruj8OY1ttdXIBJt6mg3elFrof6bW6r4Idqqcy12NDbGRF/6TD
-	 T9t04WXI34TH+ybadhArDIk7Io9tZv16Hcx6Tn0eEBgtbUcqcURrsLlwM2GEetDmwFLX1
-	 Jgc5TuU9aHuPqyYj88nSLZ7LMxk8VxVvXYrEjU/zQzkruqyLJQP/cwPDJWwY6In2UbMu6
-	 oVkDJ2TaADs7hDPUMABI3O1cLw04wDUz60M7zb5e1ojePUpobZkI5gi/VnK8yY7Qwv+Bi
-	 Zn0mazsqBIZo+L4Q/5pQ4U0iknCN2libLtnVl5MwNHN9w458EcXLFWQZhwnP3BVvvxQ==
+	t=1796921164;
+	b=zuXwv0bkTWjn1AiIRGlsO4LTlktAd+bLtXwqMg9aoP2bgzrXCMlorcTxf7DBtiwq99Pn
+	 YGXwypVj8nQbzddzA7tHW1mY9mXCb/kbEU+ZnTlCNHCPcsox837dGoJx9Bj5LgL45HjhP
+	 cuHB2jzmmMVrw47SCXA0I2f88v/2S0CaVU6yNELQ9Hq5aPKOMX/4F0qheKBFbKuLNEHlf
+	 JEXFZCSo0ERfYwjkxMM/I69n0rdFrzluh+ADW5eFAAHDpCX08Ebc2CHzyEAwG9/CLvIrQ
+	 GIpRvgQnJFhmzNU5cKsXoos+eYLEuL+Twy20O6/VV7q18dwq2Of83LaT1FeLWVp1UsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899621;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
-	b=dIc4Mzin6mLlOAn9oE5tZT9WXJcyqiHWfh1SkMG3YN7k9Qg+fcz1b05UW8vk9P6aU1rV
-	 YccOmLritPWS8YMrcMer5V+HW0Ogss1odVD5rrORUiW8syNZSDGLLNsXktFO+997nQAsl
-	 LLL8w8wP81PtQ6lwC5hXoNRlRGvN2EDiZe26YtLICjjxnoxwtP+YPh8uG1krcXpD4rfa6
-	 y5U5NmKhNJPtdS1bp+Efcfg+nvS3TDeMnQgK7L/zJ0HD5BcARQGnQm/bAt3iWAEeaYgUA
-	 2VD4E+6ytKTb1t7BVrV0Rqd4iJ7EcRbF+ajSpkdgUr8sRWDu1rdAg09I4450Ie/040Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921164;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ra98N3SGVVWPa7NH8qdSvVfaoqA4zKQK8wsFG0CwRxo=;
+	b=NBcC+zkPeU78dCYsxqFkR68c/c3ByU7gd9nINPK2yRgsJ7ICJlT+f+v1ZcV+CD5K0fqj
+	 NX1SxgHfUE4m+fxdOvvS7qN4ILhsHWxlxpNCMTYkU132DrM/rq19U6cZi17fbroDlqI73
+	 sCA4ixZ5cQHyabEEyiBLwhuDauY2xh/Y2FywkAz+0aiLKOJ3tyXWvp/kVuaBD3Ud69DSD
+	 nL7BjoEwcWKtmVNYk2GwpwB8ZDUuthWHVLKE5Igd5Gnpj6c9FtlFYUPNHfoIgkEf8GH75
+	 gWei4WQNzS1+4Z3Rk8ZSoRccwYV9e8mRRAPjRFcCYJWAO6XTUOv3+WA4OaRf7GP8MUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LxuTSkQw;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jPyxwWJ5;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F35F606A325
-	for <fuse-devel@lists.linux.dev>; Thu, 10 Dec 2026 10:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F35F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6987C606A329
+	for <fuse-devel@lists.linux.dev>; Thu, 10 Dec 2026 16:46:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6987C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LxuTSkQw
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdece95eca4so908814a12.1
-        for <fuse-devel@lists.linux.dev>; Thu, 10 Dec 2026 02:47:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796899620; x=1797504420; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
-        b=LxuTSkQwsNL3p0LF4nMFpLrrMCO+b36YycLwLNx5WNFx8KZg7LFeNPh/ICKDnQ2TnO
-         iczoAauKoZu6MhaxBxEImOJBEI3NVWN/gg0j/KOpx/5H51M7tGQa0rgusRSiR/Ziw5xy
-         GywooBtATPwE6UBpUQtD8adi//pOig62ChcfBSNZQcvHazO9maXJmQb/SCF/FJ5E4+yu
-         BTN9Id0vf/5qbV5BDiMYFjsJ3Ahy17nMUxdHEfSMpyZLlzDevSvvPUeZtIVCpIIH73f1
-         KLfDjuyBcatq5hlD3phxzT+3VMrBw4Tig87DdKVkrZ7WFBVPjmUl34XtkrfihWvEd7kv
-         mBUA==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jPyxwWJ5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796921163;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=ra98N3SGVVWPa7NH8qdSvVfaoqA4zKQK8wsFG0CwRxo=;
+	b=jPyxwWJ5TGMavyP/NO0zTAGXRxHmPepwcKkpE0WTHDHTNYWp/Sy4M78SDjUYLk2b2WnCrv
+	Rjw/EmIWnkyVQL32mehkoCjQPhyyj2i1zH6sK33NxTHAso11bvcUanNstGR3wl1hDAZ/TS
+	/Hfoe7lxM/KZn5Z4vIzO0rHwnNglhrs=
+X-MC-Rep: binary re single
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-41-KGqWAhWaPu6UN0_Qvpsu9A-1; Thu, 10 Dec 2026 16:46:00 +0000
+X-MC-Unique: KGqWAhWaPu6UN0_Qvpsu9A-1
+X-Mimecast-MFC-AGG-ID: KGqWAhWaPu6UN0_Qvpsu9A_1796921159
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bbb2a62535so64755e9.2
+        for <fuse-devel@lists.linux.dev>; Thu, 10 Dec 2026 08:46:00 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899620; x=1797504420;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9PLvh4DlWIPGyPYz4qHTyI7tkgwKIf+/7O9zMDGWJ38=;
-        b=bsd6YhB1Bjbj+uueXC2I62ylXd0alIEb+182988o7QLkS3fU8LclalYFRsWEsUbpKl
-         FgPPQazsdLUoWFMgeVn0fB1m0wvmWR070kfPwK0vHBFUogfMzgJeYFUyTiknYgzTgKCE
-         T5I/0MlIXdnU3SaQHSq22nuYFHZwdvwjAxSoXKEchfE8jp1m+30cEtbEqlYsrAGSPuXn
-         agb6Eiy0SG/yPcDyapICdi8IqZ+eVnyHxVZ3BFtjbTKKTc5+Y9tSkkxjsOtlwXzn/yZB
-         Ycl8CCTIHDhS/gea4DknZ5BzNLs29iOtnFGP0lqylXjyB1Sl+pcG5vMCcwq/RlC1tg/y
-         UmeQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVxvtrB7wPaCnal0t8HO8vTIYJY2oLYAYwjXg+urgZu9Pd7OeagrHXYGhRce1juvVvn7Ksnoiq/TXy@lists.linux.dev
-X-Gm-Message-State: AB4q+uH/W4uWOZIG/cfbfU7OKXl/uFM9q+XGYPiglxtXOEDkhT/f7bCx
-	II9B74SFWWOIFjfb4eW9GFgMQX2kDvhTmbhG6pKGIWCUafBOppVGwgigeYnoHA6g
-X-Gm-Gg: AZFdTZdHvumch4sKDp8UKdjzworiCY/r428Lo/O7KD9yJFNwzbBO2U4e8uZcBwc2/7Q
-	NuZ000b1imw4CPWxoaOQF7DIY45xGrmM36Wo3Yh2ukz4cIC9Os2jnLcYnQVxZ2HlKEqJ7ShytIS
-	UtjLj6sMkVXYedSkqeIkl09Ndu/tgACLXUCxf+3YUs4JXVWJrWshrH/OcPxBkoXe0dg8kUl5kI+
-	9rCGDHGWotHlkd3u43Olp3pqoxJUynu3fUB0Pr4eD+J+XwFw7A+yQo/BBG0qAOeXd4fEYwd/bnK
-	PbMUbijktb12fDMOVA1kTGxCzaFT2k+a67N9BacQ3SkQ9WQuNLnGU9ThPJcQeB4lEO65eTM0Ezp
-	IKgXtZlF7VEcv471E4ZwCfpciIuR5Qtg90PPFgHvCPKxmxFlYqQ9lJLFJPiNfebx+1yM45SAiUU
-	HCzJ3vnZHXWMFW79cI8LYgUoUtCB0+P2jQ47siwvf8MXqbcd0yZh8YXNtYE9WSGxRiB+PsWWfOi
-	7uN4ZrXFo6ONS3BC2a/mJTy5M/SLvRLZF3H189sw36O4blIC+FqOI+dnDnd2ikEd/1IzeFY/Ju6
-	nQMxZ8a1d9SlqGGCT7De1jQKbklU+ssvdfGreUPl2XHWpZzjCeS7jFNW6MrHlF275fwTn0D27XQ
-	cWYfWpaR21p0HJEhD
-X-Received: by 2002:a17:90b:562f:b0:3ac:17c:6e89 with SMTP id 98e67ed59e1d1-3b86f596ff6mr5094674a91.19.1796899620027;
-        Thu, 10 Dec 2026 02:47:00 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a055f9casm2932479a91.14.2026.12.10.02.46.57
+        d=1e100.net; s=20260707; t=1796921159; x=1797525959;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ra98N3SGVVWPa7NH8qdSvVfaoqA4zKQK8wsFG0CwRxo=;
+        b=TrU/NfYiT1tJUDa4Xs8dv40ugIvM9obbiqSdJGTGT8pk3rOhBj78rNYdkn3+fuKjKI
+         0MZLTDhB77j4gGAlDRitZDy1vuq02hU9qR6/cNuZ8/bD62P+EVSwPCH32P/zuCG26Y9S
+         OXkwBOEo5uTOFxJJfpcf4rDjDdbkT09dLz13mrWj38g5NJ5lwINZQVjUWKUXnDfXIfLj
+         4vPjcFFMOktly9fUCOz52Z+dKRJ+OmiudmVYYbgfaTy1+ri4zI7Yiwqbpaq1xvaYFBZv
+         c3A0KdHlw0zEmZDJ7kUTJXRZHUpRSzbEH+JKnkOhZps6Kp4UlskWuN74oWwPy3+JM6dA
+         JpaA==
+X-Gm-Message-State: APuU4Z8INb+/kdn7Mwcr7psVf2rswNG6wtyKMzGPQMZ5cOYZhAe8b3yb
+	wcbNZCEemmFFNfA7WkddjYiwqXB6O1wAl+mq0qwI7Hxev1V5NeeeTSafwc5EZneysM7oZeHxg5+
+	7jAP0WcWplh3IDrI7WmLTsgju04G5tRMdKNzXscQ33hrnOl3LOkNoJP6d0O75cc4=
+X-Gm-Gg: AZFdTZf7qgMSIhrnQ9un/5rgiH/HnsQVzaxOKOokKGsKzNqoKs6/DzquVYmRWrWqjAo
+	grQdOL3K0qNlS367El5bsIWLZ+Xw0jaHuuF/QIsyTNY5lCA9Aqx2XeRufD47ts4XMPOsKgCMU6d
+	l1+oPni92x3COToBwkTO7MzttKdbo7ai45zdoOCfXPQ8das92xTLmxjwRFdnISUDLWhTGGosyrX
+	ZD1InaWGx9IWPH3aTH8l5cb2fqHoJok/l50Df6dlCZdEd92HoIL0uZpvOJvCViuQPVpVOWUM8td
+	daMicuP46H26etyUDazwq/3zbcbcATrYkmz4wXxd0bGtF62koYzOR7f26NCXgYL4T+iW59X84V9
+	s1n41FTycJfYH74Cmy1DuRgI0355HKfssfytWOd2R9vF6Ekarvt1kY2sQ2RvPaHG8+KvFxX7dCT
+	RCfaw580JaRPA=
+X-Received: by 2002:a05:600c:890b:b0:4bc:25d4:b8d7 with SMTP id 5b1f17b1804b1-4bc25d4ba1fmr9061315e9.29.1796921159357;
+        Thu, 10 Dec 2026 08:45:59 -0800 (PST)
+X-Received: by 2002:a05:600c:890b:b0:4bc:25d4:b8d7 with SMTP id 5b1f17b1804b1-4bc25d4ba1fmr9060945e9.29.1796921159001;
+        Thu, 10 Dec 2026 08:45:59 -0800 (PST)
+Received: from [192.168.0.18] (217.red-88-4-146.dynamicip.rima-tde.net. [88.4.146.217])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2705ee94sm2348585e9.6.2026.12.10.08.45.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:46:59 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: David Crawshaw <david@exe.dev>
-Cc: Miklos Szeredi <miklos@szeredi.hu>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	fuse-devel@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] fuse: fix data loss when writeback races a write-through extending write
-Date: Thu, 10 Dec 2026 18:46:20 +0800
-Message-ID: <20261210104620.2316004-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
-References: <20261210-b4-fuse-wt-eof-v2-0-9d4e15c43dae@exe.dev>
+        Thu, 10 Dec 2026 08:45:58 -0800 (PST)
+From: Sergio Lopez <slp@redhat.com>
+Date: Thu, 10 Dec 2026 17:45:46 +0100
+Subject: [PATCH] fuse: honor per-write append state in FUSE_WRITE
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -106,32 +97,74 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-Id: <20261210-virtiofs-rwf-noappend-v1-1-6b182b2d8ea2@redhat.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MTQoDIQwG0KuEbz0BFfrnVUoXMiZtNiqxTAvD3
+ L3Qd4C3Y4qbTGTa4bLZtN6QKS6E9VXaU9gqMiGFdI4pBt7M39Z1sn+UWy9jSKscLprWetVTuVU
+ shOGi9v2/98dx/AA0X1dgZwAAAA==
+X-Change-ID: 20261210-virtiofs-rwf-noappend-07f2cd8f5a9d
+To: Miklos Szeredi <miklos@szeredi.hu>, Rich Felker <dalias@libc.org>, 
+ Christian Brauner <brauner@kernel.org>, Jann Horn <jannh@google.com>
+Cc: fuse-devel@lists.linux.dev, Sergio Lopez <slp@redhat.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1412; i=slp@redhat.com;
+ h=from:subject:message-id; bh=CR3iJE3eq9mMl5Ld6mVf31by9tD9tT39nOh+hPODDSM=;
+ b=owEBbQKS/ZANAwAKAfRpJ40vDAI1AcsmYgBrGtdDPM3qGMSVJ8H5ZBKpDjRZtTNeiTvSW8nFm
+ pj3NBe3l7yJAjMEAAEKAB0WIQS+1fz3US2GgJFC6KL0aSeNLwwCNQUCaxrXQwAKCRD0aSeNLwwC
+ NUU8EACWS4JrVIvkrN2SH8ppMCfO9PE42pZpibuxu+VGxEiz9Sghwi40DjUYmS3oeo9vj+hfkf7
+ dFz9HxbE5zkwjxpjsL10hytR+D5PuPJdEWfQgWG7i56B+WshiTPzPZRJjMZpjXyVUGy+RURZsb4
+ V9RdAxlHOt6jtPsfoO9g6AIR5Y+kR1SAE/u+Hh2xtjB0479b4Wx3Duq7M8y86AJSE7gir7e2tbj
+ ZsywH5qf144CJWagjMdET61S9UvVV9nmqCbcTeVjvybo5tD2Bp64sXo9tG6+L2Z1q6qlM/N0RU8
+ 0e0Qrp7UvhpUoPhpI1fdz/8NWzuE4zXO/Il6pZvBRPU3a4tkQMWBjOnY90zr+fkoMKlh5LCrZrV
+ 9AdMibFTHWxU1/5l1XH6Dask3nos94hI2cCx4Ve5unZWhEuKM7DhP0PXYQxS1D8TrycMd9URNtK
+ IbAWlfC5UYMg7xomrmhrQA0TdDckNb0ZmLV/NiA+/9p7HZq0+OxYfvHCP6GJ1YsjPcmN1ntnfm1
+ ScaRCriGzYGpM9Zw16f560/wSJiUnK7jlnZ3BOuqI933hWIqSy2sYk+Vejj48CLm8UZGXauNj4j
+ j1gIiy1FM7DrbH84UPWTlCOcGiZ1vBDpFECMVba39osy3Trk0OEHO2D65UP4PnJqtgvf3N3i/tB
+ ebXXOdinmnhBmKw==
+X-Developer-Key: i=slp@redhat.com; a=openpgp;
+ fpr=BED5FCF7512D86809142E8A2F469278D2F0C0235
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: w-B6ZOahZQUIBQ-yehiAeB-J-MZU-EheLpjnQTlBsk8_1796921159
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-I ran v2 on v7.4-rc6 in QEMU (TCG, 2 CPUs) on x86_64 (q35) and ARM32
-(ast2600-evb, Cortex-A7), with the same kernel config as for v1.
+RWF_NOAPPEND clears IOCB_APPEND so a write on an O_APPEND descriptor
+can use its requested offset. fuse_write_flags() instead copies O_APPEND
+from the file descriptor. This can cause a virtio-fs server to append
+the data even though the caller requested a positioned write.
 
-Passes out of 50 runs of write_extend_eof_test (v2 version) per kernel,
-"base" being v7.4-rc6 without the series:
+Derive O_APPEND in the write request from IOCB_APPEND. This also passes
+through RWF_APPEND on descriptors opened without O_APPEND.
 
-                                       x86_64          ARM32
-                                       base   v2       base   v2
-  extend_beside_writeback              0      50       0      50
-  extend_beside_writeback_multipage    50     50       50     50
-  each of the five older cases         50     50       50     50
+Fixes: 73fa7547c70b ("vfs: add RWF_NOAPPEND flag for pwritev2")
+Signed-off-by: Sergio Lopez <slp@redhat.com>
+---
+ fs/fuse/file.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-None of these 200 runs hung. On the v1 kernel (not in the table),
-extend_beside_writeback_multipage is terminated by the harness
-timeout on both architectures (one run each) while the other cases
-pass, so the new case does catch the v1 deadlock.
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index 993a1d2b3151..02a85d070a8e 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -1208,8 +1208,11 @@ static void fuse_write_args_fill(struct fuse_io_args *ia, struct fuse_file *ff,
+ 
+ static unsigned int fuse_write_flags(struct kiocb *iocb)
+ {
+-	unsigned int flags = iocb->ki_filp->f_flags;
++	unsigned int flags = iocb->ki_filp->f_flags & ~O_APPEND;
+ 
++	/* Servers use O_APPEND to decide whether to honor the write offset. */
++	if (iocb->ki_flags & IOCB_APPEND)
++		flags |= O_APPEND;
+ 	if (iocb_is_dsync(iocb))
+ 		flags |= O_DSYNC;
+ 	if (iocb->ki_flags & IOCB_SYNC)
 
-The big_writes reproducer from my v1 reply (two dirty pages, EOF in
-page 1, sync_file_range() against pwrite() past EOF) now runs 5 of 5
-runs of 15 s to the end on v2 on both architectures (about 10,400
-writes per run on x86_64, 4,600 on ARM32); v1 hung there.
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261210-virtiofs-rwf-noappend-07f2cd8f5a9d
 
-Tested-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com> # x86_64 and ARM32 QEMU
+Best regards,
+-- 
+Sergio Lopez <slp@redhat.com>
 
---
-This reply was prepared with the help of an AI coding assistant
-(Claude); I reviewed it.
