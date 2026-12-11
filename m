@@ -1,89 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797018149;
-	b=DwO1qD4qbEf1+OEhfEcA4sKKlqWiJ25Xat7O9h2gnYyhcZh1BWi3JFUKqyM4ImnoQrap
-	 yE8nQ9XFfvefmDNqb5sDZGajVXTdyomqvlXPF3Nb8uq6gPI94haEm5kYQV2RHcYZI9aBl
-	 5wj7+q7TQeXmlfTBw3VBdTcjh5wSdqQiD90a6O8n+pQTQHWQMp8D04jDAntsD5kU1hpwb
-	 9eWQLz1I0fawK3nf7tTHUZmJTvMvCFWo3iopjeDQbGguRfZWtErQNWUWmLdVPpJTS5hm1
-	 u5T6Ar5DwvUU7PgF0QVTI23U0KXjKDlvw5m6f0wKi8IRg3wEfeXM1/J0xNgz0Jymxgg==
+	t=1797018497;
+	b=CU6mhwBMi4DjxGU54nwdu8y/vxu3UtxeJjXC1vQiFtyUY4SIhRk8P4CU+AdvHldcOypq
+	 HAu+HdtsqQDxkx0j3cdrawvUAdXhehpuY2H+voSM/VOcli6oig5Y6Bkl1jX1UIegJMggy
+	 HMHKspKC6OgVmQ+m/HjjXWIOi43V7MMurJ9qDWGIBfMeo4VYY0HGUUl++RpqSFfzi8hfa
+	 JDtz+yNJf6TWOQzA8KB9lN0Qo5Kn95FAf02jQURIbwn9CEzPL4PF0dS0YJe55q9hyxJ/Y
+	 70cRqu0TkJPlkk/4/j5/3ihp5eKBeGhlcyP8klRXmloaLGhdtyt2YCBBfgKJRPuhV+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018149;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=cA4SJFhrxV/RrPuyXLjudqRdXEZxTb3Et1xMGpiForo=;
-	b=u7AL/a+BjnoigOS6flK0WF4hZOTuTHF4qp/jQW8tsR219vznUS4QKLH+E+5fZUp5w7cA
-	 EeBq+DEcLM3C9YdJFmuTc7QoUJTzubsdKmpWc5mzSm3/rAZQOvFrFbvhsA89vXlNYd9IZ
-	 9rZeYMcqe6fssbgd2USWrHPLe7jz3Chv7b0VnGEj8iIYYmMg+iXEurEzQjw7H197I7vlb
-	 k3Ymr0RzP2aYLO1AJx74zCR4xkjDN79T0aeBRLBFmvkjIP0kkZDEAvBxCONqURa2Ckgh9
-	 98L4sXwCnAW8bcSmiienLEfzf+4OKYwXGxCsWzKdysfrVe851u/4TRMXuZEvUFfo7rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018497;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rAFvjG292aeg2cuy65w786c9OUDwiituBGuCPanHb+E=;
+	b=hatJH+3V4y66KhtukxyZ6SYEkhOxxxi7RHB5e/+AMMA3OzDLP5GO9MRXYu5zwf6AJC3c
+	 Wmx9gIzoRaECoQYnSpUDSizfPKScQMbjRpmxW1fwzt9Yp4cth16IVLo/8yd2MIsJH35io
+	 9cHjBuogz9QjocbgfutQ0ZAbsi9P2PTKPy2gE4mmuevYAZhhBLoPfocii/xDJtm8omMA6
+	 aBjCWEzNGeabljsDqWqlVu4tXpvn5SsjbjWmK8dt1BkDvMJWa4T7BPmfp5y7jo18m9LOB
+	 IhVAVm88kq4WeP4gy08/vDH98XNklelbim+bLOsHVz496FEPH8RiuyS3zq1uJ30UmhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U7JYB4xV;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bsbernd.com;
+	spf=pass smtp.mailfrom=bsbernd.com;
+	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b="WljV/E0C";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Dm1X2EAb;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB552606A33C
-	for <fuse-devel@lists.linux.dev>; Fri, 11 Dec 2026 19:42:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB552606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B1E606A327
+	for <fuse-devel@lists.linux.dev>; Fri, 11 Dec 2026 19:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B1E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bsbernd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bsbernd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U7JYB4xV
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2ca6bc6eso6267505e9.0
-        for <fuse-devel@lists.linux.dev>; Fri, 11 Dec 2026 11:42:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797018147; x=1797622947; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cA4SJFhrxV/RrPuyXLjudqRdXEZxTb3Et1xMGpiForo=;
-        b=U7JYB4xVm41Vwj2228Gaxn+VNQZKCSgdYqggOunXGMfgsFm3oK0qv4jw5Pj85n5Nj6
-         2ieZPtCBqmMsuMn0x1TJOXEp+nZO2diOElGdMG4jeg4Tmsa4uM9uHp+iU4N6FYkkVoe4
-         6YAiOrirp0pJuo90LXzKezzAblQoYMCXkFOzPYIdKpHWfFTSOZBtgZn4f4sNtOk8xa80
-         iA6MKMB8lKZzU1Li6ygDJB0vt9IEdg+6Oiy+5z6HtdBT45Y7IXsG2mQLZRWADoAlfFt4
-         LGqIxtghxBmVnyPtb4V82MxE+MjLEgDfTqWy4On6VRX4JIGQbFhYqDNWFMz+aBrqtXpt
-         FTlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797018147; x=1797622947;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cA4SJFhrxV/RrPuyXLjudqRdXEZxTb3Et1xMGpiForo=;
-        b=1wYBgmjo2wZwdExc15/nT9irVwyNFnFsg4CmYn/u176fMlAD9uoRY72wfV0Qp9PVQC
-         qVTVnLYpoNKnxrq/n4dTSsrkT99vgn879hCSsexXVM/xNZ7g1zmFdpLKfTdggrGnmnhB
-         Trr8ZkX0OxvQfYL4jnSLgT6VSzgdp+iCdCVsNb0YF8mXBdvQ7y7t5mRNeY4nqoxWxL+o
-         HenpeYOLymBltfaKktxs3L7cq8ay/0mpOKjdXFs6ZcxVY4kMOqX5TKGNhYNwu7iOYKU0
-         igS8uvZdhRPBC6aMnnQG6KEw7H72jnG9FIBXBcu1wuxVIBNUXeO8aBcPjHHqRNzTIPbP
-         C7KA==
-X-Gm-Message-State: APuU4Z+WsJ7DKNK0rEkLNzziHSjWQFOPBYGjZnghDYkQLl60FQobgAqf
-	SczFeZR2wpZdBqPzPJB88S8V311bImgF6vaRiUCrZerU89JbdSVEQOttCgZ5HN5s5MRt3iRG
-X-Gm-Gg: AZFdTZcrpkqhe6sYwgFpqRhvGcsE1Tm33TXoOlXeeISG/6R3nNOvaywpsHxAF7x1iHZ
-	NIqTGjnd0yyu3eFx8u3EFmyUy8+lPjd/8OY9irIhxNEjOyxs4Xtj+ZFc/dWmhsCwsDzlHXaOaeL
-	aFxIhGaYFD8EM5AYRbRR00VvM5Pfj5G4H9NVwePUEiHOAZQYlBot9K1YDjG/DKDsk9N7fw9l+pJ
-	XJKI/CZfWMR3N80ze9aTIkmD8k3DA47kcpIqY+RKfpiX58EC/q/9S00FeD/vl4uSSfhiAW6AwqP
-	04EuHA3Vv2QRO0wlJZZTvK2Mwxv9823sq5Aj3i3UziVkIE7ab7PN0VK6IpposB+LjOF6XPVywO7
-	FCuODzLhjUWKMvUtY3bsNz/QTqVfnGG9xPYrsiX+GOLWOa1zm4QUwh226b4r6KfAyI4pqgAWyY7
-	BUBGXpwHtKVpjvl5tx90zJvFdv04evqhtmOkqFLFIMoGkrXx5O58Krp/O5Id9Ab8Qi/tap9PyZ6
-	5ViZXZyJ1PM70hckCmtHwnGzwWVEV+FsxAegl7aoJN7Z7CyBBl0cb4RzFUP7SaRRDjc84571w/b
-	aEbJqnm3zSKOPaBqHXptZ0eNZg2ScUaadLX4VVqQfBnu434ca6VMkgKG14i4nfVEph7/cDlnRfi
-	oWHytXptOLWTDPFSUd3BPmcvOVrKQdd6Ntkahf9sdk/r4ROfrmvnkZoomi8/+IxAjUtWzVEFRPp
-	AafNqh/W1myvCBu80xYtEAPZ8MJau+H3DVEFZFsLaMnqR0qcMM71dRK43rbJwHXcY+pg==
-X-Received: by 2002:a05:600c:a5a6:b0:4bb:643e:3b8a with SMTP id 5b1f17b1804b1-4bc31993405mr6880395e9.17.1797018147256;
-        Fri, 11 Dec 2026 11:42:27 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (adijon-651-1-102-98.w86-204.abo.wanadoo.fr. [86.204.145.98])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm7909878f8f.16.2026.12.11.11.42.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:42:26 -0800 (PST)
-From: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
-Date: Fri, 11 Dec 2026 20:40:09 +0100
-Subject: [RFC PATCH 3/3] Documentation: virtiofs: describe the connection
- inode watermark
+	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b=WljV/E0C;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Dm1X2EAb
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 29190EC2B15
+	for <fuse-devel@lists.linux.dev>; Fri, 11 Dec 2026 14:48:16 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 14:48:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bsbernd.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1797018496;
+	 x=1797104896; bh=rAFvjG292aeg2cuy65w786c9OUDwiituBGuCPanHb+E=; b=
+	WljV/E0CVNIo9P9wJ3LNnlanwHcQJQNYBjPAxWIz7zHXhzIFBKdsTwJ+m9fuPzAk
+	H1OLv/kxNMMs7fu6mVgs7zhDd2BOmk3NjzaS45wKnhK+keUNw+dk8Bz3FUqp8ZBL
+	ARxy3VcdnMDRtWt3tiXV9jeUbVBQ3VUImc+Jt67POth/QGIA0KiWXz4rLWEbIcev
+	Kbja/OViX3mKoEPY5Rs4VFSpuHtdWjpxXjPLqTslwAaR7Z/nxZWjAv1zl7Hub+T6
+	EGd6W/0jSzLruQNoP6pEbrjpzou7U8zAzXkNUTdHQ3+K1XVKCTFJpOfyRs3SQ/64
+	/0hrokrxvmd+ic43Iki3PA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797018496; x=
+	1797104896; bh=rAFvjG292aeg2cuy65w786c9OUDwiituBGuCPanHb+E=; b=D
+	m1X2EAb22sZcC1bkpzFGUU3yigrqdPwr2mZZABZqazAySlbK7j9Wx76C+cH8f8Fi
+	R3103TgTAAflM+3Mt7S/sFCUf9H86jIoR9hWHONmIMMgEssbhkQEVQYnwwj0/fOW
+	bRXu6B3RDxCSBFnH3DWeG/4n4VQSZcud+KCt9UJCv2zl69346c+vPA59dhuxBfOP
+	ni6Uv6Uzc35pVIol17wxoAUyY/Rr/rnvi9mMtXhV/B+l8dun/4Ev0SgUOdyLxE6f
+	qz6VQz74oYfmvD5EI/ISum6pdrt3r2cQdnS3YzkgOsInAGuYE08pgX3k5y6/wnem
+	rXrXwvb+PotA6fx0vBF+w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bsbernd.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797018496; d=bsbernd.com;
+	mf=PGJlcm5kQGJzYmVybmQuY29tPg==;
+	rt=PGZ1c2UtZGV2ZWxAbGlzdHMubGludXguZGV2Pg==;
+	s=fm2:rsa-sha256:i8KXeCvyc/wFIm4ujowBNvsQbkOtH5aSTqkmDxyWfcnmpMk
+	mOhz6gfoODROG1yD4vG5sMqbS6+cQ85bWPitaYe7jP3R6g1xWg8h5eLSHaoBewB9
+	93fNl2bAjCV1evaTNkBpDXSGuX+biGI3JLqkDGY1JKxfqbBzm/4RgKa/7GtZEonP
+	pf9TZifeMnL44+zI/FQMrJ/OcrVqZsvHsjND4+jweBAOgaAoYRn9Gd4K1dDyY+Cu
+	Hp+o2K93E3TmR8xXgVAmXA/F2/JvU3bRm4ES+6IC+D1rvb/MtUQOi3cppGU3ryLO
+	EuDHiSEC6BgLp/BvgNiQB9y03gHSLIiwyMJN4pg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:iea2u1nQmsE3NlWoJWZ3N+2Iigvw9vQjkl+7HqaJjXc=:9jRB2WJ2l9KdM+pZBzXt8v8SppHXOUDgK3/7DSgh9Kk=;
+X-ME-Sender: <xms:f1McazQb0jxD-9qOth41Zp8JHpWKu6_Lj_HDHerNn9EWcbiBLY0UCQ>
+    <xme:f1Mca-G8w7kzhmAd-Jd9ZaoyZS9ReehBcpdxiyPv_v7rxLeDK7ET94-HMfJUUG0uN
+    5GDfyf_h2VXqgK91sMgndZ7eWlFhZYCHcjpzUN7bu_a34DKn880pQ>
+X-ME-Received: <xmr:f1McawFh65d-9dMYGqZGf2lwG1G-C0BDBYqwsnq75utNja4aXz9Xs_tvt04on627aZIvZUZyI0j-6WXYvPJwm2tRQg7keMZAtXPITEYHbQyKcEhcTg>
+X-ME-Proxy-Cause: dmFkZTGGRi8MgjfhuBDOVLuPq2o01jjnvZCogcC3OOTEqqiptlGd1GrqB7qkfHcYhRW8Fw
+    qx+eWsf1l5t6D9dN1uO7hLtALAbqN8xyFZRztJMrqqnibDrnzubbud+E9lyQ0Nc/4PApce
+    54MR77kd8IVhj16Ik7fl514G/YUHmIy39lC0AQp0TI/1w1HvRDmq0LfVMre7nHDqn7UAn+
+    gLCcwa6CZDIIb7m35hoKIQxSH/WwesncpRWO219glZqjZ1N7gOmpBs9wrWqiC6NMWNAzYN
+    OxU4vvEgR50kPNqN6IUaCuBEsPURynT9d9Fqt5O6iatwXT9YU2dSyh+okGxnBIqhGo+4pl
+    V66dpdRHBmWzHGH9L5hrajX1b9hZ80jdkM73HiDm8Jq00Z98PF2R/jS/jJoCuosFoEajIH
+    GDM4WL0ztVYUNdNJKIHr+T5shujDvPVc/X3NeQKhl73EHy0xgGx+4cSplbeT91bFqC9Con
+    9I4lWe4CvinktpgmJCLdRuXG6SauW0/azy8WE4sAy3jVrDLWh7pSRDpOJwrLwtvKRCRDYs
+    CAmpPvZtuBv9r5tlfth+KSVclMkS6sd6nhA3NhXWNEgErU0kguA1gJO2nOCNkUr9N4GYBp
+    Cwx1meFFZIFO1IHPoTs1/c9e+VUTXdXa9Nm6drY7vS8qosSn/tE60/YQPbyA
+X-ME-Proxy: <xmx:f1Mca0RSewJrO_ZeylIbtsK5w8v5xp0BkTOYTQHE0JXjKMmXMLDsnA>
+    <xmx:f1Mca5KVI7e72L1nNLG7s00jWYcA4zX19_0LmN_2BJc76a_ahF566w>
+    <xmx:f1Mca3bf7W8WjF7Eb5-tluQQ9S12dPpqr0zT1qwhHkBeHtTrgDGssw>
+    <xmx:f1Mcaz8FGJ8fRRum3TlpeJq4ryh-LfveryFVQzK3WUmhdg_MVtkswA>
+    <xmx:gFMca-X86z7pAv5Hrd5-vfz0jkNmQJUi2U0b0xQ-VEiONb_chqz3MZYA>
+Feedback-ID: i5c2e48a5:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 14:48:14 -0500 (EST)
+Message-ID: <3441dcc3-3666-4d04-8434-29811fa548b7@bsbernd.com>
+Date: Fri, 11 Dec 2026 20:48:12 +0100
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -93,105 +119,50 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [GIT PULL] fuse fixes for 7.4-rc7
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner
+ <brauner@kernel.org>, fuse-devel <fuse-devel@lists.linux.dev>,
+ linux-kernel@vger.kernel.org, Horst Birthelmer <hbirthelmer@ddn.com>
+References: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
+ <CAHk-=wh3-ok2GkVPZOawGtRme_TTUcLC0tKni0j76=X9yr55cw@mail.gmail.com>
+ <5aa3ed39-b38b-4a8e-963b-993785364fd1@bsbernd.com>
+ <CAHk-=wiR6iY9xqtbMMH30YQ14mQx14qxL+SZ=rUUw-SUMYbJPg@mail.gmail.com>
+From: Bernd Schubert <bernd@bsbernd.com>
+Content-Language: fr, en-US, de-DE, ru-RU
+In-Reply-To: <CAHk-=wiR6iY9xqtbMMH30YQ14mQx14qxL+SZ=rUUw-SUMYbJPg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-inode-budget-send-v1-3-9558180a3c8e@gmail.com>
-References: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
-In-Reply-To: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
-To: Miklos Szeredi <miklos@szeredi.hu>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
- German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
- Stefan Hajnoczi <stefanha@redhat.com>, 
- =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, virtualization@lists.linux.dev, 
- linux-doc@vger.kernel.org, 
- Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>, 
- virtio-fs@lists.linux.dev
-X-Mailer: b4 0.16.0
 
-Document the two device attributes, the budget range, and how the
-first mount selects a value. Explain how subsequent mounts share the
-connection and how the live setting interacts with objects in use.
 
-Signed-off-by: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
----
- Documentation/ABI/testing/sysfs-fs-virtiofs | 22 ++++++++++++++++++++++
- Documentation/filesystems/virtiofs.rst      | 27 +++++++++++++++++++++++++++
- 2 files changed, 49 insertions(+)
 
-diff --git a/Documentation/ABI/testing/sysfs-fs-virtiofs b/Documentation/ABI/testing/sysfs-fs-virtiofs
-index 4839dbce997e..fbe51a2ed3bf 100644
---- a/Documentation/ABI/testing/sysfs-fs-virtiofs
-+++ b/Documentation/ABI/testing/sysfs-fs-virtiofs
-@@ -9,3 +9,25 @@ Date:		Feb 2024
- Contact:	virtio-fs@lists.linux.dev
- Description:
- 		Symlink to the virtio device that exports this filesystem.
-+
-+What:		/sys/fs/virtiofs/<n>/inodes
-+Date:		Dec 2026
-+Contact:	virtio-fs@lists.linux.dev
-+Description:
-+		[RO] Number of live guest inode objects on the mounted
-+		connection. Reads as 0 when the device is unmounted.
-+
-+What:		/sys/fs/virtiofs/<n>/inode_budget
-+Date:		Dec 2026
-+Contact:	virtio-fs@lists.linux.dev
-+Description:
-+		[RW] Soft reclaim watermark for the mounted connection, in
-+		guest inode objects. The range is 0 through 4294967295. Zero
-+		disables budget-triggered reclaim and is the default.
-+
-+		The first mount takes its inode_budget= option or the value of
-+		the inode_budget module parameter. A write updates the shared
-+		connection and queues reclaim if its inode count exceeds the
-+		new nonzero value. Inodes in use can keep the count above the
-+		watermark. Reads return 0 and writes fail with ENODEV when
-+		the device is unmounted. See Documentation/filesystems/virtiofs.rst.
-diff --git a/Documentation/filesystems/virtiofs.rst b/Documentation/filesystems/virtiofs.rst
-index fd4d2484e949..e0bb752d327b 100644
---- a/Documentation/filesystems/virtiofs.rst
-+++ b/Documentation/filesystems/virtiofs.rst
-@@ -53,6 +53,33 @@ are ignored. The atime behavior for virtiofs is the same as the
- underlying filesystem of the directory that has been exported
- on the host.
- 
-+Inode budget
-+~~~~~~~~~~~~
-+
-+A virtiofs server can retain host resources while the guest caches inodes.
-+The guest can start reclaim even when guest memory is plentiful by choosing
-+an inode watermark for the connection.
-+
-+The first mount can set the watermark with the ``inode_budget=<n>`` option.
-+Otherwise it takes the current value of the ``inode_budget`` module parameter.
-+Both accept unsigned 32-bit values. The default of zero disables this
-+reclaim policy. For example::
-+
-+  mount -t virtiofs -o inode_budget=20000 myfs /mnt
-+
-+Allocation above a nonzero watermark schedules asynchronous reclaim of
-+unused cache objects. A pass aims for one eighth below the watermark and
-+backs off when the count stays high. Inodes in use remain live. A later
-+lookup of a reclaimed inode can require another request to the server.
-+
-+Mounts that share a connection share this policy. A subsequent mount can
-+omit the option or specify the connection's current value. An explicit
-+conflicting value is rejected on a repeated mount or remount. To change
-+the mounted connection, write
-+the new value to ``/sys/fs/virtiofs/<n>/inode_budget``. The adjacent
-+``inodes`` file reports the guest inode count with the policy enabled or
-+disabled. The device's own resource use can be measured on the host.
-+
- Internals
- =========
- Since the virtio-fs device uses the FUSE protocol for file system requests, the
+On 12/11/26 20:08, Linus Torvalds wrote:
+> On Fri, 11 Dec 2026 at 10:12, Bernd Schubert <bernd@bsbernd.com> wrote:
+>>
+>> And yes, I should not have increased the limit to PATH_MAX, but
+>> something like 3K.
+>>
+>> The proposed 1024 limit is too small for DDNs use case.
+> 
+> What's the actual limit for that broken use-case? I can't tell from
+> that code, and I don't understand why anybody thought it was ok to
+> begin with when user space programs literally use NAME_MAX and may
+> simply not work for larger names anyway?
 
--- 
-2.48.1
+As I said, I had especially tested with memfs_ll in libfuse and didn't
+find any application that would not have worked.
+As far as I remember the S3 name has 1024 as limit, but these might be
+special characters those are escaped by the translation layer, to max 3
+* 1024. I hope my memory is right. Horst might add more details
 
+> 
+> (And "not work" may actually be "will SIGSEGV or worse", but whatever
+> - we can't fix everybody who used reasonable defaults)
+
+We can easily test with memfs_ll - I didn't see a SIGSEV anywhere and I
+should actually add a test for large file names - going to do that tomorrow.
+
+
+Thanks,
+Bernd
