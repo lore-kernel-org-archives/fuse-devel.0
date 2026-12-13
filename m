@@ -1,66 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.108.82.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.146.106.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797165346;
-	b=iIFN64QtiHdOH6GCqTcDe8d/KeUYYOHZdu+NTYs4ARTk3oEEKjCbx9Z+ajxJ+pp/iKQb
-	 /cT/uRBK3fBVYmILG3Q3/yjWIC6ZDnN5/3ECwT9Ec4rm1o5nfRIkvkrvLWtgAOr75+JVp
-	 CbaZ2+BWZz114LDPL5CmEJ9Gd+AjtXQzp/rwUdv7sjIuqYuvd2I5xbD5U/cjI+2BTAnA6
-	 FZ4iSZNbF92IoKEJAGG2pQv6nR8ohnVmkOUVVmVA2c5rgOFzVre7U56v54gZkRiKUkTE1
-	 CrnklK4vWVZbP5A1Lg4gQtZ4DHJ9A7GckYdFBMQrt/OvgaXaYGtL/ivnLknHQIPGRYQ==
+	t=1797193725;
+	b=fOcPbY6W7B1pVJsW8tpbHUiOXS4cLcN7+a4e9bwRMcvqbA1T1F/ZWW1CK2HwZvo5m0co
+	 KGzzn/4Zw92WQGTwKX4qeSrTDGSfWUmp8YgQFXPPHCrWeItdDnaihs1UsieARyOuL11Am
+	 Z3GsGBO41POkqMXYJ2yOGk6ZsrojImINFajMn+TiEG8TgPuLke/O6SzcSzrja3y9laio7
+	 tQ25heDZZYyzYwlL2RDCp/WUlJhfhSb+WlwUo7pEz6IdS6gwMVJAkYYsfeT3kAB/tgdyV
+	 0wAmfgrguH7F2O/hheSXVwIcjbbL6ZyiqwkGBJfCNhfzTLDM8ig7lfKPycgFrFR4VjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797165346;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID;
-	bh=U3k1yxlbA6h9azfNbcYz1NI/IhkWds5ktTB/CYPBtk4=;
-	b=yxoex2gajK9zqmkFGDAd3BytTztwuiJTYHYD8VJZVYNyCK6CwHFfK0/5M6QnUUVhHq/V
-	 ka+oqvOhf0KLnvuccbE4ZYk6zL94K4k5pzOMKUD4OM9gT+UGjU2RaAXtZ4HQyPhDt8cMI
-	 eSt1qJPBB3b9xeIpUrXkXyKUihhQ9u334G1nEt8jaoMYjZskMmKh5Z3m0pbv6HOwzz5SV
-	 d4GBdqmz3pXBZ0y1SheLE6rxK737QgJTFKRHYN5PCZrw39qsGu1QwSLqsNG3DoKI6/Ekx
-	 WijAjVErVa0niKgsmC3DdERSw0D5NlpOD7ZWxfvhRn7UAj4i1OGZ8jFM5sR44Sa9snQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193725;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6edVxYEA0EnST27klhFpV+VjB8QjRQnaLXGUZselFas=;
+	b=RY/jTMorgSVJXC8Sg3gSMJKCijfc58ExeDsyWqpgkplOoIEiBsL4fVe/Vii/3DSODdDA
+	 Do1wDDswMJQc3dAwTOqGKHMmxYbKuWbgSeoqXrgXBfgdYr8T2hVhvWcPe6dazN+olnL7j
+	 JH2EPdBFV9pNiSN9FzllI+GG2nC/aMPax51Bz9sz11peoJP6A5P0uvHiTVidlEZFB9WuX
+	 iPbsNfYBb1qIi8nB+DBrO64x48CJqefFfjFjNVCBjasQTiNMY3Rz1R8Pdy1dzSYth+Gy+
+	 GcbEyg7difu4KKXw9S8XKjndVLKcMWv3vIMKVV8rPGtc6UBvIzz1DA/GlZ6JAORrqXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=massivetech.ru;
-	spf=pass smtp.mailfrom=massivetech.ru;
-	dkim=pass header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=ZfV2E4J5;
-	arc=none smtp.remote-ip=89.108.82.222
-Received: from mail.shopvds.ru (mail.shopvds.ru [89.108.82.222])
+	dmarc=pass header.from=birthelmer.de;
+	spf=pass smtp.mailfrom=birthelmer.de;
+	arc=none smtp.remote-ip=62.146.106.33
+Received: from smtp02-ext3.udag.de (smtp02-ext3.udag.de [62.146.106.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF4F606A31D;
-	Sun, 13 Dec 2026 12:35:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DF4F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=massivetech.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=massivetech.ru
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=ZfV2E4J5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=massivetech.ru; s=dkim; h=Message-ID:Date:References:In-Reply-To:Subject:Cc
-	:To:From:Sender:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=U3k1yxlbA6h9azfNbcYz1NI/IhkWds5ktTB/CYPBtk4=; b=ZfV2E4J5ZhyI2MjBQjCzIzOjp1
-	mArsEo5SX9R7KikY7Y3LOm7Wp77/LX0i+f5D/ZKmCSuB72U78rTbxjh47ZCrb9/HbS5LKGtUZhkTw
-	HFg8JNgDykwXkPLXhMeCK8t4rsLfLa7RXMZ1sYBSW3yLRwuYZaCH3jApfSzPj07Pv/bWZzRVX1EBf
-	//GPHfuLvI2PLUkOGROiBQRPP1NYr+MJuQjCpYHp3kAzGIvJmNI99yovBSocPQk5FRU2FxpQvny3H
-	FQQrKoKZpglkPluiHP23idqgqEPApaMxeqa7tBaRjQ2bWvnjMEl4ft+W3K0hzip2iRK6vpqsHYseQ
-	kzpvYR7Q==;
-Received: from root by panel.shopvds.ru with local (Exim 4.97)
-	(envelope-from <info@massivetech.ru>)
-	id 1xcinc-00000003SiW-0tcR;
-	Sun, 13 Dec 2026 15:35:32 +0300
-From: Konstantin Adzer <info@massivetech.ru>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>,
- Viacheslav Dubeyko <slava@dubeyko.com>, Miklos Szeredi <miklos@szeredi.hu>,
- linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev
-Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
-In-Reply-To: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
-References: <cover.1796132090.git.info@massivetech.ru>
- <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
- <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
- <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
-Date: Sun, 13 Dec 2026 15:35:32 +0300
-Message-ID: <179716533220.825374.11582933258246136728@massivetech.ru>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4CD606A31D
+	for <fuse-devel@lists.linux.dev>; Sun, 13 Dec 2026 20:28:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D4CD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=birthelmer.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birthelmer.de
+Received: from localhost (014-123-021-089.ip-addr.inexio.net [89.21.123.14])
+	by smtp02-ext3.udag.de (Postfix) with ESMTPA id 252A2E018B;
+	Sun, 13 Dec 2026 21:28:35 +0100 (CET)
+Authentication-Results: smtp02-ext3.udag.de;
+	auth=pass smtp.auth=birthelmercom-0001 smtp.mailfrom=horst@birthelmer.de
+Date: Sun, 13 Dec 2026 21:28:34 +0100
+From: Horst Birthelmer <horst@birthelmer.de>
+To: Qu Wenruo <quwenruo.btrfs@gmx.com>
+Cc: fuse-devel@lists.linux.dev
+Subject: Re: Is it possible to support multiple trees in FUSE server?
+Message-ID: <ax7-gqjV64JBabJc@fedora.fritz.box>
+References: <0d2a3647-9686-4c04-bb88-bd2ce047d810@gmx.com>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -69,27 +49,47 @@ List-Subscribe: <mailto:fuse-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0d2a3647-9686-4c04-bb88-bd2ce047d810@gmx.com>
 
-On Thu, Dec 10, 2026 at 09:52:27AM +0100, Christian Brauner wrote:
-> On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
-> > Thanks for the patch! How did you generate it?
+On Sun, Dec 13, 2026 at 07:26:59AM +1030, Qu Wenruo wrote:
+> Hi,
+> 
+> I had an old project, where a read-only btrfs FUSE server is implemented:
+> 
+> https://github.com/adam900710/btrfs-fuse
+> 
+> One of the limitation here is, the FUSE server has no way to change the
+> st_dev reported from the FUSE fs.
+> 
+> This means for a multi-tree fs like btrfs/bcachefs, we can not directly
+> report the inode number to user space, or different inodes with the same
+> inode number inside different subvolumes will conflict, and user space will
+> treat them as the same inode, since their (st_dev, st_ino) are the same.
+> 
+> I'm wondering if there is any plan to support /dev/fuse mounts with multiple
+> trees?
 
-With Claude Code, the cover letter says a bit more about that.
+I have done some experimenting in the past but didn't have time to polish
+and publish the patches.
+I have experimented with different st_dev and with multiple connections
+to the same FUSE server. The second doesn't need any kernel changes only
+a FUSE server that properly initializes multiple conenctions to the 
+different 'trees' (if that is what you mean by multiple trees, basically
+multiple mount points serverd by the same FUSE server)
 
-> That is an insane Cc/To list...
+> 
+> If not then I guess I have to implement an internal mapping to distinguish
+> those inodes with the same inode number but in different subvolumes.
 
-Sorry about that. v2 will only go to fsdevel, fuse-devel and the people
-in this thread.
+This was my starting point, too, but for me that got way out of hand
+in the user space part.
+I was trying to support automatic mounts of backup snapshots in the 
+file system.
 
-> Let's just convert everyone in one go. We don't get many new iget users.
-> A new caller that still checks for NULL is easy enough to catch in -next.
+I probably need some time to dig up those patches and rebase to a current
+kernel version.
 
-OK, I'll post v2 on top of 7.5-rc1 and look for new callers again right
-before that.
-
-hfs_iget() is already converted in the hfs tree (e124d2564bdb), so patch 2
-goes away. The crash syzbot reported comes from f40abd54ccdf in the fuse
-tree, which adds a NULL check after fuse_iget() in fuse_get_root_inode().
-v2 converts that one too.
-
-Konstantin
+Horst
