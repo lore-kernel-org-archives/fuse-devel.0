@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797135253;
-	b=Jqr15q+ofgT48sKDingF7v4ktoaM3LVTCjOaHD3rWcve1lk7A8pg6xI4PdJwM8UvMygB
-	 4QI1FPMmyrZ5JayYbr2GeD/RmgHAVAj7HpxfbIem6DzIYK/b7PfZpwwfWM7KJl1KStGiT
-	 MTqRWqjj8I0es7ml/hCZeBUzXGB0tfLXFTUSEFE3UhXESWniyC3brOfTj4H7CegRcVfir
-	 1szrJCH+qs9Z49AiROysUS6cDu0Dik3aFxDqqo8Gixx1n3hD0J61WRGNiD+0mUbEKbI9s
-	 fp00kGGraVhk4sdJnQm2VeoN7XSZhIQV+hbKdG5Au3zx0RSvkaDWaGDoS3i4mJxmHDQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135253;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4iUKdfVpMMbKc8C6Fa4QLu0MmQ+Ltq63IZVvmLBJjuQ=;
-	b=IOynpnLiU7ZhRj5+8bWvjID/+ctyL8UAO8x5JalHEsBQQ00anhObQRNwOkQh1krqcdXN
-	 RHlQcWzafQ1PGkGXQWpAueCz2/h+KcoKC6YS8/50o9rrVdA7h846y+MUBF5hGVXCT+Tbr
-	 yAFNpGzewdy1o0M3GZiz+4HTra8BlvYgkyB9WmEmovyLhU6H4p1SJzhWbDMeA/BC16p+f
-	 85qkBTxgeyZs7MV85ijMrDXpsuaDSU1vHYFPk4yycfAWT/LXY/CiHeJmdnhGdKRSrFSuL
-	 j1+2Q8vsTbhBD+tOPgFgTOVvUjrFq92e0PTkICJEU8C3F/FOhKJZuWcl7wdRWU/3i6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3LxI8v+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0858C606A31D
-	for <fuse-devel@lists.linux.dev>; Sun, 13 Dec 2026 04:14:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3LxI8v+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797135252;
-	b=uQuN0IwBPXNjQ7nwlAuQYjxIXM5toY5R1nNKSgIsTs/1pXm3Qt0ExXDz2GGQmaFxf08a
-	 FxfKJ1Y0naYRd0iX/mOggRKbrgKAMBFJX5VzKfW7org4YsaELcINZKgdjIW+TUMpRLsWg
-	 0kQ8x/BcEJv63mVVLKYFXkuhW1AJWubYXDcgCbOyMWaVIQh5lQBCCEAcg2Exngyhiv6OY
-	 Syg1yQ6exomWivI1OY8GWbgKPn2beH4x7ek3hVTFE5f8OYogKW+Y5Sl4yL25zBuNWiDxO
-	 tWeIHVKF5rOJvVHeVEI/zsfhA2QlY7WpG48pgn8g1t/EKKe/rxag9NtXhRQreZTVRPQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797135252;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4iUKdfVpMMbKc8C6Fa4QLu0MmQ+Ltq63IZVvmLBJjuQ=;
-	b=LVyXTa2QGVW6iKklMiCTqOEHxD+d0DSfTkMwuRRdlv+s1WKqORot3I6rxU90jFwlvJ3E
-	 II2PDh8RSMMAlIrRR62TPZmg6+1K42IoT/w9EvqCMAhoOR5SIdKn4VvtRg9R2YaqB4PlD
-	 L6c1lWu8+MrFjsUJi0ET413OksN8nzPMB4MRbnWBBI7BQ+8jHlekKrIzrZ475AWpbrvox
-	 R62tW+GO22c0poosMk6+fRXO1HdTDkRaRuNiQc78STvycYWJS1b4evJT1up5ZtoxZrHiE
-	 uJcrJRJYkMaWPF2IVlOFVjC/pur7a/0is+FM5FJycDQ3pMgyPY6flqh17w6ltbOH1gw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797143362;
+	b=Z58VMb3Wb8+Bkwt7/mME1qtzfj0Sq199ppQz+BITODbtSeSiRJndJXZvXjd7/t9aa0bn
+	 oiBES3GcBAha8DuCTCfXwgJGZkDMG6Be8njbWRzuJKRMb4jUkOjHW809DZAG4Bn0ZkuGY
+	 62+VIr63602WO4iyB1a1oaT/VvE/aVi+R4ak2X/tBdA7x29F2qpC5H8Kavq1YkfJ5Jf9K
+	 +56m2z+m0xAuT4YkwHig1/8ota7T5C/+zwFWUpXvY82QzeMp+KRFkU08tGOfFum3cUVhf
+	 TKLRy74rsgN3jrcDTp4GFwJjvhzl/Kgd1Ha5lB6JbE0iPm+uZ79ZlD9qm+tyCW8SyVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797143362;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
+	b=YGafkkpb7MHPdb9Xu9qKR4yU8w3KmAt4bxJTIsGyioeHH/gdNShJ67sdaUdqoYyw4UTc
+	 Q/Gl7mxUZWuxEPvoTrsNVpql/2ToAkCGBqmU03rGQ7Lj48hpddQTXN5ln1FHwqprsNrX1
+	 626fert2tieatPNHXkH38DmAZthHdZJEzcVG2t638f3OJk+zm6thJSsnwM5mNwSabBQ6K
+	 U+Sc0/HUV1hMyD9hPESFX8RyC2zv7vJeDhqpi5M9Errz+6WcKxZG0cDhbj2zkZ16omcYI
+	 x9RCVAbK479wV9gIttD9V2STgL8dtx1/HSCpc1FleFSfcSbrqYdscngAYj2rxCnduXQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UtwcT+Qh;
+	arc=none smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B99C1F00936;
-	Sun, 13 Dec 2026 04:14:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797135252;
-	bh=4iUKdfVpMMbKc8C6Fa4QLu0MmQ+Ltq63IZVvmLBJjuQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=D3LxI8v+9jTP+5tR/XNr3Sj54rFi16v4MtbkpAEaizO/i0b48hMsNvHf/A1rfvfUX
-	 oep7DjDhlHiahXTtFAhworXbhqz7yBkHVzNlPkOLe59DiLkxOr5oxBsBxtU8U4xOU1
-	 cwUHeDh7gJhin1wCPrPqjcBTZ+tXV7KTKZll385i8QrQhL8nnhP5I8DlejnFhtnPEr
-	 9YYDNlVSCr4cM0luieON8X7jmW6t23DqmjDjEAzVLDD0AvRzZR5q12FpfklngRe4Ek
-	 FBm2wbBGGPpFvRsr2r3N/7/4tG9UnGKkDgBrBJ8K//fNbBHIRylM9WS1Mxfcyq2T19
-	 nx9/JD9CDJI4Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5ED8D531E7;
-	Sun, 13 Dec 2026 04:14:11 +0000 (UTC)
-From: Ambrose Feinstein via B4 Relay <devnull+ambrose.feinstein.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 20:13:55 -0800
-Subject: [PATCH] fuse: flush cached times without the caller's credentials
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190AA606A330
+	for <fuse-devel@lists.linux.dev>; Sun, 13 Dec 2026 06:29:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 190AA606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UtwcT+Qh
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-71c590bc244so661659eaf.3
+        for <fuse-devel@lists.linux.dev>; Sat, 12 Dec 2026 22:29:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797143361; x=1797748161; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
+        b=UtwcT+QhNFhPCOtjDFiXzeYGz6QB0lVEb5XmemvWhR02uqoPmlkkORs6y37R2NvG4m
+         PpRkXpq2PbD9eSsl5uLRkNZ/WqlQOkkYUz/4Telid53LB79h+fr1RCQR5doWUV15RRP5
+         3REMfaUrjJ61bkN5ZxYE6cbL6hURK+ZcqrHJjW/rfAizCrXDx5NnNdq/TehKahk7CQ3W
+         H/o4v1BnyXtrvGlufCXFiDMTtTUqllqejk1IuKu8zHENf/cbEYSy7ZBqh0HS+Up8boiV
+         Npp1Fcb6mIIN67DgalVd/Kg90QjZI8xLVq4u00y0YOcQXywzj0mdHwXcLba06jI0yn2m
+         EdsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797143361; x=1797748161;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
+        b=pQDH8mGDRUGoN8ECor+JV19WhBdPB6+Gt4eB5HzSID2BAC5iwov1BfC4XAd2CcizR7
+         oA1JbVK/HDfBLxE54t8gBLOMR3YZcBt+u7sVr3XiDCO5tej76AU4eRPP+H6Ksb+lFnvr
+         BS3Wu/QfBL+KjfNAUWNkUuD1umyX1LwFsd6XpV8IJr4GNS0z25V5c8yvLXndcUl5ggjt
+         iUmtLe77zz824TydznDCVi0knYHtoPJYFAH++z+PADptlOydSwK7sk2XrLOJ/YJvwMDt
+         kFKHhM7zeZ6SeaS145DJb2DM4+1F50EPkkHocv2x1wdTpKHJDt9sQ4ga1ujYv+PJjiXg
+         AFog==
+X-Forwarded-Encrypted: i=1; AL+hErEAr4GGJ4xoSzOFOhDGbfzB23QKIJsUdwmTn3xl8to16pURBBMIf+RvHXoFenS87izLH3fD3yHjckLB@lists.linux.dev
+X-Gm-Message-State: APuU4Z8lLWb5MApNkU5i7AG9B/+amyfSj5wtrPgpvrIFGYddruB83yES
+	thQdlHDOm8zM1SZaQdeCZm1xokv+Ss3UOtCStzI1S+95C9vsUeqrPPYM
+X-Gm-Gg: AZFdTZcRv2aO9cpb6CcLOx/N7i3acuiMutiBGJJ/Wqrg4YbzSFvfyv0fIidihGlzi2Y
+	oxjM95jDytO54Oktl/oReZIbQAVsDRYKRCo9RJjLj7y5AmS0BQ4TCyWagPg/kgYKV6j8VtSz3st
+	+d3Y45gh65bVj1H0tMmhegXT8hPTetLhbbeqCgIAs/I4TWd1DJKIsFUqtKMSKE+FCzA9ZHpZSfp
+	JyE+p5blibuQy65d/wtSgWe9MUP45Vnk25aCGrnwkshGHOCGOOoqe0LcZeAh/CL5efVD0E4HGmE
+	ezUyuPKdeOC6tDbUDrcJ2gf92joET7mFq37xjTKhZvlPL/a9LfMzwpHus1vxuxFlJldhGtua3Lk
+	gWIPDTjqyxgiqWxb87Mttnl2Mv3xsBeb8tNHSaCjSun8KFTt4S8ek9ivuaZGs9Zu/V37a6rM9mU
+	iFYbJ4n5RZ7FjyW6JVIMD975pAFjO7s9NHZp4PdL5ezBISnJgv/Xc3I3+8B76jMjS4Cd0UzlM/n
+	owWaS/RCEkM+w2g1u4M895ox40LjF3YwbqorrGYHq/I1JhxcQsjVzp5kP2PI/tTQ8Yo9wvSRnCO
+	tULkMty2AXreH8eVFn2YOuBz7W0+swdSeOKHtRrf6zXKG2aUEQUJaFlDlfLslpyMGF9PyTwMt3N
+	9a2dxWKbrV1K/owS65cwze0egrXqipzQrFS6x7URkGHKny8bt/hOnVaz4vTKKF+Eh1WwAEnO3fm
+	8s+YpsVdNTi1dD
+X-Received: by 2002:a05:6820:4def:b0:71b:416d:eb26 with SMTP id 006d021491bc7-71c6236241amr2868902eaf.24.1797143360934;
+        Sat, 12 Dec 2026 22:29:20 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5daa0a88sm3943337eaf.3.2026.12.12.22.29.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:29:20 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: German Maglione <gmaglione@redhat.com>,
+	Vivek Goyal <vgoyal@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Miklos Szeredi <miklos@szeredi.hu>
+Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] virtiofs: flush the done works again after resetting the device
+Date: Sun, 13 Dec 2026 06:29:02 +0000
+Message-ID: <20261213062917.1520799-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -82,97 +103,70 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-fuse-flush-times-nocreds-v1-1-c9f9a6a05efb@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQ6CQAxA0auQrm1CK4HEqxgXOrRQgoOZMsaEc
- HdGXb7F/xu4JBOHS7VBkre5LbGAThWE8R4HQeuLgWtuiYlRswvqnH3E1Z7iGJeQpHfsqOm01TM
- pE5T8lUTt81tfb397fkwS1u8P9v0Azf4zZHwAAAA=
-X-Change-ID: 20261212-fuse-flush-times-nocreds-7147f6f31f21
-To: Miklos Szeredi <miklos@szeredi.hu>
-Cc: fuse-devel@lists.linux.dev, 
- Ambrose Feinstein <ambrose.feinstein@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797135251; l=2902;
- i=ambrose.feinstein@gmail.com; s=linux; h=from:subject:message-id;
- bh=tK0EtVUY19qNKw0BQnKkrmR6WRaFhvIQIoLB+qR28Ts=;
- b=K9A/RcgBQcAXYmzCPn+Z4pR+JeEWH975ygiOT/hFdKF8xtGmWBcWkDzW/Rjq/skSGw4bbkh71
- UWzsAyno3T4DrAwl/OlCETCV0U8VIVb9X4vZrnpqNov7OSjDkK4BBv0
-X-Developer-Key: i=ambrose.feinstein@gmail.com; a=ed25519;
- pk=cGW5iyUo80W7KwA4nTE6cdQVUh8Kyevyix21D+Puk8o=
-X-Endpoint-Received: by B4 Relay for ambrose.feinstein@gmail.com/linux with
- auth_id=1859
-X-Original-From: Ambrose Feinstein <ambrose.feinstein@gmail.com>
-Reply-To: ambrose.feinstein@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ambrose Feinstein <ambrose.feinstein@gmail.com>
+virtio_fs_remove() flushes each queue's done_work while draining, and
+only then resets the device.  A broken or malicious device can interrupt
+in between, so done_work is queued again and can run after the
+virtqueues, and with nothing mounted fs itself, have been freed.
 
-With the writeback cache, fuse_flush_times() sends the kernel's cached
-times with the credentials of whichever task writes the inode back,
-often a kworker: the flusher, or fuse_vma_close() after mmput_async().
-For a server outside the initial user namespace, the kworker's
-credentials don't map, so since commit c9582eb0ff7d ("fuse: Fail all
-requests with invalid uids or gids") the request fails with -EOVERFLOW.
-The inode is clean by then, so the times are never sent, and once the
-inode is evicted the file's mtime becomes that of the last WRITE.
+Flush the done works again after virtio_reset_device(), before the
+virtqueues are deleted.
 
-From fuse_vma_close() the failure is also recorded with
-mapping_set_error(), even though no data was lost, so the next syncfs(),
-fsync() or close() of the file fails.  This is how the issue was
-discovered: a build tool writing outputs via mmap() failed intermittently
-within a fuse sandbox.
-
-Send the times with nocreds, as writeback already sends WRITEs.
-
-Fixes: c9582eb0ff7d ("fuse: Fail all requests with invalid uids or gids")
-Signed-off-by: Ambrose Feinstein <ambrose.feinstein@gmail.com>
+Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
-The script below demonstrates a lost mtime update, using libfuse's
-example/passthrough_ll as the server.  It creates a file, waits
-briefly, writes, sleeps again, and calls sync(), which will flush
-the inode from a kworker.  It prints the file's mtime as seen through
-the fuse mount, then the backing file's mtime, and the requests the
-server received.
+An LLM helped me write and run this reproduction test.
 
-Without the fix, there is no SETATTR, and the backing file's mtime
-is about two seconds later.  With it, a SETATTR follows the WRITE,
-and the mtimes match.
+Tested on 09a36f3815fa (v7.4-rc6) with KASAN, in a QEMU/KVM guest with
+vhost-user-fs-pci. Test-only parts: a fake vhost-user backend that answers
+every kick with a used entry for a buffer it never got; a hook that kicks
+the hiprio queue just before virtio_reset_device() and waits until the
+callback has queued done_work; and an RT task on the CPU that takes the
+interrupt, so the kworker runs only after the remove is done. Unbinding
+the device (nothing mounted) without this patch (3/3):
 
-    #!/bin/sh
-    # Usage: repro.sh PASSTHROUGH_LL
-    # PASSTHROUGH_LL should be a build of libfuse's example/passthrough_ll.
-    d=$(mktemp -d)
-    mkdir "$d/src" "$d/mnt"
-    unshare -Urm sh -c '
-    "$1" -d -s -o source="$2/src",writeback "$2/mnt" 2>&1 | grep -o "opcode: [A-Z]*" &
-    until mountpoint -q "$2/mnt"; do sleep 0.1; done
-    # One process, so that no close flushes the times before sync() does.
-    python3 -c "import os, sys, time; fd = os.open(sys.argv[1], os.O_WRONLY|os.O_CREAT); time.sleep(0.1); os.write(fd, bytes(1)); time.sleep(2); os.sync()" "$2/mnt/f"
-    stat -c "%y %n" "$2/mnt/f" "$2/src/f"
-    umount "$2/mnt"
-    wait
-    ' sh "$1" "$d"
+  BUG: KASAN: slab-use-after-free in __queue_work+0x12e8/0x1580
+  Freed by task 1:
+   kfree+0x129/0x3c0
+   virtio_fs_ktype_release+0x74/0xa0
+   kobject_put+0x101/0x1e0
+   virtio_fs_remove+0x395/0x5c0
+  Last potentially related work creation:
+   queue_work_on+0x6e/0x80
+   vring_interrupt+0x204/0x560
 
-Tested on fuse/for-next in an arm64 VM, with and without the fix.
----
- fs/fuse/dir.c | 1 +
- 1 file changed, 1 insertion(+)
+followed by more reports from virtio_fs_hiprio_done_work. With it, the
+work runs before the virtqueues are deleted and nothing is reported (3/3).
+I did not test the mounted case.
 
-diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
-index 1caf4e6b2f8e..fe73af10c697 100644
---- a/fs/fuse/dir.c
-+++ b/fs/fuse/dir.c
-@@ -2148,6 +2148,7 @@ int fuse_flush_times(struct inode *inode, struct fuse_file *ff)
- 		inarg.fh = ff->fh;
- 	}
- 	fuse_setattr_fill(fm->fc, &args, inode, &inarg, &outarg);
-+	args.nocreds = true;
+ fs/fuse/virtio_fs.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
+index 6ddb2f181a16..e28aa6defb7c 100644
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -1242,6 +1242,7 @@ static void virtio_fs_stop_all_queues(struct virtio_fs *fs)
+ static void virtio_fs_remove(struct virtio_device *vdev)
+ {
+ 	struct virtio_fs *fs = vdev->priv;
++	int i;
  
- 	return fuse_simple_request(fm, &args);
- }
+ 	mutex_lock(&virtio_fs_mutex);
+ 	/* This device is going away. No one should get new reference */
+@@ -1253,6 +1254,9 @@ static void virtio_fs_remove(struct virtio_device *vdev)
+ 	virtio_fs_stop_all_queues(fs);
+ 	virtio_fs_drain_all_queues_locked(fs);
+ 	virtio_reset_device(vdev);
++	/* Callbacks before the reset may have queued done_work again */
++	for (i = 0; i < fs->nvqs; i++)
++		flush_work(&fs->vqs[i].done_work);
+ 	virtio_fs_cleanup_vqs(vdev);
+ 
+ 	vdev->priv = NULL;
 
----
-base-commit: a316cba8eb36442d3a7a9d077cae2ff0d23d5942
-change-id: 20261212-fuse-flush-times-nocreds-7147f6f31f21
-
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+-- 
+2.56.1
 
