@@ -1,100 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797302187;
-	b=WZft6nJZbwDEluP69HXsCZK9KC0qloxVKBdH7TkyHT0LVbTa48TSPKA4ByUJjS2nOh0O
-	 TNMiRMRCT/vzaZ5Cuo44mzTNYzFxGnSYvaQ8FIYgTk3vKv5E5WRm2g0+hODu0Ki8Iefss
-	 3jW3GGgQ4p26H3a2FOjzXrHu8VpjHyAAQ/wLhDf3Bz2CXyBD+Px68cIOBSYNBydWa5ICl
-	 F0RE6z+aBy23ULA0eIUUrtUUMU741MCxj2oPxjE039Mp69rCn/iVksDlnVYMZwyUDkHrR
-	 vl6z2C6Jzfw5OYBxDn3Syknl4mz7cZISgOlVT2QVWj3F/+cM0PqQXIXWLNCVC+xqp2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302187;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZfLM3Y+j1wRqP0cHFDgLJ2oVCVIi+yPmFeY4+JH1MkI=;
-	b=x71QHDFedRzlrHgDXs5EIldvZxHSzB/VOI+n5gNZYbKnV1jXQDwPN66T0bs24l2Jh9X9
-	 fiHCmUkS4g3EFMTXMiYQSXnyTbCIwQt6q5e3ACgrkrS1b1nbV35+aKIgpRXpRJ/VpSPrW
-	 gwQkhS9eXVf7GYrphb+tLMhY64mbuyqUhB9IZDY9+chah5+jmZbYD60vHJhnnVj0v0F5h
-	 PjCVf6AaoOkFKpMEdglcGz2z2oQdn6p9peFxDqZMG2FV50KZ8oPRYPl6s8OBiq8JvDL2c
-	 bBzQ8yv8j/i8tJRCJOWvX5KgNQGCRfM0vO3h47djnPDvoaQz5PyaBtY/gDgdR4EymrA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dlatZrbw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.82
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797314858;
+	b=PXB5qb05/CwN8IUcx0/lG34p38ozUW7bVGWIGsUCl2pzNjfwHUFRcQtpn8lZ8HRaq1CG
+	 Jt9RqZhDesKLccX/pfTdQq2N3gRv7opTJq4ZppuxPQtfVUj8LPnL7hE/uXDCvPUtZGnyK
+	 kfSdqq5JlG7W+Ur8Kl69sFFMI6l7EXJGrArGDS2g7mCR1fSHwmbee7HTPc3io/kavWMqm
+	 otT8KOVh8LhWlQKlmBQ5wnTjWAxMyBa1o6LFom8aLQwZBUS7GQcC3VwzWX2CD2AG+pfWZ
+	 AexVp8uxiR9nrC8wmgoywJSh28jzfTS/QFRH2LrjFtIPWm1NxaeRcX6vbbU1E5idUDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314858;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:Received:Message-ID:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=tPjloBAZwfUw811qhA7yv7jxwARpGCx1PPd121Dne4s=;
+	b=yPkNKbKTTedpCFJcweSOTWRFLOf8Y6jmVshfWCMt14c/2y7ioSxL201s4BDQ04VkOPnz
+	 +NPNX3plhtATwzVTLYZ/72Mc0F3G+Ut1dBRiF8crHUAe2rtYYG3CAGMa+KJ5zl6bOakVL
+	 JyZ7wFaPPDJRM0SzZItrrA2QAdLgGXYOq/05pQBPsqsdmFI621hC/VmOz41S4Di5YGdo0
+	 vZ2C7lSVoQeOnxZpxKWFEliJLAhOwNuHW6KScf3eGPY25sk8usIky+41ubT1xraj4GfJW
+	 trV3EEYXe63DDP0NOyx1aenvDyQCTfZ90cywKFYXfACKDdC/fONU1ZEi0lS7OpyLA/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=devguards.com;
+	spf=pass smtp.mailfrom=cf-bounce.devguards.com;
+	dkim=pass header.d=devguards.com header.i=@devguards.com header.a=rsa-sha256 header.s=cf-bounce header.b=NNm7KnkD;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=FIA9ddux;
+	arc=none smtp.remote-ip=104.30.16.82
+Received: from bg-ic.cloudflare-smtp.net (bg-ic.cloudflare-smtp.net [104.30.16.82])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362BA606A31D
-	for <fuse-devel@lists.linux.dev>; Tue, 15 Dec 2026 02:36:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 362BA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 919D8606A68C
+	for <fuse-devel@lists.linux.dev>; Tue, 15 Dec 2026 06:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 919D8606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devguards.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.devguards.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dlatZrbw
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-49412eb1474so107575f8f.3
-        for <fuse-devel@lists.linux.dev>; Mon, 14 Dec 2026 18:36:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797302185; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lJEBqJvxC/V2puK1VJRjneXQZJotpInJoWses+sxDi5Q3+J4INxd3lcu7+j36WqykN
-         ROFkq/fdCWL/79TBIcQZRzxbFQ3XzRp9IoU468LRL/j/M9N6K7EbGS/2+MD9N6ZSzxxn
-         1Xp5mxBmo4DCvpk9hrGjbbE+5I3+WwA+9vBAcrk0soCZniGK8XO0c/WJVVvhlbTjvD02
-         u7d+kmswPep1UxQK5lBRScLRFeLTIXlElZmXRep8/goB1vQ517Fx4+lidTHXEEsXG7gf
-         lHKGzXt36bQEYA7uUCPQ4kQdM1y5UkNVGL34fzDarBhrMUGK0261pnirL56ngJActj0l
-         eA1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ZfLM3Y+j1wRqP0cHFDgLJ2oVCVIi+yPmFeY4+JH1MkI=;
-        fh=F/q//EqAUqITfa47QPDurxC+6LPGYvXrryd9BPLNezU=;
-        b=hHCTzYWc4CTYAOruJkSDu0rg+w4Yb3jXt1tnKzBMKMec4MZA4D31z+Pd4hUV9cAJOu
-         jIn+og32hu6hPT4Ywa1IYg85vI8JvKcr016Sf1iZs8D5IOOg90DF6MPnPb8AFjE9fnQl
-         m6HHbP+rOw+fyMr1jVNCcXxnyMOMGmWVEI/0ggBp4qQgReiYfwoljy2d6MbB8GcdY+vL
-         7hRJtlnSAlBm9bYeDqLL+vXvSnwHxARNOQcYJLP3BmaB/mkWpCID8v72dAe7fMJkp5+t
-         0NSpmKwf7fSQ8XkNc2jivjRaK2+DpL58jaFDefyDhRtU4SL9ODaDp8m2YlIIFAc732Wi
-         VC7g==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797302185; x=1797906985; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZfLM3Y+j1wRqP0cHFDgLJ2oVCVIi+yPmFeY4+JH1MkI=;
-        b=dlatZrbwhvEr/YZxfkxaY1ZLpO2d6x2EJFKjPq8kK3jjM4oEsTgQWhlfxj7fu/OR3m
-         rLVR0QdKbKjT9s2F6TX5+hk8AQu0rd34eeQVdM4IDssScslEc2N+wchhFOKCR6C3YaHD
-         +bvnmoenzVAx+5hlutGcBHRAIXPsaHRLkQIZKjs/PptpTCKsKPk1OYvzyiKkQeV9hio7
-         UMe8ssk6PMpaAUZiE5nfA5fOMv66jWZBhbR80S43fCCOngU/5uVq2152CLEEj+Rqr10f
-         g2uYRNNLA3n+qeJKQGXw+0oTo1feSkVkgrIVBWlXOLxYqjAf6VCwp8jBP4vFyCsOgRic
-         RKwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797302185; x=1797906985;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZfLM3Y+j1wRqP0cHFDgLJ2oVCVIi+yPmFeY4+JH1MkI=;
-        b=I0rTrU54ReGEYKcarvF7GVUJA8o8YR11LheH0xKOqoplv85Kiz5ERvCfDluW7zoPj3
-         d9Sw810h3362GuCd2J3XcSiU5FPbTJQeMvE6da66DntYNxpL9yfCnUHuHWnAJRzFgNyH
-         hMw2RYMSSxEBDXaXb/LDNA9TKYXqmhAj2+jSwrEMq724mdKb+Kht49pdf6pU568Lw4v4
-         sugSrnyb1b0YOZLlfysAYwhGso0kHePz32xdirPTT8yZx5FnVrDWswTnVDEiHGfi8w9B
-         Vwn29as7OMjQIELR2NLFnhwkdDxwwTOMLzIij+MEt4kqw4L3qh39vtiEk588XkLuKg/r
-         hsEw==
-X-Gm-Message-State: AB4q+uFy+Yo0h5OYCtz201Y740OIX+V5Csbg4+IhVKGcJEXLIJTPGxci
-	UFL390CKG3iEmhuWBxFvVfbSAx2fzuVXOyA5/ksIxq7fCov69czyX3Dblrl9oD8GFXG1mhLFgEc
-	ZKnlZMZBEqcqocskSeQ4qaPUvmSo5MwY=
-X-Gm-Gg: AZFdTZcENCBCMZdGmimYjpGzOqrytKIe7whrQbHMLCCnbwejwPBt7MjknLnHq8gBzKY
-	yG/u/r17GHdVmjhNrgsWdiwHrgJ8IVNLa51nAjjrohfM3WzBwAzIWgBsp4deMesNINAVCrY6E0s
-	QIgByaEeT9sJ/mZoQnalvhgzDU0e8aqJcKi3gwW0IgcsXILrR3DdNQGvUHcivlPPe3aXLEQJfQa
-	QVwc0f8fTNvuOR8G4kBqEYukzWC+2LU7OImuc/pe0vjletowC3vKahP1b6pmiS5EWu17bQd5VbK
-	4kFLozmlK0212vEBhOjj0w4e+2A7Aoo+fRbQL19BYAHkr6EU8Ha7TNpE7DGHQu2QIeY5Eqtvi9k
-	ydMUD7SKJOyV+DQdEGTESz/ZCxxQqoEuAEuiOAyPwvDbrmvKSNXLjjSdIBygOeAVFcJ825K3AFn
-	w/QVnWX0kZjABwtlGK9Xk=
-X-Received: by 2002:a05:6000:178a:b0:4bc:9b4e:62a0 with SMTP id
- ffacd0b85a97d-4e9240c7e5bmr980911f8f.32.1797302185619; Mon, 14 Dec 2026
- 18:36:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=devguards.com header.i=@devguards.com header.a=rsa-sha256 header.s=cf-bounce header.b=NNm7KnkD;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=FIA9ddux
+DKIM2-Signature: i=1; m=1; t=1797314856; d=devguards.com; mf=PGIxYXVrY2s2
+	dmFpd2NrdGRqemxpaXRyM2NlNHZ3dmpteGRzM3Vwc2pteHNzZXZ3M2t6d3FAY2YtYm91bmNl
+	LmRldmd1YXJkcy5jb20+; rt=PGZ1c2UtZGV2ZWxAbGlzdHMubGludXguZGV2Pg==; s=
+	cf-bounce:rsa-sha256:JlKMI0DLUaby43urtP3Q0eUoR4/fFyoNjvroqL20/iv7qPyv9x5H
+	M4MRjx8t+MKg2Ymniq9HbPP6LFcn5r137W2pCr/lH5bnjluCnotDFC7S7Oe+tktVtvZWp037
+	XR3XixFEZfcdBtoqsedaZ1v2I+RxORSXcetqpqFF2j815tQyEzrOk52MtyVB2OsfhSSaNYIw
+	Ccm9ctUzFuqTcAseu482deW/Fbsl5EeiWG8Do581YLSUnXh4IjEWrQiRoGN4CQ+SKtciz5Fo
+	tYATvUFyZh9+itfYjfzw3oguzZvt/tyP3urd5I8VE99FsWlCf6HHoZhtVQXV4RYlj4TAvRKy
+	QA==;
+Message-Instance: m=1; h=sha256:e6nLH3mXvi6/XZ/V97jLf9BMt0/fGVsUbWxkXl0q
+	zD0=:ft/PcEV+UK/Ur20iExT0QMGOInZyidG8x++B23adwXQ=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=devguards.com; c=relaxed/relaxed;
+	h=Cc:To:Subject:Date:From:Feedback-ID:from:reply-to:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797314856; x=1797919656; bh=
+	tPjloBAZwfUw811qhA7yv7jxwARpGCx1PPd121Dne4s=; b=NNm7KnkDX7B95IGY93EYvS2Y15k
+	5PThlnZt2D4fPv3GLK7TibDnzIQX9GvgeMAPZ07wDUmYrePFXnqmSIfo2imU+ANGisfrnK1YggT
+	F7yejJ7WFaUQoFGDvTAQJ+8qLJNv5Is+8K+kd3349VoVKtn3ddwfK+HHtYWuzNV9V4otpS48tjr
+	VbLyDQF607Wiy4IJnLJz8EVYbfxkLjZZc3gBW+1qeqPtZ4Y1t1ri8ZLg+jJc6D47q6AeHW2bUKt
+	0xAXmJ+IbHh1fWT2iD1drM22a58qEXs82EoAG5y1iBf/rXpxtX+tHJBMzDavwfBp6mkXr9MpgZp
+	YERKxe9tOCWShow==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=Cc:To:Subject:Date:From:Feedback-ID:from:reply-to:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797314856; x=1797919656; bh=
+	tPjloBAZwfUw811qhA7yv7jxwARpGCx1PPd121Dne4s=; b=FIA9dduxicF8eiqf0tk1mLtntpl
+	A+vL3tbUKBYWNG6X2JpPQq3TYkmUhTYKswnJyOkAIDbyAxRRZOK7ecnaIVl9wwImtV142vR805P
+	EiNwqjMQwgCKs2o598yXeRHNc0OXUgVQ9jf2o1STqyu7PONHolF7VO4Unomp7n/ClkJAPwxkoDD
+	n0sIpiLWpZZKVQR1HPGCAsLRzp86ixMQxPtzcnUc9TEXjeV+HHdnqQb8Q8uiGlVRigKCCaCBiLD
+	NhBLLAgiHwvoNLiqSZtzkaJQMYFs65W+FFYPc5DKDb/fhaltMnCoWLA/4Kl/aabWyjbODpcZv6D
+	dxQVJhCPglkdbpw==;
+Feedback-ID: devguards.com:5:5:Cloudflare
+Received: from authenticated-submission.invalid
+        by mx.cloudflare.net (Cloudflare Email Submission) with ESMTPSA id m08E4kjDeRTt; Tue, 15 Dec 2026 06:07:23 +0000
+Message-ID: <Eq05cu9EzQ3dZTBObjuspshYMltxDEZU6M9Q@devguards.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_V=C4=83n_Cao_Nguy=C3=AAn?= <nguyen@devguards.com>
+Date: Tue, 15 Dec 2026 13:07:11 +0700
+Subject: [PATCH] fuse: drop stale page cache refilled during a
+ write-through write
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -104,82 +86,190 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com> <20261208-fuse-fixes-for-7-5-v1-8-eb4f38af7c76@bsbernd.com>
-In-Reply-To: <20261208-fuse-fixes-for-7-5-v1-8-eb4f38af7c76@bsbernd.com>
-From: Joanne Koong <joannelkoong@gmail.com>
-Date: Mon, 14 Dec 2026 18:36:13 -0800
-X-Gm-Features: Aa3M54qL1t8mgcEwh0ZgAJj7xxSF5yNsFD_pw7MnWBoTXfvMU15nWVJNahnM22w
-Message-ID: <CAJnrk1bKOMCeJDUHTi=uFuXBt9VxO_GHqWuC-3LR=UDve92pew@mail.gmail.com>
-Subject: Re: [PATCH 8/9] fuse: {io-uring} End zero-copy requests on buffer release
-To: bernd@bsbernd.com
-Cc: fuse-devel@lists.linux.dev, Miklos Szeredi <miklos@szeredi.hu>, 
-	Bernd Schubert <bschubert@ddn.com>, Luis Henriques <luis@igalia.com>, Shuah Khan <shuah@kernel.org>, 
-	Christian Brauner <brauner@kernel.org>, Miklos Szeredi <mszeredi@redhat.com>, 
-	Pavel Begunkov <asml.silence@gmail.com>, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAA/ZIGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0NT3bTS4lTd8hLd4pLEnFRdC0OLFAtjw6TURKMkJaCegqLUtMwKsHn
+ RsRB+cWlSVmpyCcgQpdpaAPURXkVxAAAA
+X-Change-ID: 20261215-fuse-wt-stale-818d831bea2b
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Joanne Koong <joannelkoong@gmail.com>, 
+ Bernd Schubert <bernd@bsbernd.com>, Brian Foster <bfoster@redhat.com>, 
+ "guangming.zhao" <giveme.gulu@gmail.com>, stable@vger.kernel.org, 
+ =?utf-8?q?Nguy=E1=BB=85n_V=C4=83n_Cao_Nguy=C3=AAn?= <nguyen@devguards.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797314844; l=7303;
+ i=nguyen@devguards.com; s=devguards; h=from:subject:message-id;
+ bh=ft/PcEV+UK/Ur20iExT0QMGOInZyidG8x++B23adwXQ=;
+ b=XS6zJk/KWjcCnYAPfJGcSAPMcbJTKrcLhqpkYyLQ2VqofIDC5RDTH8NBpXlkTuROU0ObPcTip
+ dqUIbUp+2DrBTgib9XziTo7bnkAkpjZHnBRxaikl+MILtXkab/ar5Vc
+X-Developer-Key: i=nguyen@devguards.com; a=ed25519;
+ pk=y5Fkhea3liJ/OQ6F8DLh+Sbuelkfn5xtJBzBE1yfkEQ=
 
-On Mon, Dec 7, 2026 at 4:26=E2=80=AFPM Bernd Schubert via B4 Relay
-<devnull+bernd.bsbernd.com@kernel.org> wrote:
->
-> From: Bernd Schubert <bernd@bsbernd.com>
->
-> Prevent a silent data corruption when the fuse server accesses a
-> zero-copy buffer after the application's read()/write() call has
-> returned to the application.
->
-> A zero-copy FUSE_READ or FUSE_WRITE registers the application's pages
-> as a fixed buffer in the fuse server's io_uring. The fuse server fills
-> them with READ_FIXED from its backing store, or stores them with
-> WRITE_FIXED. With direct IO the pages are the application's buffer,
-> else page cache pages.
->
-> - connection abort while reads/writes are in flight
-> - read() returns -ECONNABORTED to the application. The application
->   handles the error, but does not abort and puts other data into
->   these buffers.
-> - Fuse abort does not stop the fuse server or its io_uring immediately.
->   {READ,WRITE}_FIXED still accesses the registered buffer, either
->   overwriting the new data or storing it in the backing store. No
->   error is reported.
->
-> Solution is to add an io-uring ref counter into struct fuse_req, that
-> has a reference for the ring-entry and the io-uring buffer.
->
-> The selftest zero_copy_release checks that read() does not return
-> while the fuse server still holds the registered pages.
->
-> Signed-off-by: Bernd Schubert <bernd@bsbernd.com>
+In write-through mode fuse_fill_write_pages() unlocks every uptodate
+folio before fuse_send_write_pages() sends the WRITE (commit 4f06dd92b5d0
+("fuse: fix write deadlock")).  If the folio is invalidated in that
+window, by an open answered without FOPEN_KEEP_CACHE or by an
+auto_inval_data mtime change, invalidate_inode_pages2() removes it even
+though the writer holds a reference.  A concurrent read then fetches the
+old data from the server, which does not have the WRITE yet, and caches
+it as uptodate.  It stays cached after write() returns, so later reads,
+through read() or a mapping, return data older than a completed write.
 
-Should cc stable be added here?
+Once the WRITE has completed, invalidate its range again if any of its
+folios left the page cache meanwhile, as generic_file_direct_write() and
+fuse_direct_write_iter() do for read-ahead that raced with a write.  The
+common path costs one comparison per folio, and readers never wait for
+writers.
 
-> ---
->  fs/fuse/dev_uring.c                                | 25 ++++++++++++++--
->  fs/fuse/fuse_dev_i.h                               |  6 ++++
->  .../selftests/filesystems/fuse/fuse_uring_test.c   | 34 ++++++++++++++++=
-++++++
+Written and tested with Claude Opus 5.5 (Anthropic).
 
-Should the selftest be split into a separate patch?
+Reported-by: guangming.zhao <giveme.gulu@gmail.com>
+Closes: https://lore.kernel.org/all/20251009110623.3115511-1-giveme.gulu@gmail.com/
+Fixes: 4f06dd92b5d0 ("fuse: fix write deadlock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nguyễn Văn Cao Nguyên <nguyen@devguards.com>
+---
+This fixes the race of the October 2025 thread [1], which was discussed
+but not fixed: v7.4-rc7, fuse.git for-next and linux-next still have it.
 
->  3 files changed, 63 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/fuse/fuse_dev_i.h b/fs/fuse/fuse_dev_i.h
-> index a8eba46a3e51..256e9ea50d90 100644
-> --- a/fs/fuse/fuse_dev_i.h
-> +++ b/fs/fuse/fuse_dev_i.h
-> @@ -81,6 +81,12 @@ struct fuse_req {
->         /** @count: refcount */
->         refcount_t count;
->
-> +       /**
-> +        * @uring_end_cnt: fuse-io-uring holders that must drop it before=
- the
-> +        * request ends
-> +        */
-> +       refcount_t uring_end_cnt;
-> +
+Why not the approaches from the thread:
 
-What about storing the refcount in "struct fuse_zero_copy_bvs" instead?
+- Keeping the folios locked until the reply (the original patch): the
+  deadlock commit 4f06dd92b5d0 fixed, as Joanne pointed out.
 
-Thanks,
-Joanne
+- FUSE_I_MTIME_UNSTABLE, or a GETATTR reply flag saying whether to
+  invalidate (Miklos, 10 and 13 Oct): both remove the auto_inval_data
+  trigger only.  An open without FOPEN_KEEP_CACHE drops the folio in the
+  same window and is the default of libfuse's passthrough_ll: with
+  auto_inval_data off, opens alone give tens of thousands of stale reads
+  in 30 s (case D below).  The reply flag also needs read/write
+  exclusion, as noted in the thread, and is a protocol change every
+  server has to adopt, so it cannot go to stable.  Not invalidating on
+  our own mtime changes is still worth doing for performance, as a
+  separate change.
+
+- Marking the folios writeback across the request (Miklos's test patch
+  of 14/15 Oct): it fixes the race too, but every invalidation of the
+  file then waits for the WRITE in flight.  In single 30 s runs of the
+  reproducer, its readers of case A did 29% fewer read() calls and 90%
+  fewer reads of the mapping than with this patch, and its openers of
+  case B 32% fewer opens (B's readers did 34% more reads); under fio
+  below it completed 6 to 11% fewer writes in each of five interleaved
+  rounds.  It also sets writeback state on folios that were never dirty,
+  which needs inode_attach_wb() and the writeback-may-deadlock-on-reclaim
+  flag on every fuse mapping.
+
+- Tracking the ranges of writes in flight and holding READs that overlap
+  them (the reporter, 10 Oct): the read/write exclusion above, with a
+  new structure to maintain.
+
+Testing
+
+Reproducer: a C program (writer, pread() readers, a reader of a shared
+mapping, threads that open and close the file) against libfuse 3.18.3's
+unmodified example/passthrough (A: attr_timeout=0, auto_inval_data) and
+example/passthrough_ll (B: default cache mode, opens without
+FOPEN_KEEP_CACHE; C: -o writeback, the control; D: as B with one line in
+lo_init() turning auto_inval_data off, so opens are the only trigger).
+A read is stale when it returns data older than a write that returned
+before the read started.  arm64 VM, 8 vCPUs, one 30 s run per case;
+0.6 to 136 million reads of each kind per case.
+
+Stale read() / stale reads of the mapping:
+
+  case                   v7.4-rc7      +patch  +writeback marking
+  A passthrough          288 / 12496   0 / 0   0 / 0
+  B passthrough_ll       596 / 1354    0 / 0   0 / 0
+  C passthrough_ll -o wb 0 / 0         0 / 0   0 / 0
+  D B w/o auto_inval    65387 / 21446 0 / 0   (not run)
+
+  case                   v6.12.122      +patch
+  A passthrough          2486 / 53465   0 / 0
+  B passthrough_ll       206417 / 90392 0 / 0
+  C passthrough_ll -o wb 0 / 0          0 / 0
+  D B w/o auto_inval    158498 / 59789 0 / 0
+
+The patched v7.4-rc7 also ran A and B for 120 s each: no stale read in
+11.0 million read() calls and 8.5 million reads of the mapping.
+
+fstests: a new generic test (sent separately to fstests@) runs the same
+program; it fails on v7.4-rc7 and v6.12.122 and passes with the patch.
+The quick group on FSTYP=fuse with passthrough_ll gives the same results
+with and without the patch: 22 failures of 652 on v7.4-rc7, 21 on
+v6.12.122.
+
+Cost (fio, passthrough_ll, one job doing 4 KiB random writes and four
+doing 4 KiB random reads of one 64 MiB file, 20 s, 5 interleaved runs,
+medians):
+
+  v7.4-rc7             write IOPS  read IOPS  write p50  read p50
+  stock                21086       35425      41 us      86 us
+  +patch               21626       36347      42 us      87 us
+  +writeback marking   19865       36900      46 us      84 us
+
+The patch costs nothing measurable here (run-to-run spread up to 15%).
+
+Not tested: x86 (arm64 only), lockdep, writeback_cache beyond the
+control (case C), virtiofs, DAX.
+
+Not covered: a refilled folio that a shared writable mapping dirtied
+before the new invalidation is laundered to the server, old bytes
+included, before it is dropped, and a launder failure or -EBUSY is
+ignored, as after a direct write.
+
+Found while testing a FUSE daemon against a simulated fs/fuse.  The
+reproducer and the fstests test:
+https://github.com/nvcnvn/rock-solid/tree/main/spikes/fuse-notify-thread/upstream
+
+[1] https://lore.kernel.org/all/20251009110623.3115511-1-giveme.gulu@gmail.com/
+---
+ fs/fuse/file.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index c64b2a8b5..95b6bb8f4 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -1272,6 +1272,7 @@ static ssize_t fuse_send_write_pages(struct fuse_io_args *ia,
+ 	struct file *file = iocb->ki_filp;
+ 	struct fuse_file *ff = file->private_data;
+ 	struct fuse_mount *fm = ff->fm;
++	bool dropped = false;
+ 	unsigned int i;
+ 	int err;
+ 
+@@ -1290,11 +1291,23 @@ static ssize_t fuse_send_write_pages(struct fuse_io_args *ia,
+ 	for (i = 0; i < ap->num_folios; i++) {
+ 		struct folio *folio = ap->folios[i];
+ 
++		if (READ_ONCE(folio->mapping) != inode->i_mapping)
++			dropped = true;
+ 		if (ia->write.folio_locked && (i == ap->num_folios - 1))
+ 			folio_unlock(folio);
+ 		folio_put(folio);
+ 	}
+ 
++	/*
++	 * fuse_fill_write_pages() left the uptodate folios unlocked.  If one
++	 * was invalidated before the server had the new data, a read may have
++	 * cached the old data in its place: invalidate the range again, as
++	 * after a direct write.
++	 */
++	if (dropped)
++		invalidate_inode_pages2_range(inode->i_mapping, pos >> PAGE_SHIFT,
++					      (pos + count - 1) >> PAGE_SHIFT);
++
+ 	return err;
+ }
+ 
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261215-fuse-wt-stale-818d831bea2b
+
+Best regards,
+--  
+Nguyễn Văn Cao Nguyên <nguyen@devguards.com>
+
