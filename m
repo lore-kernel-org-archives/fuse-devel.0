@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797274591;
-	b=iS853sjrTDJUkNLnEDy/WmpwfcCuiPTL4CSv2OVtEr2rgyOjHmIR/0EuR13WaGkvvIS0
-	 fwe6JXtjywQetoJnpURi8PBKjRrlC2TYfmbD4AqjwPw70MtGes3kPbi7wEpcMvQNQTSAZ
-	 UdmXshnKphp2YjCjNxNGBDykeWBCvbHRBftWnyzZuKClwWS3pziQGuWa3gZK3pt0pVObD
-	 BiojgSZovL7rYdGuH9K3OTareUXg7bfvtLc002/lSAcWrQe47ttZQoi3Oj3cVSY3+X1T7
-	 7KvdAvnxKmuO1gEcTobIgFXw+os6rtab94PQqMxX4MdpBsnS+/7sZzbLO1XVfamUJsA==
+	t=1797296391;
+	b=Cz9K6CQ9PXEIENAwDHRwpqxxOoDSdcIF9MHFZLyIJgluFkzsDqweZfImSIDd1Aiq/maN
+	 wGAikU+fJ3aY76lI5vw7Okpw1asGPsgx3lSK7qE5umEqwblVz99cM40aeqVUV1Gded8Nm
+	 DEya5m5jBOu/lAP0bW3ZfBqhoKn7vbdjcBEI5rulXTZmNfpx3P/GSx8OxczmnpKBrdcam
+	 TBlBMP8RbW8BQypVT8xc+/gL2z6GQgzadSewESOko4t2dN0jkOVhOHQCD3xefSoeWi8vD
+	 AhQGfMPZL7+3Y6Xqyw1NsJwv1DN6iRg+8pNaRWlYGvXbmEWmHTBs/GPD4k0uAGPwPAA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296391;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=AWcunZgChqP/+SyckaAS0t1T5WnSWxhgXTzdrtmh8dY=;
-	b=zWFc7GWGMIY+/L3Y5EnTQHT75dswWDxWkMebxDFeYUapClGl4oflVXU69cNEICPlcbgM
-	 sLpeHIIa8R2tADpm0emeD9d3lWtPBXNraaOf4BcE41IaVrC/Ba4aeuMFJeIDmoCw1ZT+k
-	 JSBLWIXCvBfuUDPhpV78IQ7SMKp1TVqY766HI6GZfvKUb9yAShc6eSp6VA4gfXZAkRSQx
-	 w0ulxDE7xNSM4tvPtOJt/uAl/VyQazFPo0v0H1mx03UBB7AYBE6TzybaTpHUABs74r2dP
-	 sr3s409J/YNnjb9ilNEqGl1SWes7fHljRw4ll7PBK4UkjDo1tzoE9r0KzPWFBTF1wAw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EGxAAH7vQgoHxqr6dak8fGtGCVoA+7w5M/y4ODT4pvs=;
+	b=Es2IoSkBncHiH5x3eqjd9brBiiHvEM6/o07zNfu//OwtjpYjW0y/Wpx76/Xwq+dLtHue
+	 fPx1DWEuu06bvwoWyATQcL2X2IcAcmGBDfr0zVCNAYNH8TNBu8ZIxoiIFhtMbWlK9qhVH
+	 0+ZiDaBuYjmUHr1CExAZl2wd/nOPpNdkxvQIPRaa/e1Y/NpzfyvUZidVBKRm7ZR5zzSeh
+	 CCE3ux5BsCX8NM3ziQhC6tYXFGyDubpfM2VnZMI1CnBmyulh/kc2gLIqiF8QSg3EEkof4
+	 5WBZuxRHCndfF/cE4op0qwXwDL3xxNuIiBBXSFSnGtUKwRj1FSPZ5pTVxBCQY+v5TVw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bf3ruCfa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XP1y0ZEJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583CD606A689
-	for <fuse-devel@lists.linux.dev>; Mon, 14 Dec 2026 18:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 583CD606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C46606A31F
+	for <fuse-devel@lists.linux.dev>; Tue, 15 Dec 2026 00:59:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C46606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bf3ruCfa
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b2f7573eafso3119177b3.2
-        for <fuse-devel@lists.linux.dev>; Mon, 14 Dec 2026 10:56:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797274589; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XP1y0ZEJ
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so1889865e9.2
+        for <fuse-devel@lists.linux.dev>; Mon, 14 Dec 2026 16:59:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797296388; cv=none;
         d=google.com; s=arc-20260327;
-        b=HB2rAJKBRgC9e+x+l5KYEzls7LvJzkzT9L1lOIJxFI1l//w+9TZj8pr/RD4FLFjX4h
-         cs8wbe8eQ1Cr6I8/cyK5jdWeedCAiIQTt2z9HwLl3RTKW6Ndl1iij2LdN7emlDUgdDv7
-         MY5GCMq6yzliP7IKjIfoiwQnt+3K7DyHcsjC4aTwr+8bl0ER5i5R7dMYWl0/UYKsOIjH
-         lms+CQRAgRkhScY8JvqOUlZI9xdw5cbI3W3CbOLNeOPvtly7DI7nHVDb5gdFsIoHGbEt
-         60Hq9WmsH1rAawVFeBEdzJpVmvP5NSA2Zl1X65vYpyChtiiH1u0DS+hQJZTytx1BOz8G
-         ht8Q==
+        b=NvInMb182cfekbyTSEjMU7EOsQl2lxRMTMBAGmaRbKBnIJ8DqlNnzX6fxBqZwdm2DH
+         s5yc9Yx9uO6puRyJBmkhSgTwuJIk1DdrtbtGvfSEd/gJolYtVBmeEER8epr0zHhjqCG4
+         MKz9JLn0mNo8kLAiBO2JIDs9Gvqvnhzn2P5WD5DBQuy4tdERsFoFl8RIrFfHOMpn2q5L
+         6DMFOb89xbajNwpnp3yrhLuf7gHaQtfPFzHwSxiJgq19WSFWYPBuSUds6tpT3qFoWbou
+         YH9UPCQ1i0d5fDeaQr37R716Qi5hjWh6L2cxfcJVbn6defm/GVePLfrHimCNuhCLnTSK
+         A6xQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=AWcunZgChqP/+SyckaAS0t1T5WnSWxhgXTzdrtmh8dY=;
-        fh=bnN8nVMJGsNfMUglwBK0KA6kzZxRc/v9tPIKxqNyX7A=;
-        b=NWfK0lMQ4VldMANHOKX79jkMbeLaYoTLfEboSV4EvbF9nocapnVvUTJMBatAmNWaVP
-         mLmP7jLOF0V8CGA57RM4cA21h9VWlYdXw339pCB09g7zdP5wRIRYwVrgmCLw2Wn+b8wl
-         n3r+N46Er+o5rnQ97lTWNrnb6D8WvciFpTqkGy+tr98vZrts+r0/yZdhL+WoQr1LI0T+
-         ST0zkP7alAGSFIi9xUmNbQpV79uWmyVJ8XnqLb4heeCi5Uxn6rhcjlUfLIGWcA3bIv5v
-         xLeNyCqvh2MbAWClYHCvAz80EzKkEl7laKYVh3qhvzbUKHmXPRA9XhDcFlQI7wZ0rAzY
-         hXuQ==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EGxAAH7vQgoHxqr6dak8fGtGCVoA+7w5M/y4ODT4pvs=;
+        fh=3Dx35imOTyVXEmIfI/l8cyTn0oYkf04svLRebDRY69U=;
+        b=nxCm/rVdYVq4/VCc00uQpB3yEPI6mnHvD+ps13xWZilyQurd0UnryDjrlm4Fr1aIm9
+         e/ZPLE0n2x2ekBpnAOz4Zk0+h2cFmolTSw+lUeuddYoHNzqo30GTz0na3L2xLoWIEDLj
+         0lNeHIDdwPBY/dHAgWBfuGV4bahm+mMPEbkg9LfG/W9IkY8MTntQyIynuh1+e2Y9OYGm
+         VfQWzYKkX90akhpnogrRanTuv4zd6ruGl959zkbqO63BLLLf6h8p8dMcIj54cTMFI9Z1
+         RDCD9xPBrkd64HLH+Gu0UKZiWYXZ1R0Jv5M0QA1eDaNdsOE/M8EtgybfPHB9UI7mnJmj
+         azfg==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797274589; x=1797879389; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AWcunZgChqP/+SyckaAS0t1T5WnSWxhgXTzdrtmh8dY=;
-        b=Bf3ruCfaBAQPWJO3y0MTMGW7WHDXZZ/Cp7OzjHnTQsHXxfwWwNZP2jpduUVO62X6vp
-         YMlb27CXs/3Sa1w3Fhi8zp+brnKwN9maLmnJvSVrCaL7vnAKJYLEs540KOGH9VlwKCW9
-         OFlepaqmjnq5vMtjt3No1P+rlqWxje9cjDM+8lRwKanOBm4ZYNS62lupdxWSiRM1C2/C
-         zTyHxlE74HROAJCcubjjEGNCNItz4klZa4NzAvSuj3/UoOVDX/DzmcgOohLfRYLFWyEr
-         PEtFIoXCnA81f6LJFg3hpajQw/TydkQ41rogHOMcVunHA8FAS5ovgEURcV/tC4JPe+mN
-         oCaQ==
+        d=gmail.com; s=20260707; t=1797296388; x=1797901188; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EGxAAH7vQgoHxqr6dak8fGtGCVoA+7w5M/y4ODT4pvs=;
+        b=XP1y0ZEJluRzwe+Q/chOw/KQfLr0apBF5Ngi56h7HBopQW+OIGFla/wULPlEbDt/aJ
+         71PxiVyQ5j/9AhDkG5U5YR50LC0HFQxMEJJf8My92b468s5+f//rVJ3Ka+TvUFKN2g1T
+         VyRobmbl+GDdIMte7RiL7cSCkFVtYxEZ+cJwyFMbz6FBWTvRMa/abRsQ43KaX8tDiKpc
+         S2ny2r1s57kl01CWGMEvZKxPeKIt5lUQ4eeqWjPgMGq7CwOuNdRmtVJz/rQabG4pN5nc
+         J19E5a9Kb25rol6xoVbW3NLHKk3wxJ6xStcTys6AgWQlLwjkG6bUTNK9qdjz7CezUxKB
+         aVUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797274589; x=1797879389;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AWcunZgChqP/+SyckaAS0t1T5WnSWxhgXTzdrtmh8dY=;
-        b=fA+h+99+0sAOSndVkR0vsCNpJPqTkv5z31e5k5xJ5bsTXXgkKgfGvAqpxIMKhorg0F
-         pI///f24/2WbzMJdUBoQ3i3E2NVfZ3B4ZCvYj5XXitu2QhxzTDAxoABEN99Jeh/+C0yp
-         hy6g6OVrrzflGo6aDcY0+oMZvRyPepjyULzin/usKueNOOrg7qv82vDDkhLMc8CLBDtp
-         uPnKF62x/+dVLd85VzGaP7rHQa7QLCNxxUe4qgEn/8HrRQ1yblELtHNNqP8cYicuPcBR
-         GGPN4/Hp8Nd0cFAqgbaSIeg85I7V4RW4BPcAoPozmzvgUCeRsbh/AteutuXReNFwlqz/
-         siSw==
-X-Forwarded-Encrypted: i=1; AL+hErFqrvW6dB0K3Kcsu9VbTtRnhOEelVlK5k8d2/LseUE7JjkZCmvp10Fo/vuyaCqo+yX42DOS+etQsmak@lists.linux.dev
-X-Gm-Message-State: AB4q+uEKPkAP+Ocik3pJF0c6TxFglcWSjx2k7cuiFfwpIJAua+xuzJf/
-	l2sFJkDSkM6tSZnNyXsn5wRqgSteRADN6VCOh5c8/2REi3qLfQWWkh5u8aZGXKiXh7aPKuc/pC6
-	emUS5mcd1tvxUnddbHQJ8xlSFZGOUX0s=
-X-Gm-Gg: AZFdTZcBTzOnIr8DJf8sREy+ghMj0FH+g+WNNYNxT9ng63ZBx8/jVqGcZgvSjoh/Jo5
-	O34/SP3SOhNEQOjlRFeCY6eOPshj0u+/wENoKwTUoNPc2AbOC7ltjwkmGyDS7VeaB9/mGd0ZypT
-	N9DadSTQ4Y8JhaMPBaPezuY+IMxx/LpqvNUd7vcJ/0Toyv2jRtspEW6AW29uC0QHgSuylCc2O8x
-	BNIAtIIHSIGLSQ+B/hDqTbzN4MSOZqaac3lh/cr5vzBNKkVgeW24HTqYD/BmNqfHSHAArskyP8D
-	CrV5F6U1bTLUKIWd3453I/E4AJcWXoMxH29SBTc52PP0x9l/ucYhZTOphqlUzXEbxN2giu3x8M4
-	Ub5D6aAWtR4ybXIhfDekuTVSM+vtdBMGpYXZytEdkkoy4NOBRFcx2oaU43g==
-X-Received: by 2002:a05:690e:bc2:b0:67e:47eb:8f80 with SMTP id
- 956f58d0204a3-6805e9607c9mr7487332d50.5.1797274589346; Mon, 14 Dec 2026
- 10:56:29 -0800 (PST)
-Received: from 95991385052 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 14 Dec 2026 10:56:28 -0800
-From: Andrey Ryabinin <ryabinin.a.a@gmail.com>
-In-Reply-To: <20261211002027.1385448-3-jeffxu@chromium.org>
-References: <20261211002027.1385448-1-jeffxu@chromium.org> <20261211002027.1385448-3-jeffxu@chromium.org>
+        d=1e100.net; s=20260707; t=1797296388; x=1797901188;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EGxAAH7vQgoHxqr6dak8fGtGCVoA+7w5M/y4ODT4pvs=;
+        b=KtOXTlsRLBcx8gvwWqhO3CB7eCIqK7uPnk1hlMUSRTTUdmUekg8kGoQIVhgDztERjc
+         4t4B/5iUE2CemDCSrLu0MpxBmUO13gEHpcypElAZfq4LUQt8t6E/MZrJrVrukJ+wM2oO
+         3MFSgioQIgpGFZq5Q60fYO4jkVR7th0/A5loYJg1agXY810MpIMdIwy4ltypTKxLYlxA
+         Vl9aPYZ9BBQQJ+d/YuR5WrHKvT6vsVUV72L3a72KKt4RIC398YRfU9KA1oU0nphaO8ab
+         9T3EyrCd6LvCmqt4FThWbG20vslHWCkbcmFGx+6oEuMjNkQVbbrqvPZe+LCU/3HxO5Uu
+         Gu1Q==
+X-Gm-Message-State: APuU4Z/Bz4KpWA203Ljrr+sjLI+CyPTYZVtYyDNROaZD2HNeH8LUQhCz
+	6UgpH2OPxLQuPTmxii2jsalcGidTb2pYlSndVIN39T8Zu7Eg3h+z5x2xuTmr/9i1SU9xyI15Jm9
+	e9BwsV0jsaRkAlkxKp1ZexvfDJ929wWA=
+X-Gm-Gg: AZFdTZcVYCN53wTkccE0iEzGT1/DuiZxS4Gu4yPV0u+qn/IcPVT6vwPYTMPgTtzz6ry
+	okPvvJQZJsQskdizbwnK3Cy4WQ0cXDXZp0pgH6n38572YYI0EjqjrdxWkcLylUOwpS8pDwmeQ6c
+	sHrUCbOiBNPHiEtIaojAnN8PjxiY/o5BSDgO2rCLx6toK1Un6FjVJnSy2B1kOuuBjxuVn2BZ9c3
+	KlAJC3I9QCgSAbQ2dgwYHINMllWn5OTxJElVlnb0fbnCP90qVb/BH/JBJCeMN1F5/zBPBZuPsMD
+	qL7D5wLGsmNQyZRNCz7VnWVJcAiHXz/HqnRPjBXfr/mR6PwsP7ULhNRObUuGn18PP6DkM66ZaMh
+	4deeEEeZID1N75zQH8fG6POuX6rfuNjxa97ScBP6LpxhEtd8uLzlzva4Koa78HCx515bHgcA7TB
+	KGSobOjfXwSC8XXv7Q/sw=
+X-Received: by 2002:a05:600c:19c9:b0:4bb:e402:33ae with SMTP id
+ 5b1f17b1804b1-4bc368965fdmr151570505e9.16.1797296388322; Mon, 14 Dec 2026
+ 16:59:48 -0800 (PST)
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -108,50 +104,92 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:56:28 -0800
-X-Gm-Features: Aa3M54ottWS4ln7uNnKfaxbNYfScjK14xgZzL7w5X2EacduPwBbG7hHt0cdHwTg
-Message-ID: <CAPAsAGxRY=DWhN4aNE_WVrO0N583VMd8QNFuNXgTkvZ9WQCbTw@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] mm/kasan/kunit: add page_alloc_skip_kasan test
-To: Jeff Xu <jeffxu@chromium.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Alexander Potapenko <glider@google.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
-	Dmitry Vyukov <dvyukov@google.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
-	Marco Elver <elver@google.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Chia-I Wu <olvaffe@gmail.com>, Dev Jain <dev.jain@arm.com>, 
-	Ian Rickards <ian.rickards@arm.com>, Jann Horn <jannh@google.com>, 
-	Jeff Vander Stoep <jeffv@google.com>, Jeff Xu <jeffxu@google.com>, Kees Cook <kees@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Peter Collingbourne <peter@pcc.me.uk>, 
-	=?UTF-8?Q?Pierre=2DCl=C3=A9ment_Tosi?= <ptosi@google.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Tomasz Figa <tfiga@chromium.org>, Will Deacon <will@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Baoquan He <baoquan.he@linux.dev>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Allison Henderson <achender@kernel.org>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, linux-mm@kvack.org, kasan-dev@googlegroups.com, 
-	linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org, 
-	fuse-devel@lists.linux.dev, kexec@lists.infradead.org, netdev@vger.kernel.org, 
-	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com, 
-	linux-kernel@vger.kernel.org
+References: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com> <20261208-fuse-fixes-for-7-5-v1-4-eb4f38af7c76@bsbernd.com>
+In-Reply-To: <20261208-fuse-fixes-for-7-5-v1-4-eb4f38af7c76@bsbernd.com>
+From: Joanne Koong <joannelkoong@gmail.com>
+Date: Mon, 14 Dec 2026 16:59:36 -0800
+X-Gm-Features: Aa3M54oV1nma8eoiOxk7oWRFOJRvAmFc3IBoSuj6bF0y7XWZ2_o_puOu8Pzeswc
+Message-ID: <CAJnrk1YiZLuofnD9Q_iRbir=Q-f3rajiV6Z52GdNNbGN2Kx7BQ@mail.gmail.com>
+Subject: Re: [PATCH 4/9] fuse: io-uring: end the request of a pending send on abort
+To: bernd@bsbernd.com
+Cc: fuse-devel@lists.linux.dev, Miklos Szeredi <miklos@szeredi.hu>, 
+	Bernd Schubert <bschubert@ddn.com>, Luis Henriques <luis@igalia.com>, Shuah Khan <shuah@kernel.org>, 
+	Christian Brauner <brauner@kernel.org>, Miklos Szeredi <mszeredi@redhat.com>, 
+	Pavel Begunkov <asml.silence@gmail.com>, linux-kselftest@vger.kernel.org, 
+	Justin Oberdorf <joberdorf@ddn.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Jeff Xu <jeffxu@chromium.org> writes:
+On Mon, Dec 7, 2026 at 4:26=E2=80=AFPM Bernd Schubert via B4 Relay
+<devnull+bernd.bsbernd.com@kernel.org> wrote:
+>
+> From: Justin Oberdorf <joberdorf@ddn.com>
+>
+> fuse_uring_queue_fuse_req() and fuse_uring_queue_bq_req() assigned a
+> request to a ring entry and dispatched the send as task work in the
+> server's task. Until that task work ran, the request was on no list.
+>
+> A stopped server (SIGSTOP, a frozen cgroup) never ran that task work.
+> The request timeout aborted the connection, but the abort did not end
+> the request. The caller stayed in request_wait_answer() until the
+> server was continued or killed. With FUSE_HAS_SYNCFS the caller is
+> sync(2), so one stopped server blocked every sync on the host.
+>
+> Reproducer, with libfuse 3.18's example/passthrough_ll:
+>
+>   echo 10 > /proc/sys/fs/fuse/default_request_timeout
+>   passthrough_ll -f -o io_uring -o source=3D/some/dir /mnt/x &
+>   cat /mnt/x/file          # the ring serves
+>   kill -STOP $!
+>   stat /mnt/x/file         # from another shell
+>
+> With this patch the stat returns ECONNABORTED after the timeout, while
+> the server is still stopped.
+>
+> Entries whose send waits in task work get the state
+> FRRS_FUSE_REQ_PENDING_SEND. The abort ends their requests and marks
+> the entries FRRS_TEARDOWN. fuse_uring_send_in_task() then releases
+> the entry without ending the request a second time.
+>
+> [Bernd:
+>  - put FRRS_FUSE_REQ_PENDING_SEND entries on their own list,
+>    ent_pending_send, instead of ent_w_req_queue
+>  - end their requests in fuse_uring_abort_end_queue_requests() and
+>    mark the entries FRRS_TEARDOWN, instead of a separate function
+>    that only cleared the request of the entry
+>  - fuse_uring_send_in_task() keeps its if/else and decides from the
+>    entry state, not from the stopped queue; the cmd of an aborted
+>    entry completes with -ECANCELED
+> ]
+>
+> Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
+> ---
+>  fs/fuse/dev_uring.c   | 50 +++++++++++++++++++++++++++++++++++++++++++++=
++++--
+>  fs/fuse/dev_uring_i.h |  9 +++++++++
+>  2 files changed, 57 insertions(+), 2 deletions(-)
 
-> Add a KUnit test (page_alloc_skip_kasan) to verify that multi-page
-> allocations using __GFP_SKIP_KASAN (GFP_KERNEL | __GFP_SKIP_KASAN,
-> GFP_HIGHUSER, and GFP_HIGHUSER_MOVABLE) under CONFIG_KASAN_HW_TAGS:
->
-> 1. Reset page_kasan_tag() to KASAN_TAG_KERNEL (0xff) across all sub-pages,
->    and
-> 2. Return a match-all (0xff) linear-map pointer from page_address().
->
-> Tested on arm64 with CONFIG_KASAN_HW_TAGS under QEMU (virt,mte=on) with
-> kasan.mode=sync, async and asymm.
->
-> Signed-off-by: Jeff Xu <jeffxu@chromium.org>
+As I understand it, the problem is this flow:
+* the request gets assigned an entry at queueing time
+(fuse_uring_queue_fuse_req() / fuse_uring_queue_bq_req())
+* assigning the request takes it off fuse_req_queue and clears FR_PENDING
+* if the server is stopped and its task work never runs, the request
+is on no request list, so abort doesn't end it and a caller that gets
+SIGKILL keeps waiting uninterruptibly
 
-Reviewed-by: Andrey Ryabinin <ryabinin.a.a@gmail.com>
+Would it be a simpler solution to assign the request to the entry when
+the task work runs in the server's task instead? That would mirror how
+/dev/fuse requests stay pending until the server reads them. A request
+waiting on a stopped server would then just be an ordinary queued
+request, which means the abort, timeout check, and
+fuse_uring_remove_pending_req() can all handle it without changes and
+we don't need the new list or the abort/task-work handoff. It also has
+the added benefit of keeping the caller killable when no request
+timeout is set.
+
+WDYT?
+
+Thanks,
+Joanne
