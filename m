@@ -1,62 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.183
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438776;
-	b=Yt7MWOrB+I2/88Rj1VusfRR4+YzVBE8vxZLp4Z4+4WEzopbQ8JnA0ckuqvkrnG+pdQER
-	 GHXnkWCJW8BBaje4azd6vrscsaD58m1aJiqI+3TXJYpuYjZahAOv/LTmdIo4S7axt6mYQ
-	 lffqqWzgplh+YO59u1IZPmsHpQnytLkCx4pbXjNSOSVzIL+1Koxo3PL23N9zp1KUNuenL
-	 Y7PvdiI5JX1+GwTWslw//5yaFeQAQ4UZYPv8BmtC8GPf+7lf2mksMbEvu3Br8u9Q/am2h
-	 ARO5AYiwz5AhlHPO/xVqLbQp3cjzaEyylV3spfuBH8VshjB1X3UsNSJOwAj1P9wrKgg==
+	t=1797447947;
+	b=dRRt1MKIR3Dnl3wyIyhBYPERZ+CFwEorVYDymYQF2LynRwSVlLj8n28bAFQLB45Wx4w9
+	 LrLZM3ZuAKLBxvaczJSFrb7a+alF1r8LMgiPOm4rO2f086NyTCL+yQgC8y9FmENzcbU4v
+	 0rI0JqMBELfOxOCWD4XU4JShdhiKLJxGsjig/TZaU4Z2kjvBJU6wevNAUKijDv45S087d
+	 8VlpSxJciO1bOJmvim9s9Fellt1U4pzwXaXQs2g8xjak4ueGlg01PzxyuXxTomeNXtIHO
+	 NyCotFBJ9w9F+MLUBDOFMDfsaW6EShyYEbtiqPXVdK1JLxGSJApqU05Ek5zR3hl4MLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438776;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-JNJ;
-	bh=YF8G19JZhQNjde+Zevzk6uRkyI0OFCTbSJtE5SSt3f4=;
-	b=gzVgjmAe+bNHOP0Mbrq4oKIe7NxMlD82q+iiGYpwMmUi+b90es+42il3qQ/IZMz6x/42
-	 Rd1q5eWSeBsgP7XheiKKH99n7gN4Xqlug0zYzFGqdbkwK5YMekfxsXJO56RutdlhX4zFn
-	 YyFGXonBrnG/E6v2aKVE+80H7wmVyN19lM6ncrdbEC8WbNpP3X0fKkmtOChXcGkSo4ATO
-	 FBjL6WS3cW+alKusG/CwO6OY06Mo7g2SlygwXpxPPO1k2EMZBY8AG/HzFlY+W6mgrRKaK
-	 +SbJ6ZOK48PDOxrdQhILY3v6YX+yNhpdnwGIVw3s8uxfwMzCA22+MaDYgeI5KUQuzrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447947;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=j1ES1PgrRWFIxCR+X24vlCPhkrQj0m4KOeuPNBe1INc=;
+	b=d8mTs/7LgpuJ8OAnRQG/w23duytKLZ0spg6adznOUdbRMfIni3fp2SrOCTRQuTfKyxIB
+	 sqtUm75kurnzM0tdV75dAzryLefo7IcxLI3pzaAH3ZxZTkZnNR7fDolaV0LKBCjerrKCN
+	 LZXStwweiWKwgyv7jhnyzKm++QBAqdbrnkAdrpvATnOsIOK1LDq0mNiO8PJm6vDouIRZ3
+	 fqMiNR+Q5gHofBls0beiXWToyYfintTkYjeQsO8AgmbOzQuj6AlQ8btLfcVmzj1z9TAMQ
+	 aGu+z2Y70jsMKRkP1ofJVLhogSqwHcuB31TTQTGw3WjZjD8LUCaDlQHu7RILmoy8zHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fKZNRFFX;
-	arc=none smtp.remote-ip=57.103.88.183
-Received: from outbound.ci.icloud.com (ci-2002f-snip4-2.eps.apple.com [57.103.88.183])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=AsHrHlmm;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FABB606A31D
-	for <fuse-devel@lists.linux.dev>; Wed, 16 Dec 2026 16:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FABB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140EE606A322
+	for <fuse-devel@lists.linux.dev>; Wed, 16 Dec 2026 19:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 140EE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fKZNRFFX
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPS id 6203D18001AC;
-	Wed, 16 Dec 2026 16:32:52 +0000 (UTC)
-X-ICL-RepId: 01a27fb3-1450-7d62-b9d7-fc6198cd5adf
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797438774; x=1828974774; bh=YF8G19JZhQNjde+Zevzk6uRkyI0OFCTbSJtE5SSt3f4=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=fKZNRFFXQ8vRdwiao/o0O5NbdZ3QevoKtRBPkBmxvbq6gHt0cNjcO1xpX2VtA5XQdT/FQpuC0brLeUW5LPRXs1qTb/PbwayZw0cstiwbHl2Z3kzVLYi1PJSGP+SJZUwzKvKfB2yaMGgnJDc0WRmp98rR4L3AUSUoEeiYtHqNFawRz3yblyi03PDWsnNvKj3X/EuNxnfmVa798Yn5wAgpMXT5YpxZJQBckknTmIoImZL1YwQrcTc3Zcm0I46JKWn7Ioqq2NTdbQv4OYmNJr5nI7yciklTM0dwver3dQMOIyGgS3ZYdM6eu1P26qeHGj10xHkp2H2LttF1WHbTiumGgQ==
-Received: from fedora (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPSA id BEF77180011F;
-	Wed, 16 Dec 2026 16:32:48 +0000 (UTC)
-From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
-To: Jeff Layton <jlayton@kernel.org>
-Cc: Joanne Koong <joannelkoong@gmail.com>,
-	miklos@szeredi.hu,
-	fuse-devel@lists.linux.dev,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Subject: Re: [PATCH] fuse: keep a write-back error of the data for fsync and close in setattr
-Date: Thu, 17 Dec 2026 00:32:36 +0800
-Message-ID: <20261216163236.1102750-1-kurath0307@icloud.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1a792b5bea799a1cc5a1fbe6678ae3592d6213ed.camel@kernel.org>
-References: <20261201100323.2958149-1-kurath0307@icloud.com> <20261201101031.2981145-1-kurath0307@icloud.com> <CAJnrk1YRibb0Rkyej=-2v4Cop+pp+C+mrKJZd+WTvUdzztKEAQ@mail.gmail.com> <8329522c899cb668d073be38e43b6af6bcff26b4.camel@kernel.org> <20261216124051.507342-1-kurath0307@icloud.com> <1a792b5bea799a1cc5a1fbe6678ae3592d6213ed.camel@kernel.org>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=AsHrHlmm
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso1769053f8f.2
+        for <fuse-devel@lists.linux.dev>; Wed, 16 Dec 2026 11:05:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797447945; x=1798052745; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=j1ES1PgrRWFIxCR+X24vlCPhkrQj0m4KOeuPNBe1INc=;
+        b=AsHrHlmmx0nyfKikOOWuOqZt3TQjebV26rKi2ySuvQY5Ko7wFVqUVVBhbiZbQeOgXR
+         6Gtv/Fcy4D2HaLfCE2h2yX9BKFuM6Emq607JeVwf5IAS0JS2oaaoByBRP6HRuQGPX/UU
+         3U4KW3m66OUztUa4pyiH+pt91KkunTPHlzo1Y=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797447945; x=1798052745;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=j1ES1PgrRWFIxCR+X24vlCPhkrQj0m4KOeuPNBe1INc=;
+        b=jZDIcFQt3kozwy81XCMYlpPHwNIBaSDU98saGmQOBu9rc3619XM5s/R1H2RX76TPk6
+         A66WS2TLaXlfUXYJyUiXH8v02d+dqpo8f1/NCc9068wWN/SpigFw5pavwg2ektUK2F4N
+         CivYMVhTmRfsD/69uqwBFwtQgCBXKYZC2whZCOtFLGoI5OmZYRgoNqlpUfB6eqxxTCjk
+         bEMMBaOgibBwDy/tU76YtXnoi5SfDOZJmU4bX+aBb+aJK7234DAMj78XMCa+wX9gJeg3
+         ARq68+eA1tLmwLfQUwQXlScVO+p89cT15ZEcPQhJ8zrVReNShYwIEodMwNTfX1BNU0sp
+         uZNg==
+X-Forwarded-Encrypted: i=1; AL+hErFZ7yLs+1LNqErSm8C+8E3VrQX7bhFxy4K86Amxzc9bNfqxE/hGSQD8c2ZwPiQCVXojeCHCLW7PGnlM@lists.linux.dev
+X-Gm-Message-State: AB4q+uFAstAMJlhY/3ZQoG+Am8pMhQahDYDJtcLxLeqBezZDvxd4pO9i
+	rvMqzWb8DLLsp9ZxC7/kWRmw/Y4YDyqbyO/iQnosYYQ6UXAHsyesI9qEpFjQ8n8B85M=
+X-Gm-Gg: AZFdTZfu7WS5IaLVbis1y4grtbmRVoXi78ZNQKs/FSUUszXmAQZG3LDggcPTL6zOGOb
+	b7PqfWGA43OKdcUP10y+88l/646Hsr9RalfjvITixTke/hQihTIaeAdaeAyey2zFBHjQw4/XIgP
+	olXaRJggiXcJJS4oN5mARNuV5mPF5sx5o2V1XI0RrRB6hXY/uI7LPCvRReLm/oAimbKiSdtuEYo
+	lV9e7H5n2ggGWuBaKD23hG5KJWZ1W6A3hZ1K3U18TI/NpepXMrtW3bK03PCHi000HokHnh4u0+p
+	ue4TkyB9WqcjaYhZxraZakwo2OjLeZcCWwizS+/CnL61TDxnpzBTQEIxgaa2HEf6VyKlwsYtaJQ
+	sPKo/PnoH0ahmeLagTS7fCPIx9SbhQUs7D8GAsh/TtsYbgnHLyjFc3f35/YNLM83xs7myigV9fn
+	KZ09jKen58b2G+rUC9BzWowT7Tus02x2wVt6z9pDyusyKtk9D6V+EXK4OKuZ9MzVbj1zwD5Oao9
+	g+VRDdudNp2bLS9Tf1S9jP64hrTnkt/b3O781z1HBInrqx8CDudq1O5tmoyeS7dQqZiJif4BpW2
+	K6C52JW2yxGHjSz+TdmFqdzyylzEQf/35iSvBCPpIrR07bcwjEbr3GKXtUSdJdxnIYoZFjME+nH
+	X7YUxDNrCyPIKmiMaJbetLr4rgn0YIZMS2jm1v70fRhjeGjkCMRKKj68/ecYLBmRLpwXDp2ZE/h
+	yCpGpO4qbQ2pUCq1GBtVspJXRdQEHZmBkUlqrvwESZfrs7k5ivC6VmnJ2G1wJbf1agZvV6SRxMZ
+	kfQVL1kKDyqHoaQ8+XMJbs7nFzE7ADPrkHsvkVy1q+nAiij
+X-Received: by 2002:a05:6000:2289:b0:4a3:8b21:51c1 with SMTP id ffacd0b85a97d-4ea807b34a5mr7031979f8f.53.1797447945379;
+        Wed, 16 Dec 2026 11:05:45 -0800 (PST)
+Received: from localhost (host-79-32-238-46.retail.telecomitalia.it. [79.32.238.46])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89f134sm8612604f8f.19.2026.12.16.11.05.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 11:05:44 -0800 (PST)
+Date: Wed, 16 Dec 2026 19:05:43 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: miklos@szeredi.hu, gmaglione@redhat.com, vgoyal@redhat.com,
+ stefanha@redhat.com, eperezma@redhat.com, fuse-devel@lists.linux.dev,
+ virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, liwang@kylinos.cn, kernel-team@meta.com
+Subject: Re: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim
+ sends a FORGET
+In-Reply-To: <OS3PR01MB10251C872AA0E03BEE6F52BD2E75E2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+References: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
+ <OS3PR01MB10251C872AA0E03BEE6F52BD2E75E2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Message-ID: <ayLhBzc-b5uZvNlj@chrisdown.name>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -66,48 +101,36 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX2DVuPhYt1BHS
- o6shQHi2tO40ct3/sMmHyt7QDbi8XrIs+0ULCkwCrIU+ufULiBT2Yz6/W2j6CI0j0aggGAfe1Nb
- pLHyuoxwrGPiq6qUmDzkfb3YDSSfB/Y03R4oLDoi38wsFDUgPhUtmS7HddKQcxxL83cGc5gEeRs
- TaljSp1zClEyNNMuiAh4Gk38vzI6z1FtxgdcABJS14ebrGHGvMjK2sBMyFZ5rmE4yO13GTJCFMk
- U+i/B6zGfbGEsLvt3TAXyCAKx+sZPywsJP8I3Ym+deiY2bnJNc/0SzGKZYw/euk6fopRttsQlBu
- QIdFPa+TW2v3WkT72q+ArEIVnkKcnYuXd+rdooId21xBaHfRtNdkYKXsCSsFPA=
-X-Authority-Info-Out: v=2.4 cv=cNt1IVeN c=1 sm=1 tr=0 ts=6b22bd35
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=KCK4-79IMmdzQhB2:21 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22
- a=EYaFdmsEC1CjpenOt5ir:22 a=0doQT5ECK9Mog167zfvZ:22 a=XoG4Upmuxn2EuZwh5hoA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX+YbzHMpQGLGt
- 9/e5dPxQMH+2puppVR9p7w982ha0ja0pwRsJykuA838GTohApPTgl/A2sgY8Wylmc0DdrqLnSyq
- 7LPTpDIGuI/gjQAxwDDGn0+Qkq9HWAQ=
-X-Proofpoint-GUID: rfRuqe2u0r4KRwwiukw_Et1_jMbPOu45
-X-Proofpoint-ORIG-GUID: rfRuqe2u0r4KRwwiukw_Et1_jMbPOu45
-X-JNJ: AAAAAAABl9eSeq4oZ1zrEKLb+eeb3t8tz7QuhNnLugzTWZmKG778vMCyY3ELjEp1LVPgZz
- jrzNZSG+6GfnHskdN7HepDvLuRlD5Pq5SsYXcGrOwucYUzyt1OE1m4yMvm/IbgYSKzNPKp
- Pk+ZN89FPc3cIUq4SpqzLsy6CoGcgQIUU1h6Hh9K7K3T+oziHqKIx17deHmPWIFFV3Adng
- eux/gjIqxHGWprqhu3eAraHpBcWsGwaxDt/XLhcqASmbH9dbCjVljZ0sVX0GkT8cEnoILQ
- IIUcG7Z7WUJTqTrAx93eK/0/7BS1kE4scuizmvPG73FsInSizcvNPEw6kepLoeQ2fDgE2E
- nOtItCZIsXpxqTaSBmkTLqvWM9DRfeP7eZxWyUFuDVXQrNISuC/AwI00Vb9sbRdVjjRBbK
- ntIDtsFdATGjlz7cktAsnZNnI8P5HdeVzwOXSL01QF1v2pPsq7artY5/nrOWgVoXssNIB+
- 2h4y0/15NL9zpp6bV2bRFF7LxsxB4Rd3lgNDK73YwVUHcGw10P/vFRqj/QTgaEH9Xi/jf/
- bCZqTNwHhmGHyBbFXl60vaPYZst/XvsIPanhVQbstPuUgq17jhcn34t83V9Uk3vNWwsHAU
- KQyRTwTKQwZN6HqbGO1bxAlOB49w6Rm0fEi9oaZmqP7Jf3wlTKxJTMCejjqDAFqqRHOzkS
- Vm8QDEKQ2qdzPwTxQoDt5lT1++SfjFHX0CVEcVEAzVnQlLMg7AiWyPpiFFBNc2lmzMdiVQ
- KMjNgUAH5sWOMEqa2NQcwFjVrWfZ1C8M5haE93uinnkQm8Hr1lsEKYTShM4qKSl5PGw/eF
- B392E9Xbp03/t71PjO6e+yJX+CgMthfFcbyXtvmKel+emKFJBJuAwIAYGRrF6mZLVLQo41
- KigTYYxB4sZM8emVW3Q09NtRtuGTGmMEAUIH6qbvpfxAwFKeonKHgxRPsIbT7H89MzCAMi
- r4Q9lAKFyYFC1+wcGUp1p9hUH39wNpUdAkQumtFVXjLXFFNKDr210h/oSa18K6mI9pXno1
- /ZJbiXFrd5CT2Kp5l1YnbxjYGyNfXnSRXEnZUqlLnBM/ZHQIdXfqdWUhqoDgbvT1udZrMy
- 1IzeD4Iruck7cIAtyqHnMfHkJrbEtbHFM7aHNrG8Qb3kYbB7XxUHoyiYJIHPzRfbuXEExr
- QaxqQXxhdrw+bdXksxkaICR5dh60/zXG1XE4I8LV5ygEs4/ynmSybtls7ao2qpqI4ucnqq
- HkTtesdRQ/aZBBPAOE8qeTjaORKixDElXggwwqxfI3R3snKDEHsJewylxxByBh53BUC7ZE
- i00rUpw6IdhKNXjB/q
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Wed, 2026-12-16 at 09:13 -0500, Jeff Layton wrote:
-> I'd probably consider this a bug in mv. It should do an fsync() and
-> stop the silly practice of trying to catch errors at close().
+Hi Jiaming,
 
-That makes sense, I'll bring the fsync() point to coreutils.
+Thanks for the review!
 
-Yuxiang
+Jiaming Fan writes:
+>> Let's allocate the request without __GFP_NOFAIL, and if that fails, hand
+>> the link to the hiprio dispatch worker.
+>So if there is a worker, why not defer all FORGET requests to the worker instead of maintaining two paths?
+
+Fair enough, I did this in this patch to make it easier for stable. I also
+wanted it to leave the case that works today alone rather than poking the
+bear, but yes, that may be reasonable :-)
+
+The allocation only fails once memory has really run out, so in practice
+FORGETs still go out straight from the caller as they do now. The worker
+only sees the ones where the old code would have looped in the allocator.
+
+This also is what virtio_fs_send_req() has done on -ENOMEM since
+bf1dd4fbe5b9 ("virtiofs: retry request submission from the worker on
+-ENOMEM").
+
+That said, sending every FORGET from the worker would keep the allocation
+out of eviction altogether, and there would be no fallback that only runs
+once memory is gone (which is hard to test). So if you'd still prefer that,
+I'll switch to it for v2, just let me know.
+
+Thanks!
+
+Chris
