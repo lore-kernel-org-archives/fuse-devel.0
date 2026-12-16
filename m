@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430415;
-	b=C6D2d2rUnCGntaU0Oj77tJ7kgYQmBmRkhBHqJy3VQZWDNqi5L5jl7DLKfs5rfRlk6RoA
-	 +8fdpgalgX7iRfWlc3wmTzxGPHSR8MqzhTryjIealDCBNPQj+j42dz+j+opKlRPghjtuP
-	 OW6P4Zspc7DDMzoZ8GHhWt+eia1pAj5l7wWJUM510pto8MVcZTLnYX9Puka1RGzgPy46U
-	 dcdl9JEZxJF7AwpOJRuK3/trwgzlm+9UYk4EKkRvdq6z5QOS3hzmyQO8Me2wIvSiUtDLa
-	 2CRk4ngra07fVduuzzLtP1/gV1qOZDMu3X2EwqnBbikmUo9dbaOJP/Lspv2Z+ocOIYA==
+	t=1797430847;
+	b=U5yeStLBMLzcwOBOZSe+3RrUsbroKF14XRLn18URtJHpGi8QM/0Y2GsgGa4QBgvge6+k
+	 puKgaPwkmGH4csAZxHkdrSbisbTH20xC1D4f6tM16IpN+XfVjw1vPFlBMXvIUoceXRVRj
+	 5CDjVNLXITNQ4FwLfbv/F6kHrF7QIp8rrOSgio4Dzz7OqICMxjEzPJ6au0ACXwgQtgEID
+	 3yxtet8kesClgEhHNsJxeJOhCgDGkT8u8Az3+DD7+pbX1fkcFZhXlE/wq8HpC8x/e5YMG
+	 EGqvfSM/8Ld2OOVO1Pom9qaeHxC+5XwRXNmeREhaMn+7avPad3+66Ruih/nWRtRFZ8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430847;
 	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=DGxFB/JzBtKrhwWq88uCPD6z+/Q6Jz63w8MlijebpOo=;
-	b=gce+O7FdFjTMROabvp9rIMybB1i9c2gl5FFbmZDZu8ih24zBxZZ/kaivS982I0D1M3Gl
-	 6PIXxJo0xBfpw9FrbQqW8eX8zbkX/QGHqYQarZkh+qBPj+aHKxWC5tt3UU8d9K0mC11dK
-	 eYlU3i6Qijl7Lu/kBtknXrPvtP9gcmu5KSLe8ArtY8H/065oe5j+XKaxB4fGN/da7TDPP
-	 5UAN7orW1z+cKC2XUxKF2hvxKzVVPtFHkLFtkzHa+IH2BB+UkRkhFVvcJpCsW1+A/TpGJ
-	 OpTMvgdU+KtHL2yyCUg7s9CbUmjer0FIqbr5IXI5pQG1HCwdBy2ASbocnfwZSSX8f0A==
+	bh=+9Ph4gezMIWzQ4Nt8w9RConPp45a3TIZcNyE3M61J3M=;
+	b=xfhm6s4jJhWpjIJYdk1owO+FlL+OrVgW1rn+tS7NFTH2O9RyDDW4piIj+JfpxFap2AFp
+	 5P3LYGqXMSjdsoRf8lc3DstK5C3ft7Win2fno11ZAjH2JNc+VkvhazrgIE4g0XLwxLd02
+	 NPr286il7w6YD5/tYjkYSeC9Gz25kw6zYwi9HjYsvVdn4v8htTIZja6nt38quElBnaCQ0
+	 d6mTYD12IaGj5vj3TzpDYtInrNl9hm2EaP1QL2xPURjQECf+LWlwb/UTkG03kqkPZiNR6
+	 sxuSos+AmB+GrfDZkjtW3WpFieta4UWY16kZK2stfP7uFLU1OwfLClZ6cA2tyITzZRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3aH8EE5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I84La/3e";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181C7606A31D;
-	Wed, 16 Dec 2026 14:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F80606A31D;
+	Wed, 16 Dec 2026 14:20:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3aH8EE5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FB031F00936;
-	Wed, 16 Dec 2026 14:13:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I84La/3e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F5F1F01567;
+	Wed, 16 Dec 2026 14:20:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430414;
-	bh=DGxFB/JzBtKrhwWq88uCPD6z+/Q6Jz63w8MlijebpOo=;
+	s=k20260515; t=1797430847;
+	bh=+9Ph4gezMIWzQ4Nt8w9RConPp45a3TIZcNyE3M61J3M=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=g3aH8EE5oncI4Nrlaji/+ARDjWjuD6ABJPbrWgeRqptgVl0MPGM3Leu+5eQCBbrmK
-	 VtbZQ9GJH/iCMOEEhZbFTw8VkPgNpzvyYZl/wsjwHR2aS9EILjcZiVkuq26lIHPlIg
-	 D2UEolvArWMpVls2EO2wUuiN5Jyw6Q5uj4TaWfXl6fIrkR9aZtYbO79AZumnWuCxbP
-	 +G1ue/hbs5GX/KwuMFG6IVLtnXGED4yryoDL3wJ5ITuxfSmQEmc/nkHlmPZC0qMf4p
-	 eBWtUc8xcKpZ7wBUNJYbqztX+OJwRoli1yyeLxY+qYU2HbhGaI+5unDolSgmzUSsT9
-	 pyw6bFKbR8DDA==
-Message-ID: <1a792b5bea799a1cc5a1fbe6678ae3592d6213ed.camel@kernel.org>
-Subject: Re: [PATCH] fuse: keep a write-back error of the data for fsync and
- close in setattr
+	b=I84La/3exbcJeQuzsQUR/K7aL1PPewroJsgL+Kcl8N5JIGeTbIEBV8i5yGqUNa10b
+	 4CU9Dn8o2GYZZwHuBkCB29ly/HW9zzxfrEh2HBjv0BXytD8SIoP6EbakxXpFeA5+A6
+	 /IUrxehTvVq+ZhuF3ldaXrZCH6+obmrdmzou583fkbahdAlTnKxIOiJPorVWZQ/x3i
+	 DR6MFWgOq23Rtw9geQ2BRWV67i5rPj/GcnGyAclxLXawIkfsgLvSLbLp2NbxKfujvL
+	 hecwtH3W3FAzgW6TJ7nNvn048W70pMh5Ch1IU6CXKhaRcK7wldv/Aqgx95OMqSg+Em
+	 66mqiPQV48OAA==
+Message-ID: <d0fbe98c7ca3c59ba244afd7310fd3f41f4f5b97.camel@kernel.org>
+Subject: Re: [PATCH v2] fuse: check the file's errseq cursor in fuse_flush()
 From: Jeff Layton <jlayton@kernel.org>
-To: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>, Joanne Koong
-	 <joannelkoong@gmail.com>
-Cc: miklos@szeredi.hu, fuse-devel@lists.linux.dev,
- regressions@lists.linux.dev, 	linux-kernel@vger.kernel.org, Eric Yun Lin
- Chiang <ericyunlinchiang@gmail.com>
-Date: Wed, 16 Dec 2026 09:13:28 -0500
-In-Reply-To: <20261216124051.507342-1-kurath0307@icloud.com>
+To: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>, miklos@szeredi.hu, 
+	joannelkoong@gmail.com
+Cc: fuse-devel@lists.linux.dev, regressions@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Eric Yun Lin Chiang
+ <ericyunlinchiang@gmail.com>
+Date: Wed, 16 Dec 2026 09:20:44 -0500
+In-Reply-To: <20261216124658.524628-1-kurath0307@icloud.com>
 References: <20261201100323.2958149-1-kurath0307@icloud.com>
-	 <20261201101031.2981145-1-kurath0307@icloud.com>
-	 <CAJnrk1YRibb0Rkyej=-2v4Cop+pp+C+mrKJZd+WTvUdzztKEAQ@mail.gmail.com>
-	 <8329522c899cb668d073be38e43b6af6bcff26b4.camel@kernel.org>
-	 <20261216124051.507342-1-kurath0307@icloud.com>
+	 <20261216124658.524628-1-kurath0307@icloud.com>
 Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
  keydata=mQINBE6V0TwBEADXhJg7s8wFDwBMEvn0qyhAnzFLTOCHooMZyx7XO7dAiIhDSi7G1NPxw
  n8jdFUQMCR/GlpozMFlSFiZXiObE7sef9rTtM68ukUyZM4pJ9l0KjQNgDJ6Fr342Htkjxu/kFV1Wv
@@ -143,69 +139,96 @@ List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-On Wed, 2026-12-16 at 20:40 +0800, Yuxiang (Kurath) Ji wrote:
-> On Tue, Dec 15, 2026 at 11:36 AM Joanne Koong wrote:
-> > fsync() should already report this without the patch, since it uses
-> > errseq (see file_check_and_advance_wb_err() in fuse_fsync()). Could
-> > you confirm with your test?
+On Wed, 2026-12-16 at 20:46 +0800, Yuxiang (Kurath) Ji wrote:
+> fuse_flush() reports a write-back error at close() through the
+> mapping's AS_EIO/AS_ENOSPC flags.  Another call whose write-out waits
+> for the data and checks those flags clears them, and the close() that
+> follows returns 0.  Since commit 0c58a97f919c ("fuse: remove tmp folio
+> for writebacks and internal rb tree") the write-back of a page ends
+> only when the server has answered, so these write-outs now take the
+> error of data written just before them:
 >=20
-> Yes, fsync() still gets ENOSPC there, only close() loses it.
+>  - the write-out before a SETATTR that changes mode, owner or times
+>    (fuse_do_setattr()), for futimens() and fchmod();
+>  - fuse_writeback_range(), for copy_file_range() with the file as
+>    source or destination and for fallocate() with PUNCH_HOLE or
+>    ZERO_RANGE.
 >=20
-> > I think this was already possible before commit 0c58a97f919c (eg mv
-> > writes out a large file, background writeback sends it to the server
-> > and the server fails some of the writes, then the write-out in
-> > futimens() consumes the err, close() returns 0 and mv removes the
-> > source). THe commit didn't introduce the data loss but it made it much
-> > easier to hit.
+> Before that commit the same happened when background write-back had
+> failed before the write-out, and it still happens after an fsync()
+> through another file.  A program that treats a failure to set times
+> as cosmetic, such as mv across file systems, then takes its data for
+> stored and removes the source.
 >=20
-> Right, I can reproduce that on the parent too.
+> Check the file's errseq cursor as well, for a file opened for writing,
+> so that close() reports the error whichever call took it from the
+> flags.  Check it without advancing it: a duplicate or a forked child
+> shares the file, and its close must not take the error from the
+> writer's fsync().
 >=20
-> > Could you check the file's errseq in fuse_flush() instead, eg
-> >=20
-> >            err =3D filemap_check_errors(file->f_mapping);
-> >            if (file->f_mode & FMODE_WRITE)
-> >                    err =3D filemap_check_wb_err(file->f_mapping,
-> >                                               READ_ONCE(file->f_wb_err)=
-) ?: err;
+> Found with a test FUSE file system that fails write-back requests, and
+> reproduced with fuse-overlayfs over a full upper directory.  Assisted
+> by Claude Code.
 >=20
-> Thanks, that works, and it also covers copy_file_range() and
-> fallocate().  I'll send it as v2 in this thread.
+> Tested on v7.4-rc7 in an x86_64 KVM guest with fuse-overlayfs 1.16
+> over a full tmpfs: close() now returns ENOSPC after each of the calls
+> above, after a failed background write-back followed by futimens(),
+> and after an fsync() through another file, where it returned 0; mv
+> reports the failed close, exits 1 and keeps its source.  A close()
+> after the writer's own fsync() still returns 0, and the writer's
+> fsync() still returns ENOSPC after a duplicate's close, a child's
+> close or a child's exit.  A program that checks both the attribute
+> call and close() sees the error from both.
 >=20
-> On Tue, 2026-12-15 at 14:50 -0500, Jeff Layton wrote:
-> > I disagree. Reporting writeback errors at close() is unreliable. It's
-> > not required by POSIX and since most filesystems don't wait for
-> > writeback you can never know whether the error will occur after the
-> > close() has returned.
+> Fixes: 0c58a97f919c ("fuse: remove tmp folio for writebacks and internal =
+rb tree")
+> Closes: https://lore.kernel.org/r/20261201100323.2958149-1-kurath0307@icl=
+oud.com/
+> Suggested-by: Joanne Koong <joannelkoong@gmail.com>
+> Signed-off-by: Yuxiang (Kurath) Ji <kurath0307@icloud.com>
+> ---
 >=20
-> fuse_flush() already writes the file out, waits for the server and
-> reports these errors at close(); v2 only stops other calls from
-> clearing them first.  mv doesn't call fsync(), so close() is where it
-> finds out.
+> Notes:
+>     v2: check the file's errseq cursor in fuse_flush() instead of keeping
+>     the error on the mapping in fuse_do_setattr() (Joanne Koong); this
+>     also covers copy_file_range() and fallocate() (Eric Yun Lin Chiang)
+>     and a failed background write-back.
+>     v1: https://lore.kernel.org/r/20261201101031.2981145-1-kurath0307@icl=
+oud.com/
 >=20
+>  fs/fuse/file.c | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
+>=20
+> diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+> index c64b2a8b5..2780322fc 100644
+> --- a/fs/fuse/file.c
+> +++ b/fs/fuse/file.c
+> @@ -492,6 +492,17 @@ static int fuse_flush(struct file *file, fl_owner_t =
+id)
+>  =09=09return err;
+> =20
+>  =09err =3D filemap_check_errors(file->f_mapping);
+> +=09/*
+> +=09 * A write-out made for another call (before a SETATTR, in
+> +=09 * fuse_writeback_range(), or for an fsync() through another file) ma=
+y
+> +=09 * have taken a write-back error from the mapping's flags.  The file'=
+s
+> +=09 * errseq cursor still sees it.  Check it without advancing it, so th=
+at
+> +=09 * the close of a duplicate or of a forked child does not take the
+> +=09 * error from the writer's fsync().
+> +=09 */
+> +=09if (file->f_mode & FMODE_WRITE)
+> +=09=09err =3D filemap_check_wb_err(file->f_mapping,
+> +=09=09=09=09=09   READ_ONCE(file->f_wb_err)) ?: err;
+>  =09if (err)
+>  =09=09return err;
+> =20
 
-That's FUSE's behavior, yes. NFS does something similar in most cases,
-but it's not the behavior of most other filesystems (in particular
-local ones). Most do not wait for writeback at close() time.
-
-So while mv may check for errors on close(), that's really quite
-unreliable. For instance, if I do a cross device mv from ext4 to FUSE,
-then it will probably notice the writeback error because of what you
-say above. If you do the reverse (FUSE to ext4), then you probably
-won't see it and you'll end up with a corrupt file at the destination
-and the original deleted.
-
-Because of this, no userland developer should ever rely on FUSE's
-semantics:
-
-a/ We could end up optimizing this away in some cases in FUSE. I've got
-patches queued up to do this in NFS when the client has a write
-delegation, for instance.
-
-b/ Coding for specific filesystem behavior causes problems down the
-road. We can still find applications today that are coded to assume
-ext3's aggressive data flushing behavior.
-
-I'd probably consider this a bug in mv. It should do an fsync() and
-stop the silly practice of trying to catch errors at close().
+This shouldn't hurt anything, but personally, I think we should
+discourage reporting errors at close() in all filesystems. It's
+confusing since it can never work everywhere and gives userland a false
+sense of security.
 --=20
 Jeff Layton <jlayton@kernel.org>
