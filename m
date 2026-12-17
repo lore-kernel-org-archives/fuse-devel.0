@@ -1,115 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539643;
-	b=E/UdrT8MtZMLcCRUQcZC2z6VUlKBav2K8t5o7TZyJ5CCny+uOqNYhxbkl5dMEqNuqfgH
-	 at+5KMcvrrH+TuU7YHWjmjvssKDPsoo/yNDnXaQ9E+nj37djJyHFeuUcpi1d+Ygvvgdsq
-	 zoqWuO+ZskH9bThhNJIB/qofR7HHMSySQdbq7mskgBSkNaKKn7jU+hVcQLRKaJfua7BVi
-	 wQU2Z6uaUxaRQnDj8HORf9MMtAq9idnPUvgpr7q1PzP4iDhJ865VC9raxSEICGqaT9K6s
-	 sC3libdXf+WaPTqmAfD8iuUWf/a9k0W8Ynsm4o3D/z/68LnKyUv1S1EVkOBc23uNXBw==
+	t=1797540032;
+	b=BfnShhspMMvTtDwMHEYvDk4Id1hckKHLqGAMqdyfNVCgrsOTjz+vTn0yp5oWM6vHs2rw
+	 EEYScrMOKM9Emftirig7D/eAUsuim/CjSkDUxulG9MZEP3+RqHb/1dh3XBtIwhWJDOfAo
+	 MNuNfcslJYQbt78N59P8umMPR5XF7yo4gBqsG4LrU1YTwCaEixRaGVjwmEJqTxpftQ/7/
+	 ULs6w9KwnEZDgPAgVMgZsJa5wv+CORbyOK11tfqvETbSTwIzYV3yJSb+t5sgHkCm6s2M/
+	 2NeO3h+LaoBvErpEF9E4wQjB15ilnGY38j7dR0BpITaBTDSIALSM/dGfMxrey61o4dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540032;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:From:Content-Language:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=;
-	b=ugESYaEirnoRro5Vs6ziKgq+ery8OOhNpIQrpGM0d5/E5wG/53Q+LXdE9k0zuOTOFV49
-	 V5zx6GyVdEYHhUESOerPZ6Chyq9uDpsXx721b5TXYcQ6XfJ/P3XaEXavUJc8/lO7POSs1
-	 T5vEJSWVLhGITV4qlvDQ8LvHqE96E9/Ly3Fj4ggujrmhN8ECMt5A0NLnGGqAhWPdicyxq
-	 OY1QSRqg7/3GIYJdJ3KGD9tsBCFWpkLkhIAbMyaWjlUNsEwzXuJhqYaDtKCyGZfUtSADm
-	 O9g8nHxaYyxRw+K+o6MzIVdvlgIxmyyglsewZ30yl00VCQTps9Uwc7aXgu8SLv1V9QQ==
+	bh=XA5ITrRmmRIyi+Bn27++b0+xXHosiOyljKg6iPM7tSQ=;
+	b=ADOhxtzhAEBzUvjtggC+pWaU8v1Y9t1Yp5ZePPw3hKhqPuLY9HqgWC9vS88jZKPbiAfi
+	 DTB1t2//w8GGi2igbTC/Mgrw9YvlKsQEgukw21qqjBTlWpoUfaf3iXb4W93c+/ualj9OP
+	 kEFinQcKDrDRVqGXwZodVnCVst6PjfmNATQBCXiwWxUecK/DF//G2btuqXqTGlgCfYi7e
+	 wviwdVzWXD53cbL053h057DyEzR+jethtosCu6nZLCokcricJRaqg5bX4Sp+iewQTiOUQ
+	 ljnozl+cU+Ifsf8FaLvZ6jV/EC3gkIsDs8/mScjQpXWofNO6f4GaUozySPHMTD7Q4IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bsbernd.com;
 	spf=pass smtp.mailfrom=bsbernd.com;
-	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=kpXHqbfy;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="UHiU1/4q";
+	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=HkFJq89O;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0nFG7kQR;
 	arc=none smtp.remote-ip=202.12.124.145
 Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC28606A31D
-	for <fuse-devel@lists.linux.dev>; Thu, 17 Dec 2026 20:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC28606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E72606A31D
+	for <fuse-devel@lists.linux.dev>; Thu, 17 Dec 2026 20:40:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19E72606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bsbernd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bsbernd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=kpXHqbfy;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UHiU1/4q
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfout.stl.internal (Postfix) with ESMTP id 124651D0012B
-	for <fuse-devel@lists.linux.dev>; Thu, 17 Dec 2026 15:34:01 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=HkFJq89O;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0nFG7kQR
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id 730221D00161
+	for <fuse-devel@lists.linux.dev>; Thu, 17 Dec 2026 15:40:31 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Thu, 17 Dec 2026 15:34:02 -0500
+  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 15:40:31 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bsbernd.com; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797539641;
-	 x=1797626041; bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=; b=
-	kpXHqbfyfLjMBAA0yBEosSvCo02vxzFXLICgF3aDqSU5AIaVX5EGUfjBleQ9cm/A
-	N9Q96JV9zgGoGdMlE94Jkm1WX60bEOerMKO2Ipu6HYi23uv9KUG+4bGjBZH5oscU
-	9JuJ3dtgST5esq9C6Tsn6k1LJNjvOZVwhp7+Ze6sgjgzuVZ3S+0UrqN8dXPomKwE
-	HbRrRTlDmOZPx4NV424Qsi/O+ae8vkVnSWKjq0pY7Tc1438EHa0jKudvjcIErVif
-	MJtwJkUdSkAilhLpTjLDe5L8SPcuaTYLZ26lEsNeS7AeVu6dSi4SWbo2TX8+QMKh
-	p4qDfGz0bciSC5z9Zq54wQ==
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797540030;
+	 x=1797626430; bh=XA5ITrRmmRIyi+Bn27++b0+xXHosiOyljKg6iPM7tSQ=; b=
+	HkFJq89OGvYZegCCgm53Xg8GrzWIbDib+u7s13QK12G1PHiMkbLhNRRP1HJNLGH7
+	poVs+kM/MO6hnnJ5RDigqgG/ffttzqGV34FJtY8Lr/2K6PalxkQZiInsI/YT1jfC
+	tK0kd8ff1XnQ6ZuxNO40dfOUh0o3ti1yllAG+IXpkkk1dMwVkmAd9fqvzGrZZsjl
+	QCADfs5Xb5Dr9GPhPPzd0I50qNbZjh6VUCYBFx+dey37ATStB5vSKiCLZo3LaaX1
+	hLo+dCFCzeHIoHKcuRKlGyjRrKzP8C9kdZSE0zJ2PwEJyDlEFiWwA5Qe3nwoeGJ7
+	FZxiXz2MjMgoQwt6QXRopg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797539641; x=
-	1797626041; bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=; b=U
-	HiU1/4qceIHVHLywYSUI7gxMCbfiZtxWafL8sLAWTpnn/34diKnaVMcnH+BRtJr2
-	5U0LBjQOLTjLlB1akCuGbCQTnGFRfXYbZ4AMAJObT6Zmmj+os62iy1+5RR2k0I1D
-	wHse18UdyJa15jyPD3VuaY7DTdQH/HSMNIhH/thpTjsc5i8xFD8Ds/xJ6pEweNf7
-	18tdidAOsI84Dx/zpr7adHW3wAYbTgWwOlPalcc1xpgUd49N3aciApdxDEKQYeB9
-	GqBn294ym1WHZ3+JBlVKVVZ1Le1YZ5bV+YJyeN0VGbW4lDKKoeqPF0jW8N9p4qZG
-	zOn/WibP/6AbbQ44LfYPw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797540030; x=
+	1797626430; bh=XA5ITrRmmRIyi+Bn27++b0+xXHosiOyljKg6iPM7tSQ=; b=0
+	nFG7kQR07qHaO+v3K3NrUg3BjSEeAoySAUSz0MM/M2O3DKFkROicdUpbZ6ymiYEr
+	mqGMvSkSN9Ol65fCofWlpHbrHqXalWb3IGZJSCFLL1hPGPmFpubbBXdsgbV0Z7R9
+	XGduPAwEo+uI3jOHX4Rru4kFll85g5W7wnZpk8RfIOpuJUGxJNTa9GbClNP4xA50
+	m5V/zlKUo1dRHXsiqv4doP1nNXtmy6OmdBDOaiLnqscI/cdHT6vivJTrnKIF2BDb
+	aygjufWTTjITMBYIYHywoQQz50ewUaKTOnuQdMBmVfW1psTqAVl7cc2YWd5TqIqX
+	bdjHVcFAyjkEzS04U9RwQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bsbernd.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797539641; d=bsbernd.com;
+DKIM2-Signature: i=1; m=1; t=1797540030; d=bsbernd.com;
 	mf=PGJlcm5kQGJzYmVybmQuY29tPg==;
 	rt=PGZ1c2UtZGV2ZWxAbGlzdHMubGludXguZGV2Pg==;
-	s=fm3:rsa-sha256:YAOdgwmrCsbQVM5wnB0/pgkBzU/SJh3xPU3TR+uL0t4/wvn
-	FmDHE/eUcM+yR12ErFbSqX72NfCoA6mYDoBVHj6SnqNiQkjnbxMFPYt4OaDID3Bv
-	CJvyw4XopjgexsV226r5VC+RwQPpbEQKETmeHGRupCxSpyZDVcLgKr+pDK6Z5lBJ
-	OFLmcfUpGVm4JOAfJ2ugOzCtxFn8+apN8fxuhZbjnZvx4k021yTQvtz8i/Bveami
-	qxBzVlovyy/4oEWZfQEvgdkhYb8nW7fMZ9Y8M87D4PtRcbdaze8B8S8EUjcWIZqL
-	rmvo4mtwWe0FQJtMjamXYWgUBAdbwZZqXNdcrAg==;
+	s=fm3:rsa-sha256:XtbJoP8bpnC6BD2NcWLa6cTYtX5M37ZCn4Q2CrNE+RD6Dw6
+	ntTJN3i0oE8Pydex1hUq7P6UzJH70rnPRisAemU945bpp2L5LSdhHHmmnYloEmif
+	Zl2c219UPpJsGRlWkKG//Se012xBSN85Tmij6BSyDO0Dl3ThElCq6T7Iu1gg3dQX
+	c8VeQE9VUViHUyNcuKhvdp4tisjZk7PouM2lhQ+g1yvjtN4aQWYy9/JnzqRAtPCI
+	lmOA4IA827zu/tHdg/DwbE0UOQqopizZIRStk3YH314dcdwr/ZnhhFH6D4pXPQHn
+	A0QLVhQjmmCEXoEGOH8v0TSc1sfGnEZvgObEhgA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=14;
 	hn=cc,content-language,content-transfer-encoding,content-type,
 	date,feedback-id,from,in-reply-to,message-id,mime-version,
 	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:42DJYoubKZ4/qNBMoIKuDFFSHlvlSCU+UGkDUtCANZg=:nnQ9+zkA1pR7pwOiMOa6aEPp92pryqKdcsH7VMvrkB8=;
-X-ME-Sender: <xms:OEcka3Kpy_2IyFcsCa-BAmcivu72iym9MWt0oE3wx772GlH7pkZBbA>
-    <xme:OEckazRjCkZKWpIWbzTwsjosnq1vzj0BFpdll9CtlxCTWFXCxy90WRYphUgbZXxM4
-    2KmhdZBycjSfShjbfNAoIStheuttRtaFj38z_nyxTOMCga3Ht5JRA>
-X-ME-Received: <xmr:OEcka_MCFn3FM354buQK-uDvnX6nHpelC_r_GLJo0CCQWwDU94fJCAhNHFuF3XPUK4fFKtkNFAGg6UOuFRiBM8n_V_fJYwpJbdvM88mjKy-GVPnzUA>
-X-ME-Proxy-Cause: dmFkZTEsH+N1CrsUjXd5nkAt84QmVmsNHkYV2SF/AqORQqci3ZOiJ/AF/y7GC6T7IVsCCj
-    sLZFgEdGE1K8hc+cGyU1No+PZV2UmXEpxPjQuFy0HlvxGN/tHnycpUdn1MAn/tM8EbjPC2
-    15bD7mQELkGxqJUbNB2DiGJtq9x3fLIF1RhD5/7hfR7TaF1pcPf8EvHAzexxtCHaZVN885
-    Pejxls4IWAlk/wdSMvFphN+j+G3kWnAXM+HG6yjdnzM3GgSOYOAZoBoay5Ve/T56lf1Sem
-    TpnMHjmY/EMTDic/Jt7TS0iwh//JSQaKSNUlUxp7hFnYDXZdjHnD0Ker5eLxbQ8lekMFZk
-    FjXbKD37VOlXqKg9vdR+zdvL4XYktTM9lUl4/DGi68WUvDhp1AkrBkkNdLE/eWOsrUG9Bq
-    zbyCE0APZlH7gM//6tBkL2m2+yLQ+oH0TysPBQl6kf6cEhoMK+S/RhMgq51f0pMfuR2C2u
-    eRmNYgISmY5PJKywEwqIC5DovvrXkMu1su3P3IkenbzHDNAYz/v8TGTRsOycRl7FCbde3c
-    4htaAM95xDBkDn17X39MCfyW3byYd1/Hxur9orml4sPMWnukyMW8xB8yuzbkTwBGHsjRa0
-    v9VFXRfzhIT5rFFQKEDK5UUc5W+V70JsXRcZU/r2xHAozjqtLPR6Ffu2sedQ
-X-ME-Proxy: <xmx:OEckawUSdM1lZf3W5l7Gq_80cvcp9GZOA0xnkI1Xo8fyuiygEEdV4w>
-    <xmx:OEcka6hLKDKUiQ5ZjCbKYJ-RbrUpatThHHk7OECoKnbuurdM74YIqA>
-    <xmx:OEckaxjGbmNOeNk8Nm_TwQhBj_qJllbaMF40jKVkUNWXF1z5yw4-nw>
-    <xmx:OEckawHzLeNgplCp3F7wEltaZbOfiV4ZAszJy3Qfx4hAKB7gzGPz0g>
-    <xmx:OUcka3WFElWSZ19wScinWKqokIIQ-BG3ccjZNN8Rhm5gqzXaZm1LpGRr>
+Message-Instance: m=1; h=sha256:wy5eKtVof6P6jh0z7yK+OJay8eWElZAETr+cQkxVZQ4=:quo5DsXILr7dgj20XPYF+8kg3bRNVyvMJh9phbt7EYM=;
+X-ME-Sender: <xms:vkgka74JGUZ8Zaqlyv0tfRC6fWV_6CLhWQGv9a_dBpmXbcoRllIF0g>
+    <xme:vkgka0LiD0sDkMXESXYswv5kuBT3aFiGq9ETY8dSRB-kYPHT1mLCRWnD1HoMgJH2b
+    UpBSc11EOV8lsRgbaxflW7PC3p9ZBrqHKkJVg38eLnFnHbeYbxkeg>
+X-ME-Received: <xmr:vkgka74lrfRkS6HMxnb30pqyEY0LgFeBuAQjpXF-vFJNF8DDar8nti-RDFfnt_fKgFJPiCUOYG14-ty48bWXdmjWsjfQrsevwvAxIKK3tpI8OK39ag>
+X-ME-Proxy-Cause: dmFkZTFKpdKOTKmE6+wTJlrm0YwU3Y34oAc2mfBC/DSbcAdSfmFbzTQhkBgIf9E/GO70FS
+    MPMUmw9j60aPxawxguTSKGJgszTyKnzOgyzpPTZDXVVgOmx8vFJ7srHYvZEYk4hf0hIyVi
+    nBYh+JX4O/C9OUO3bXd4Q6awvjTrK6nEpbZs25syLfDI/3InIIvJMnJ11cpCNfPVPBeeUh
+    tWIkw/aI5wfkAfA8w5gavoPWmY+xmwdg6Zi0OoJuttlHU+WysTpMW7PA6W3UqFUBvDnfxK
+    j47Fz2O5ZmRZ2m/8t8ffslV3lHmuhmyqI+jHjwV6SWCNEp+pUx7vmx3h984zIOdzjartYA
+    ENnK7F+/dwICLpCO/oWrl3UhIEutY2HJdb+ytLuQN0SVIMONBVneWbQU7EqcSyda67rlcn
+    OFEmZpxBueAnWcYHZ8mluhap/KKj0YcRh8QAD9F69Jsx7wRAfPIzfSIZswUCrUKNXhgVue
+    Q/9ksQnOW2bVifv0alCE8Gy/N+gDKH4+ekTlsrEwD1Jh0PeQ32gTrVT+w7WX9F/ExJ9tiv
+    j5CopQxr7wSAu6jLJAOQn2dIcMdYWWxPhLANUqJRPTWH7EQlvSP9eKNWQieAMsXuxHJ1lA
+    yasE/EmR/NOLYFmvH8pW/8MfFaKe7deUYeEn8+NW5r8N4eYInpID+CDqSkww
+X-ME-Proxy: <xmx:vkgka3xBK7dwW-t9CsetO4Ltt5zuQR4_Q-NJBE6vglpe3QC6QSZfDA>
+    <xmx:vkgka_bKIctbmyILYDXlAYpxle_b644u8CIn5yrvtVZC5ulioR3sSA>
+    <xmx:vkgka5R4V7a57UKb8AECSVsfgYWCfOor2nwrx-COU8c9mbBTKrkW_Q>
+    <xmx:vkgka5wPMh2nbzuyJjJw3MczaRQ3x3yDgglsTxMA_n_5rumdaW86Uw>
+    <xmx:vkgka0z9GkrsH2XxW7ncWiaJmDHG-IL9K7qKWBCL-QaqvAEQDf4cPUaO>
 Feedback-ID: i5c2e48a5:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 15:33:55 -0500 (EST)
-Message-ID: <de4aa1a8-8ce6-4111-bd73-cc867124cc9c@bsbernd.com>
-Date: Thu, 17 Dec 2026 21:33:51 +0100
+ 17 Dec 2026 15:40:27 -0500 (EST)
+Message-ID: <a10ce9e6-5750-4fec-9daa-b3033012e0c2@bsbernd.com>
+Date: Thu, 17 Dec 2026 21:40:25 +0100
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -120,108 +120,92 @@ List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/9] fuse: io-uring: end the request of a pending send on
- abort
-To: Joanne Koong <joannelkoong@gmail.com>
-Cc: fuse-devel@lists.linux.dev, Miklos Szeredi <miklos@szeredi.hu>,
- Bernd Schubert <bschubert@ddn.com>, Luis Henriques <luis@igalia.com>,
- Shuah Khan <shuah@kernel.org>, Christian Brauner <brauner@kernel.org>,
- Miklos Szeredi <mszeredi@redhat.com>, Pavel Begunkov
- <asml.silence@gmail.com>, linux-kselftest@vger.kernel.org,
- Justin Oberdorf <joberdorf@ddn.com>, stable@vger.kernel.org
-References: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com>
- <20261208-fuse-fixes-for-7-5-v1-4-eb4f38af7c76@bsbernd.com>
- <CAJnrk1YiZLuofnD9Q_iRbir=Q-f3rajiV6Z52GdNNbGN2Kx7BQ@mail.gmail.com>
+Subject: Re: [libfuse] zero_copy_v7 branch: wrong data on zero-copy reads and
+ writes
+To: Yun Wang <arsenova@a7snv.com>, Joanne Koong <joannelkoong@gmail.com>
+Cc: "fuse-devel@lists.linux.dev" <fuse-devel@lists.linux.dev>
+References: <ebfRTFG2HXFFO_he0mUbbrm3UfXxz9MzgsRk8SgCrfwtBwaZ391vkLsUTCsUdqHmJU8f84f7PGL0BqBqzsrosvJJYD6vdoPvv_cTxgreGfs=@a7snv.com>
 From: Bernd Schubert <bernd@bsbernd.com>
 Content-Language: fr, en-US, de-DE, ru-RU
-In-Reply-To: <CAJnrk1YiZLuofnD9Q_iRbir=Q-f3rajiV6Z52GdNNbGN2Kx7BQ@mail.gmail.com>
+In-Reply-To: <ebfRTFG2HXFFO_he0mUbbrm3UfXxz9MzgsRk8SgCrfwtBwaZ391vkLsUTCsUdqHmJU8f84f7PGL0BqBqzsrosvJJYD6vdoPvv_cTxgreGfs=@a7snv.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 
 
-On 12/15/26 01:59, Joanne Koong wrote:
-> On Mon, Dec 7, 2026 at 4:26 PM Bernd Schubert via B4 Relay
-> <devnull+bernd.bsbernd.com@kernel.org> wrote:
->>
->> From: Justin Oberdorf <joberdorf@ddn.com>
->>
->> fuse_uring_queue_fuse_req() and fuse_uring_queue_bq_req() assigned a
->> request to a ring entry and dispatched the send as task work in the
->> server's task. Until that task work ran, the request was on no list.
->>
->> A stopped server (SIGSTOP, a frozen cgroup) never ran that task work.
->> The request timeout aborted the connection, but the abort did not end
->> the request. The caller stayed in request_wait_answer() until the
->> server was continued or killed. With FUSE_HAS_SYNCFS the caller is
->> sync(2), so one stopped server blocked every sync on the host.
->>
->> Reproducer, with libfuse 3.18's example/passthrough_ll:
->>
->>   echo 10 > /proc/sys/fs/fuse/default_request_timeout
->>   passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
->>   cat /mnt/x/file          # the ring serves
->>   kill -STOP $!
->>   stat /mnt/x/file         # from another shell
->>
->> With this patch the stat returns ECONNABORTED after the timeout, while
->> the server is still stopped.
->>
->> Entries whose send waits in task work get the state
->> FRRS_FUSE_REQ_PENDING_SEND. The abort ends their requests and marks
->> the entries FRRS_TEARDOWN. fuse_uring_send_in_task() then releases
->> the entry without ending the request a second time.
->>
->> [Bernd:
->>  - put FRRS_FUSE_REQ_PENDING_SEND entries on their own list,
->>    ent_pending_send, instead of ent_w_req_queue
->>  - end their requests in fuse_uring_abort_end_queue_requests() and
->>    mark the entries FRRS_TEARDOWN, instead of a separate function
->>    that only cleared the request of the entry
->>  - fuse_uring_send_in_task() keeps its if/else and decides from the
->>    entry state, not from the stopped queue; the cmd of an aborted
->>    entry completes with -ECANCELED
->> ]
->>
->> Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
->> ---
->>  fs/fuse/dev_uring.c   | 50 ++++++++++++++++++++++++++++++++++++++++++++++++--
->>  fs/fuse/dev_uring_i.h |  9 +++++++++
->>  2 files changed, 57 insertions(+), 2 deletions(-)
+On 12/16/26 15:32, Yun Wang wrote:
+> Hi Joanne,
 > 
-> As I understand it, the problem is this flow:
-> * the request gets assigned an entry at queueing time
-> (fuse_uring_queue_fuse_req() / fuse_uring_queue_bq_req())
-> * assigning the request takes it off fuse_req_queue and clears FR_PENDING
-> * if the server is stopped and its task work never runs, the request
-> is on no request list, so abort doesn't end it and a caller that gets
-> SIGKILL keeps waiting uninterruptibly
+> I have been testing fuse io-uring zero-copy with your libfuse zero_copy_v7
+> branch (42950a8) on v7.4-rc7. With passthrough_hp and io_uring_zero_copy,
+> reads return the full length but never fill the caller's pages, and writes
+> to an existing file put wrong data in the underlying file. No error is
+> reported in either case. This appears to be a libfuse issue. No kernel
+> changes are needed to fix it.
 > 
-> Would it be a simpler solution to assign the request to the entry when
-> the task work runs in the server's task instead? That would mirror how
-> /dev/fuse requests stay pending until the server reads them. A request
-> waiting on a stopped server would then just be an ordinary queued
-> request, which means the abort, timeout check, and
-> fuse_uring_remove_pending_req() can all handle it without changes and
-> we don't need the new list or the abort/task-work handoff. It also has
-> the added benefit of keeping the caller killable when no request
-> timeout is set.
+> I know the branch is a draft, and upstream libfuse does not have this code.
+> I am reporting it in case it helps before you submit the libfuse part.
 > 
-> WDYT?
+> The cause is that fi->zerocopy does not survive past open. sfs_open() sets
+> it, but _do_read(), _do_write() and _do_write_buf() build a new, zeroed
+> fuse_file_info for every request. do_read() and do_write_buf() in
+> passthrough_hp therefore never take the zero-copy path. They use the
+> bufpool payload instead, which a zero-copy request does not have.
+> 
+> The kernel already indicates which requests are zero-copied through
+> FUSE_URING_ENT_ZERO_COPY in ent_in_out->flags, but the library does not
+> check it. The attached diff saves that flag for each request and sets
+> fi.zerocopy accordingly. No changes to passthrough_hp are needed.
+> 
+> The attached script compares 1 MiB reads and writes against the files on
+> the underlying tmpfs:
+> 
+>                               42950a8        with the diff
+>   read, O_DIRECT              all wrong      ok
+>   read, buffered              all wrong      ok
+>   write existing, O_DIRECT    all wrong      ok
+>   write existing, buffered    all wrong      ok
+>   write created, O_DIRECT     ok             ok
+>   write created, buffered     ok             ok
+> 
+> Newly created files are fine because sfs_create() does not request
+> zero-copy. Run with:
+> 
+>   sudo ./zc-repro.py build/example/passthrough_hp
+> 
+> passthrough_hp may also abort with "Received invalid commit_id=0" at
+> unmount. That is a separate issue in this branch, and current libfuse
+> master no longer handles failed CQEs that way.
+> 
+> There is also a smaller issue with option parsing in this branch.
+> io_uring_bufpool, io_uring_registered_buffers and io_uring_zero_copy are
+> bool fields, but fuse_opt stores an int, overwriting the adjacent q_depth
+> field when setting io_uring_zero_copy. Passing "-o io_uring_zero_copy"
+> alone or after io_uring_q_depth=8 results in:
+> 
+>   io-uring queue depth must be > 0
+> 
+> It only works if io_uring_q_depth comes last. The attached diff does not
+> address this issue.
+> 
+> The cover letter of the v7 kernel series [1] uses the same passthrough_hp
+> options. If those zero-copy numbers came from this version of the branch,
+> they may be worth running again.
+> 
+> Feel free to use the diff in any way you like.
+> 
+> Thanks,
+> Yun
+> 
+> [1] https://lore.kernel.org/fuse-devel/20260814185946.3679478-1-joannelkoong@gmail.com/
 
-Thanks for reviewing this series and sorry for late reply!
+I won't be able to look at this before sometime next week, but this
+libfuse PR also adds an example for zero-copy.
 
-I'm not sure if it gets easier, one issue I see is that might schedule
-a task and when the task runs the list is empty. For example that could
-happen with timeout or with commit+fetch - the task that commits a
-result might then fetch the last entry from the list. I didn't check yet
-if that would or would not be an issue at all - I will first send an
-update about reduced/dynamic queues during the next days and then
-immediately come back to this series.
+https://github.com/libfuse/libfuse/pull/1532
+
+See example/passthrough_reactor_ll.c
 
 
 Thanks,
 Bernd
-
