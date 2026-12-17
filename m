@@ -1,95 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535874;
-	b=wn/oCEBK8kyW6Bu9eNRsnSzL2pnZdLCLjlmA26durRASzD8sCzZk4MfQ/nC0P90lvjWr
-	 9ca76B7vW/KJrmYLZdHhG8yK0X5AYywDnhljpb+DJiuAAUn/TjsM37nFlSOLmECKkqyo9
-	 S2Bv+z/xC077AD4D4T9cgE4GS5gMygIkJh5iqV2mhELIOaA/Fx6vkgLe2Rdrs//wbZqxr
-	 ZweavskthevwIgTEr9gPhzVBKSm9Ls+EZciKXmeG3zzoBf0Jf864ujCMNhgUgihkIJaX0
-	 BKALACCO/GUBCjALSeyQCvLBpVv4ns8rSNWkNnEJwN+2CxK45suCbZpvPQDtbGOoSHg==
+	t=1797539643;
+	b=E/UdrT8MtZMLcCRUQcZC2z6VUlKBav2K8t5o7TZyJ5CCny+uOqNYhxbkl5dMEqNuqfgH
+	 at+5KMcvrrH+TuU7YHWjmjvssKDPsoo/yNDnXaQ9E+nj37djJyHFeuUcpi1d+Ygvvgdsq
+	 zoqWuO+ZskH9bThhNJIB/qofR7HHMSySQdbq7mskgBSkNaKKn7jU+hVcQLRKaJfua7BVi
+	 wQU2Z6uaUxaRQnDj8HORf9MMtAq9idnPUvgpr7q1PzP4iDhJ865VC9raxSEICGqaT9K6s
+	 sC3libdXf+WaPTqmAfD8iuUWf/a9k0W8Ynsm4o3D/z/68LnKyUv1S1EVkOBc23uNXBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535874;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Operating-System;
-	bh=bLLpowEm33Jzgj4m9gKacKFeAJXdazAnzraU5w35ieY=;
-	b=a2rfdFGtQ8tughR9emtLOsMtpmmEs5JevxBYwraRd8CcxsQAx3XMMoEA+yvO3yPY/lB3
-	 eqjcejdG5LmKT4PrBfya8UGQqX1gUkq4GHjjQvm3Hyy+tcZjdmOkvWuzitHyvYjFXfNQD
-	 YJAtVzrqKbXBHrWDMiyt369+BcGsV239aCVN6lx+iQdJNTaKT05GotQ81aC/oHimjnmlg
-	 mLro1oPAJ552P7eD6JuDEjyPDSM3p8mbiOkjM/WvsMOb/cm2GCU3P9EwerNHMzOhhY1Iw
-	 j1ciNJAovWBEqooM6+wbE3edqXFyCV2UMXHaDeCzeBrA3TWFjT4fSmEoS9PW6LiK0VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539643;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=;
+	b=ugESYaEirnoRro5Vs6ziKgq+ery8OOhNpIQrpGM0d5/E5wG/53Q+LXdE9k0zuOTOFV49
+	 V5zx6GyVdEYHhUESOerPZ6Chyq9uDpsXx721b5TXYcQ6XfJ/P3XaEXavUJc8/lO7POSs1
+	 T5vEJSWVLhGITV4qlvDQ8LvHqE96E9/Ly3Fj4ggujrmhN8ECMt5A0NLnGGqAhWPdicyxq
+	 OY1QSRqg7/3GIYJdJ3KGD9tsBCFWpkLkhIAbMyaWjlUNsEwzXuJhqYaDtKCyGZfUtSADm
+	 O9g8nHxaYyxRw+K+o6MzIVdvlgIxmyyglsewZ30yl00VCQTps9Uwc7aXgu8SLv1V9QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ffwll.ch;
-	spf=none smtp.mailfrom=ffwll.ch;
-	dkim=pass header.d=ffwll.ch header.i=@ffwll.ch header.a=rsa-sha256 header.s=google header.b=lSMVLdOZ;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bsbernd.com;
+	spf=pass smtp.mailfrom=bsbernd.com;
+	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=kpXHqbfy;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="UHiU1/4q";
+	arc=none smtp.remote-ip=202.12.124.145
+Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D91D606A337
-	for <fuse-devel@lists.linux.dev>; Thu, 17 Dec 2026 19:31:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D91D606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ffwll.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=ffwll.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC28606A31D
+	for <fuse-devel@lists.linux.dev>; Thu, 17 Dec 2026 20:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bsbernd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bsbernd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ffwll.ch header.i=@ffwll.ch header.a=rsa-sha256 header.s=google header.b=lSMVLdOZ
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso11019965e9.3
-        for <fuse-devel@lists.linux.dev>; Thu, 17 Dec 2026 11:31:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ffwll.ch; s=google; t=1797535871; x=1798140671; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bLLpowEm33Jzgj4m9gKacKFeAJXdazAnzraU5w35ieY=;
-        b=lSMVLdOZZdbGFXFn9gV1z9x+mS+t18AfmceQ5YovagcKAEWqO9Tr+nm1CMxE0MyW5k
-         0rPYg2Qs4ryxhfWGsprX4cw77T8K9fW71Yo/EqjdOLBfIARnUR3aGvgE1W8MUMcEr9Qz
-         rMV17L/vWN8Tt65z4OQWq+b8kJNbVfw8AJUaI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797535871; x=1798140671;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bLLpowEm33Jzgj4m9gKacKFeAJXdazAnzraU5w35ieY=;
-        b=FCAFrwdSqzAN3MPqlFutpWyKDqMsj2XctewGuULRJEmTY817iBIHO3kjOzr9dXUUSb
-         kE3gjXN5eODrNjobXf+8A0zCGPzL0w57zU0F3F2yMoypCRXU/7ZB+uHBFXwJr9zLCic4
-         bUEfl/9/vlpWMBQRlA5WplXjaTV7TG0/qwnroVcyVc0QK+xgSr3X0YLZIrnHRNbz+bPh
-         6uxioYXaNsYkaOuSij1pPxBzjN3rTc8V018yGPFiU3wUR3JCiroXKIBqa044I1YMazyI
-         QBrroO+dBWIk2Y/HCOTxZLwnF5slTVnzvqGMjvVuhVhm5sdR8lyQk3VVTeJ233/QD/AR
-         yFFA==
-X-Forwarded-Encrypted: i=1; AL+hErFm/lbtg6wgAGGrCsOMHy9hm80IesdqZ2IvhZ4sFt1DRppivB6kD78vRuMLnnvPLHfX1qDcsaSn9eyE@lists.linux.dev
-X-Gm-Message-State: AB4q+uHevF8y3xRCCHWEZf/LQTxOcq/xIv6hi9EmDssiUfa0+hUMTCB3
-	85vBGzJfmJ0TcajfgTcEN1gJSWK1GF5VdczbBdjjGeTCtjZs4YO0SIx5KN/Wug/0aa0=
-X-Gm-Gg: AZFdTZev+JZte13iumMGU3izoxGbhJR2ZfMAB199ROFx2QsaSS30nkmuJTmOjXzJBl6
-	7PK2CSDWvQnc1cjZQNUO5l6hbINeWCag5g9fUEHJa4E+tRSP1b3RIy0Y16sw/XDLttDkjgXpIlt
-	58hmm3Uz8Iunh77JUi7iISZtHFqRciqaTYONR/dCeUWqoXjX0m1u/nhmBlddZ5gOX7mjmVNULGf
-	K/wwRxBjEFTnMHdZQA47pRAU2RBOz4caHTr0eI4gF3Ngj95+KtS8wPcTmWKUZEdB2I08jEUVguo
-	OzCGBiEIj+agZmClzKTiXWLONPIkFGPGFvRJQpUjd8BbeHEPycninPUHx543bE7ac3eeFejVGHd
-	D1/aE9KyrjtCpXA5RlHya9DsU5JvLQTXy5wQlz5BMOYMsE8LgvgTUaZ5bzTq81cl4JjuJ8Hx3PI
-	hlqD6nLqIJ+YdeFHj4nbmfBgrKy+m3dTK4vfFsfURpAof2z5zvAvPpVc/JiQSukHLVqWGEi/w0N
-	8U1bVDsGaj3sIF9ER/7doVReV1n1Xo2n9kHRaITkxV0AQZLEm9XEYivqT0itvwIk9wsj1WhcHt6
-	QZVCjaIl9OKPUOuVDlng0tCaqQU3tU8RHEPq3g36GENnKrby8adEUhnHnncqHS7OAxidcRRR+uJ
-	cmBebkKIR
-X-Received: by 2002:a05:600c:348c:b0:4bc:1bc8:d17b with SMTP id 5b1f17b1804b1-4bd9e0da087mr53783495e9.29.1797535870858;
-        Thu, 17 Dec 2026 11:31:10 -0800 (PST)
-Received: from phenom.ffwll.local ([2a02:168:57f4:0:5485:d4b2:c087:b497])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm994765e9.3.2026.12.17.11.31.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:31:10 -0800 (PST)
-Date: Thu, 17 Dec 2026 20:31:08 +0100
-From: Simona Vetter <simona.vetter@ffwll.ch>
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, adrianvovk@gmail.com,
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>, linux-doc@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	DRI Development <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH 0/3] fuse: allow to refuse mounts from user namespaces
-Message-ID: <ayQ4fEbAKkqCz4TY@phenom.ffwll.local>
-References: <20261207-work-fuse-userns_sysctl-v1-0-80c8613af5f9@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=kpXHqbfy;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UHiU1/4q
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfout.stl.internal (Postfix) with ESMTP id 124651D0012B
+	for <fuse-devel@lists.linux.dev>; Thu, 17 Dec 2026 15:34:01 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Thu, 17 Dec 2026 15:34:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bsbernd.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797539641;
+	 x=1797626041; bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=; b=
+	kpXHqbfyfLjMBAA0yBEosSvCo02vxzFXLICgF3aDqSU5AIaVX5EGUfjBleQ9cm/A
+	N9Q96JV9zgGoGdMlE94Jkm1WX60bEOerMKO2Ipu6HYi23uv9KUG+4bGjBZH5oscU
+	9JuJ3dtgST5esq9C6Tsn6k1LJNjvOZVwhp7+Ze6sgjgzuVZ3S+0UrqN8dXPomKwE
+	HbRrRTlDmOZPx4NV424Qsi/O+ae8vkVnSWKjq0pY7Tc1438EHa0jKudvjcIErVif
+	MJtwJkUdSkAilhLpTjLDe5L8SPcuaTYLZ26lEsNeS7AeVu6dSi4SWbo2TX8+QMKh
+	p4qDfGz0bciSC5z9Zq54wQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797539641; x=
+	1797626041; bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=; b=U
+	HiU1/4qceIHVHLywYSUI7gxMCbfiZtxWafL8sLAWTpnn/34diKnaVMcnH+BRtJr2
+	5U0LBjQOLTjLlB1akCuGbCQTnGFRfXYbZ4AMAJObT6Zmmj+os62iy1+5RR2k0I1D
+	wHse18UdyJa15jyPD3VuaY7DTdQH/HSMNIhH/thpTjsc5i8xFD8Ds/xJ6pEweNf7
+	18tdidAOsI84Dx/zpr7adHW3wAYbTgWwOlPalcc1xpgUd49N3aciApdxDEKQYeB9
+	GqBn294ym1WHZ3+JBlVKVVZ1Le1YZ5bV+YJyeN0VGbW4lDKKoeqPF0jW8N9p4qZG
+	zOn/WibP/6AbbQ44LfYPw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bsbernd.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797539641; d=bsbernd.com;
+	mf=PGJlcm5kQGJzYmVybmQuY29tPg==;
+	rt=PGZ1c2UtZGV2ZWxAbGlzdHMubGludXguZGV2Pg==;
+	s=fm3:rsa-sha256:YAOdgwmrCsbQVM5wnB0/pgkBzU/SJh3xPU3TR+uL0t4/wvn
+	FmDHE/eUcM+yR12ErFbSqX72NfCoA6mYDoBVHj6SnqNiQkjnbxMFPYt4OaDID3Bv
+	CJvyw4XopjgexsV226r5VC+RwQPpbEQKETmeHGRupCxSpyZDVcLgKr+pDK6Z5lBJ
+	OFLmcfUpGVm4JOAfJ2ugOzCtxFn8+apN8fxuhZbjnZvx4k021yTQvtz8i/Bveami
+	qxBzVlovyy/4oEWZfQEvgdkhYb8nW7fMZ9Y8M87D4PtRcbdaze8B8S8EUjcWIZqL
+	rmvo4mtwWe0FQJtMjamXYWgUBAdbwZZqXNdcrAg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:42DJYoubKZ4/qNBMoIKuDFFSHlvlSCU+UGkDUtCANZg=:nnQ9+zkA1pR7pwOiMOa6aEPp92pryqKdcsH7VMvrkB8=;
+X-ME-Sender: <xms:OEcka3Kpy_2IyFcsCa-BAmcivu72iym9MWt0oE3wx772GlH7pkZBbA>
+    <xme:OEckazRjCkZKWpIWbzTwsjosnq1vzj0BFpdll9CtlxCTWFXCxy90WRYphUgbZXxM4
+    2KmhdZBycjSfShjbfNAoIStheuttRtaFj38z_nyxTOMCga3Ht5JRA>
+X-ME-Received: <xmr:OEcka_MCFn3FM354buQK-uDvnX6nHpelC_r_GLJo0CCQWwDU94fJCAhNHFuF3XPUK4fFKtkNFAGg6UOuFRiBM8n_V_fJYwpJbdvM88mjKy-GVPnzUA>
+X-ME-Proxy-Cause: dmFkZTEsH+N1CrsUjXd5nkAt84QmVmsNHkYV2SF/AqORQqci3ZOiJ/AF/y7GC6T7IVsCCj
+    sLZFgEdGE1K8hc+cGyU1No+PZV2UmXEpxPjQuFy0HlvxGN/tHnycpUdn1MAn/tM8EbjPC2
+    15bD7mQELkGxqJUbNB2DiGJtq9x3fLIF1RhD5/7hfR7TaF1pcPf8EvHAzexxtCHaZVN885
+    Pejxls4IWAlk/wdSMvFphN+j+G3kWnAXM+HG6yjdnzM3GgSOYOAZoBoay5Ve/T56lf1Sem
+    TpnMHjmY/EMTDic/Jt7TS0iwh//JSQaKSNUlUxp7hFnYDXZdjHnD0Ker5eLxbQ8lekMFZk
+    FjXbKD37VOlXqKg9vdR+zdvL4XYktTM9lUl4/DGi68WUvDhp1AkrBkkNdLE/eWOsrUG9Bq
+    zbyCE0APZlH7gM//6tBkL2m2+yLQ+oH0TysPBQl6kf6cEhoMK+S/RhMgq51f0pMfuR2C2u
+    eRmNYgISmY5PJKywEwqIC5DovvrXkMu1su3P3IkenbzHDNAYz/v8TGTRsOycRl7FCbde3c
+    4htaAM95xDBkDn17X39MCfyW3byYd1/Hxur9orml4sPMWnukyMW8xB8yuzbkTwBGHsjRa0
+    v9VFXRfzhIT5rFFQKEDK5UUc5W+V70JsXRcZU/r2xHAozjqtLPR6Ffu2sedQ
+X-ME-Proxy: <xmx:OEckawUSdM1lZf3W5l7Gq_80cvcp9GZOA0xnkI1Xo8fyuiygEEdV4w>
+    <xmx:OEcka6hLKDKUiQ5ZjCbKYJ-RbrUpatThHHk7OECoKnbuurdM74YIqA>
+    <xmx:OEckaxjGbmNOeNk8Nm_TwQhBj_qJllbaMF40jKVkUNWXF1z5yw4-nw>
+    <xmx:OEckawHzLeNgplCp3F7wEltaZbOfiV4ZAszJy3Qfx4hAKB7gzGPz0g>
+    <xmx:OUcka3WFElWSZ19wScinWKqokIIQ-BG3ccjZNN8Rhm5gqzXaZm1LpGRr>
+Feedback-ID: i5c2e48a5:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 15:33:55 -0500 (EST)
+Message-ID: <de4aa1a8-8ce6-4111-bd73-cc867124cc9c@bsbernd.com>
+Date: Thu, 17 Dec 2026 21:33:51 +0100
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -99,143 +119,109 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-work-fuse-userns_sysctl-v1-0-80c8613af5f9@kernel.org>
-X-Operating-System: Linux phenom 7.3.3+deb14-amd64 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/9] fuse: io-uring: end the request of a pending send on
+ abort
+To: Joanne Koong <joannelkoong@gmail.com>
+Cc: fuse-devel@lists.linux.dev, Miklos Szeredi <miklos@szeredi.hu>,
+ Bernd Schubert <bschubert@ddn.com>, Luis Henriques <luis@igalia.com>,
+ Shuah Khan <shuah@kernel.org>, Christian Brauner <brauner@kernel.org>,
+ Miklos Szeredi <mszeredi@redhat.com>, Pavel Begunkov
+ <asml.silence@gmail.com>, linux-kselftest@vger.kernel.org,
+ Justin Oberdorf <joberdorf@ddn.com>, stable@vger.kernel.org
+References: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com>
+ <20261208-fuse-fixes-for-7-5-v1-4-eb4f38af7c76@bsbernd.com>
+ <CAJnrk1YiZLuofnD9Q_iRbir=Q-f3rajiV6Z52GdNNbGN2Kx7BQ@mail.gmail.com>
+From: Bernd Schubert <bernd@bsbernd.com>
+Content-Language: fr, en-US, de-DE, ru-RU
+In-Reply-To: <CAJnrk1YiZLuofnD9Q_iRbir=Q-f3rajiV6Z52GdNNbGN2Kx7BQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 11:17:01AM +0100, Christian Brauner wrote:
-> Unprivileged fuse servers are being used to stall, wedge and deadlock
-> core parts of the system and of the kernel itself. This isn't a trickle
-> of reports anymore. It's a flood.
-> 
-> Since 4ad769f3c346 ("fuse: Allow fully unprivileged mounts") anyone who
-> can create a user namespace can mount fuse and run a server that simply
-> never answers. Every task that touches one of its files then waits for
-> as long as the server likes. That's the whole trick and it keeps being
-> reused against more and more parts of the system:
-> 
-> - systemd's security tracker is "keeling over" from reports of fuse
->   file descriptors being sent to system services (cf. [1]). Closing
->   such a file calls into the fuse server and the service hangs until
->   the server answers. systemd is now asking the kernel for ways to stop
->   fuse files from being sent in the first place.
-> 
-> - We keep fixing kernel locks that are held across user copies one lock
->   at a time because fuse-backed memory can hold them indefinitely, e.g.,
->   a3fdd924d88c ("net/smc: fix sleep-inside-lock in __smc_setsockopt()
->   causing local DoS") and 43c973a0887d ("can: raw, isotp: copy socket
->   options outside of lock_sock()"). This is whack-a-mole.
 
-Well it's anything that might_fault() and in drm I've made a pretty clear
-stance that fixing these critical sections for fuse is silly. It's a good
-idea for performance/concurrency reasons, where that's justified. But if
-we want to do that as a guarantee, we'll have to redesign the subsystem.
 
-So on the series:
+On 12/15/26 01:59, Joanne Koong wrote:
+> On Mon, Dec 7, 2026 at 4:26 PM Bernd Schubert via B4 Relay
+> <devnull+bernd.bsbernd.com@kernel.org> wrote:
+>>
+>> From: Justin Oberdorf <joberdorf@ddn.com>
+>>
+>> fuse_uring_queue_fuse_req() and fuse_uring_queue_bq_req() assigned a
+>> request to a ring entry and dispatched the send as task work in the
+>> server's task. Until that task work ran, the request was on no list.
+>>
+>> A stopped server (SIGSTOP, a frozen cgroup) never ran that task work.
+>> The request timeout aborted the connection, but the abort did not end
+>> the request. The caller stayed in request_wait_answer() until the
+>> server was continued or killed. With FUSE_HAS_SYNCFS the caller is
+>> sync(2), so one stopped server blocked every sync on the host.
+>>
+>> Reproducer, with libfuse 3.18's example/passthrough_ll:
+>>
+>>   echo 10 > /proc/sys/fs/fuse/default_request_timeout
+>>   passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
+>>   cat /mnt/x/file          # the ring serves
+>>   kill -STOP $!
+>>   stat /mnt/x/file         # from another shell
+>>
+>> With this patch the stat returns ECONNABORTED after the timeout, while
+>> the server is still stopped.
+>>
+>> Entries whose send waits in task work get the state
+>> FRRS_FUSE_REQ_PENDING_SEND. The abort ends their requests and marks
+>> the entries FRRS_TEARDOWN. fuse_uring_send_in_task() then releases
+>> the entry without ending the request a second time.
+>>
+>> [Bernd:
+>>  - put FRRS_FUSE_REQ_PENDING_SEND entries on their own list,
+>>    ent_pending_send, instead of ent_w_req_queue
+>>  - end their requests in fuse_uring_abort_end_queue_requests() and
+>>    mark the entries FRRS_TEARDOWN, instead of a separate function
+>>    that only cleared the request of the entry
+>>  - fuse_uring_send_in_task() keeps its if/else and decides from the
+>>    entry state, not from the stopped queue; the cmd of an aborted
+>>    entry completes with -ECANCELED
+>> ]
+>>
+>> Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
+>> ---
+>>  fs/fuse/dev_uring.c   | 50 ++++++++++++++++++++++++++++++++++++++++++++++++--
+>>  fs/fuse/dev_uring_i.h |  9 +++++++++
+>>  2 files changed, 57 insertions(+), 2 deletions(-)
+> 
+> As I understand it, the problem is this flow:
+> * the request gets assigned an entry at queueing time
+> (fuse_uring_queue_fuse_req() / fuse_uring_queue_bq_req())
+> * assigning the request takes it off fuse_req_queue and clears FR_PENDING
+> * if the server is stopped and its task work never runs, the request
+> is on no request list, so abort doesn't end it and a caller that gets
+> SIGKILL keeps waiting uninterruptibly
+> 
+> Would it be a simpler solution to assign the request to the entry when
+> the task work runs in the server's task instead? That would mirror how
+> /dev/fuse requests stay pending until the server reads them. A request
+> waiting on a stopped server would then just be an ordinary queued
+> request, which means the abort, timeout check, and
+> fuse_uring_remove_pending_req() can all handle it without changes and
+> we don't need the new list or the abort/task-work handoff. It also has
+> the added benefit of keeping the caller killable when no request
+> timeout is set.
+> 
+> WDYT?
 
-Acked-by: Simona Vetter <simona.vetter@ffwll.ch>
+Thanks for reviewing this series and sorry for late reply!
 
-> - Suspend fails because tasks waiting on a fuse server refuse to freeze.
->   It doesn't even take a malicious server. One report has logind
->   retrying suspend every ~100 seconds for six hours with the lid closed
->   because an rclone server was waiting on the network (cf. [2]).
->   14cbb72d7595 ("fuse: use freezable wait in fuse_get_req()") was an
->   earlier round of the same problem.
-> 
-> - sync(2) waited forever on a server that doesn't answer writes until
->   we taught writeback to not wait for fuse at all (f9a49aa302a0,
->   76f9377cd2ab). FUSE_SYNCFS is only sent to privileged servers because
->   an untrusted one "can use it to stall sync() indefinitely"
->   (989db66818a4).
-> 
-> - Folios a fuse server never lets go of block page migration,
->   compaction, CMA and memory hotunplug. David's conclusion was that "we
->   should advise people from not using unprivileged FUSE if they care
->   about any features that rely on page migration or page reclaim"
->   (cf. [3]).
-> 
-> - On a system with hung_task_panic set a non-privileged user can panic
->   the machine by tripping the hung task detector with a stuck fuse
->   server (cf. [4]).
-> 
-> - It's the go-to primitive for widening race windows in exploits.
->   userfaultfd was locked down for exactly that reason, first with
->   vm.unprivileged_userfaultfd and then with UFFD_USER_MODE_ONLY, whose
->   commit already calls fuse "similar to userfaultfd in this respect".
->   Since then the advice is "if you can create unprivileged user
->   namespaces, you can still use FUSE to get an equivalent effect"
->   (cf. [5]).
-> 
-> This is not acceptable. Not without giving userspace a way to say "I
-> don't want unprivileged users to run fuse servers on this system". And
-> right now there's no such way.
-> 
-> Request timeouts don't solve this. They're off by default, they can't
-> be made universal because there's no good general timeout value (cf.
-> [6]), and they don't cover everything. Fixing every kernel lock that can
-> be held across a fault on user memory doesn't scale either. We'll keep
-> doing that where it makes sense but we also need a switch.
+I'm not sure if it gets easier, one issue I see is that might schedule
+a task and when the task runs the list is empty. For example that could
+happen with timeout or with commit+fetch - the task that commits a
+result might then fetch the last entry from the list. I didn't check yet
+if that would or would not be an issue at all - I will first send an
+update about reduced/dynamic queues during the next days and then
+immediately come back to this series.
 
-Personally I think we need the belt&suspenders approach here and also the
-timeout (and that maybe by default for unpriviledge fuse mounts). But I
-understand that others don't agree here that this is reasonable, I guess
-gpu folks are a bit too used to the pain of just having to have a
-hangcheck timeout because gpus (at least historically, they're slowly
-getting better) just sucked a bit too much for guaranteed request
-completion.
 
-Cheers, Sima
+Thanks,
+Bernd
 
-> So this adds fs.fuse.userns_mounts_disabled:
-> 
-> 0: Mounting fuse from a non-initial user namespace is allowed. That's
->    today's behavior and stays the default.
-> 
-> 1: Mounting fuse from a non-initial user namespace is refused. The
->    admin can switch back to 0.
-> 
-> 2: Same as 1 but locked. Every write that would change the value fails
->    until reboot.
-> 
-> Various distros are reconsidering +s on fusermount3 too. Installing a
-> setuid helper is a decision a distro or an admin makes. A user namespace
-> mount isn't - not without turning user namespaces off completely which
-> sucks. It needs no helper at all and it's what's available in every
-> rootless container. With this series the admin gets to make that
-> decision too.
-> 
-> [1]: https://lore.kernel.org/r/CAMw=ZnSRLFGrvOQ+sgfebvq9cAg0qAc88P3_RyUJase6Ktqjhw@mail.gmail.com
-> [2]: https://lore.kernel.org/r/179455883014.1731541.16877509095558539853@free.fr
-> [3]: https://lore.kernel.org/r/1577c4be-c6ee-4bc6-bb9c-d0a6d553b156@redhat.com
-> [4]: https://lore.kernel.org/r/CAMHPp_SwH_sq9vCHMyev6QJbtGFkNL5fpX3ZXSHLF4zz0T3_+w@mail.gmail.com
-> [5]: https://googleprojectzero.blogspot.com/2021/10/how-simple-linux-kernel-memory.html
-> [6]: https://lore.kernel.org/r/CAJfpegv_qh6u+GSFuPp8-PDXLoAqVWwz+kkwXv_zsxyL1PnkPA@mail.gmail.com
-> [7]: https://lore.kernel.org/r/CAOssrKf+d3PcHxT-GTfpESONywk9kFanmnzrX4EN=1XUpizFsg@mail.gmail.com
-> 
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> ---
-> Christian Brauner (3):
->       fuse: allow to refuse mounts from user namespaces
->       fuse: allow to set fs.fuse.userns_mounts_disabled at boot
->       selftests/fuse: add tests for fs.fuse.userns_mounts_disabled
-> 
->  Documentation/admin-guide/sysctl/fs.rst            |  25 +
->  fs/fuse/Kconfig                                    |  17 +
->  fs/fuse/cuse.c                                     |   6 +-
->  fs/fuse/fuse_i.h                                   |  12 +
->  fs/fuse/inode.c                                    |  39 +-
->  fs/fuse/sysctl.c                                   |  41 ++
->  .../testing/selftests/filesystems/fuse/.gitignore  |   1 +
->  tools/testing/selftests/filesystems/fuse/Makefile  |   1 +
->  .../filesystems/fuse/fuse_userns_mounts_test.c     | 514 +++++++++++++++++++++
->  9 files changed, 654 insertions(+), 2 deletions(-)
-> ---
-> base-commit: 5dff0c81e94cd72d52bdfbb6044462c1be10f8d0
-> change-id: 20261207-work-fuse-userns_sysctl-a54d9cee46b4
-> 
-
--- 
-Simona Vetter
-Software Engineer
-http://blog.ffwll.ch
