@@ -1,99 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597608;
-	b=rH8N0Fs03VcJNyjuXLYUP02ciDBkjogRYvzy+KeWMiLfTP6BkIHYZxBOlS17DsSFJY7f
-	 34d7a75lsmO578h/CKoW1cM/61SGxCcqHmxWKfCZU6yLloFfJ/O9JwcABd2Km8u4w1ZQy
-	 yKF+v5b0xypNpU6wgebzRuMFc409AZNKGZg6yGFzXq7SzHt+NRYKYWHYiNdxv/5byS/S+
-	 5Tz3Np+BPBQWJFuPu7t6Oh3fjNKkqjtO8xSkvykDe7QuhhuXZ1LYn1f9yTS0kCPxn4w64
-	 rss29mDyGYG/gubFlxN1wCVVdAb4Mq5jBt5opY/teiW7JdNHjNobOntgZYHS3Rx+wwQ==
+	t=1797598818;
+	b=mAOl22vrdFw551UYIV2rHKeQdQdavqPeOs6umJJs2LhUolZy12eoCzw7ryCaXRghSufr
+	 0Bowa4Y8d60fDJJwTHtx/3CKhG3ToCG870LWt9yi1YxVmNW6oOf25VHIyZy6A/5C/kH+e
+	 hU6pudvUVpKuRTROxD0waews1hSrvXzw/Z9yWkdy6sDsXpuOVtMVX3WurVRXO3WtnTGpG
+	 QPm55pX6UrvYx41azrRfT/XZ0F794m6z1rpGFpARw8DZfAcgqxd8VoQ1cXdocm0lcoU4F
+	 acXWCHJ4A1Qe5lV6XHusTUBN2fGZRU28nNNuOQmuINz4mTiHrZ1BMYqx4jE6hv22k6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597608;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:content-type;
-	bh=QOS896gHTRMfmXxG7ohTIXlF9bG5s5SVRlsSa9wFG4U=;
-	b=lDqCgEUOFqLy6tQUbPu1xyWUZ+hTY+3y61LCYtjQbQNQJMsKmQAVodSUOQ+5YDR1SG/r
-	 qhZwr1jeXmlvUKQTacCgQWhUyY0P6bEV+Z0FFVSPx3G9aWwme3Gd+5hVAdw/BDxpM6nQp
-	 zkG5r8xRSlTzR57CVr+o+oSp1rgUPOhWv3NXICvIlEX4q/mpCC9/x8kYhLn1aJuHiNlws
-	 bofb0y4VewlvQ6y6tFjHjPRu/ICHI6c1APtzGFVHFIEiU6PiDdOzHFPftOfdIXZ07lVx9
-	 9Q0ZrtbdupTgaFi+XBM3MhslBpeyby54WAKL4WutoLuLvhRs+i/hOFHwZzDYE27EQ6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598818;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=u7nuYueewnLSg+696vdmxOqwBCZ1e3uiTm0YCuXP6Z8=;
+	b=hboGGh5m70iiFWhpoat9YnjpfCW58R01I1frCNPVFpSi9bNL/m9dnvp9Ydv4yEXAsaUA
+	 llU5zUcPWyJ5xbQ5X7D1xTbqXZj8x1jIDZo10ZPhKGJMBY6mAC9NvyVKiNDYmgmRhMt26
+	 LUf61oKLIAJ1+jPoTzJHhocUJ/k8Ka8CJM86KpdR1i7LQpkFXyD1V+Uxo8b8Z3lFKv9gb
+	 Q70lZOPiSE2oTCQd4zhFYCCVbDBtjainEeTI6lJ0h1vpQdsIxl+FBv/T54n30bmLh2O3t
+	 QLpW5o9Fu+kdi9lBCF34/2e0oMAdcMHazqS1q4K3gFGqsZUZZ0uR7NhdWeFCzV+Zv0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gcbK3BkV;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQhoRVst;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 312B5606A692
-	for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 12:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 312B5606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21680606A691;
+	Fri, 18 Dec 2026 13:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gcbK3BkV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797597607;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=QOS896gHTRMfmXxG7ohTIXlF9bG5s5SVRlsSa9wFG4U=;
-	b=gcbK3BkVjbTyZMZfna/qWqnmp5oU25qQiP64r5ZgUlSeLRG23hX6RnDPFH4XYH6Kvrzqhv
-	8+fdlT5p1iNvCvHfdX+a04CzddNi8yi2QIrIpOSA5gT7rBfAXa0+hmji+CAwsRyiOolkXy
-	Q/9EAkzqXXnWxxHLvLYMAouaWeopEok=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-596-khfW8voQO1GVhONtPfq1iA-1; Fri, 18 Dec 2026 12:40:05 +0000
-X-MC-Unique: khfW8voQO1GVhONtPfq1iA-1
-X-Mimecast-MFC-AGG-ID: khfW8voQO1GVhONtPfq1iA_1797597604
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4deca7972c7so1793350f8f.1
-        for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 04:40:05 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797597604; x=1798202404;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=QOS896gHTRMfmXxG7ohTIXlF9bG5s5SVRlsSa9wFG4U=;
-        b=N4c0TQGi9NgSuDpfuLnMB2mcFkWuG1OjYs4F0JF6pmb/nk4A2TW0y0CrfPiWtmT3NV
-         StbZEyY4u2DfQyGiVqCIjp+OcDycEltWJvILOq0dRjYfJQym0GGbJvylZrkWQkJcEDyi
-         QkJkzV9DGljakaAA2J2VjZX6Q/N8dp5jI+LAzMNXnyw91VGlKVkI6wrohmg/Tfd+ntfL
-         5wojihV8hAOFOXWSqvspms793NHM08UCZ4mjdpl0WAEz7r/tqqAsuELuIPu3aESRd0cA
-         AYjgpV1AbemHv7olzpSmzNYCT+rx0kDlQwgzlSJTPbZFxIqIPVAr4cabFjtO5dS8HZ3A
-         RzyQ==
-X-Gm-Message-State: AB4q+uEW2y5R2fxEpT7E3TJ9cDPmEf4XvG2JNHr18INKPyN8oqexDZuV
-	ktV5YqfjzIviHDZxHN0vT8ZiQ91NPFi/xAqzwAG2L4/6mvWRhCgFZp2s/7TBWz8dzzWF9HqEpOD
-	kngDVogQqMEqcHl47Mvq7+9/IrrkFjCDi5MXWh9pg3SmGqn693Huw9n8IrfN4tgEhXa7IadhDvS
-	Fc5Xj9TdTU24PD4ogJM5TN3YWZKTlAopaiBvBbCKPwdlIsK+M=
-X-Gm-Gg: AZFdTZdE/cudiHzF7psG70W88hI6v8VHdC+NhytCm4yxXbi0EQ1J1rLvgGEA3/CYGnz
-	r95ut24jnn+AYdSg+fKETqvKiHBkqGgZylxlyDxwI0bRTRzXqvxg3oik4btvOSSvfnmB8Ygea6i
-	+4rqa+n2NxJY0QcC14c93LAJg/yDjLmHRVM0JNEltGjtKwgyg1ez1pqhl3QG/6ZHOomQJDEGzkD
-	hpDA3N9iU+5K5KGoZl9Flm8KR4Nj4WcrncPy97ZuzBPTTDVPYzbptdIdwb0T2ndbwxzqhExaqSd
-	pUAVbQLwUgJJUFXyzEcAY3nvBwBgwQgb/F7gmW3Ox2d7mWfNSMto37roJJ0fwuVKl46KU2qPguy
-	BQwPrgYD26XlXe/oGxMVfdcdY1c9GZmIcsoVRH3DYWCyl+8Uhfrmx7d5lMM6A5eKMVmlZFRjTrJ
-	LPpvXsp4PY3diJP3W0295i17g2g0hpwB/b+den4lZ21E1qSw==
-X-Received: by 2002:a5d:5d0a:0:b0:4ec:c9bb:3842 with SMTP id ffacd0b85a97d-4ed71b4aa41mr3032599f8f.48.1797597604423;
-        Fri, 18 Dec 2026 04:40:04 -0800 (PST)
-X-Received: by 2002:a5d:5d0a:0:b0:4ec:c9bb:3842 with SMTP id ffacd0b85a97d-4ed71b4aa41mr3032542f8f.48.1797597603885;
-        Fri, 18 Dec 2026 04:40:03 -0800 (PST)
-Received: from mszeredi-thinkpadt14gen6.redhat.corp (84-236-2-109.pool.digikabel.hu. [84.236.2.109])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eca70db00bsm9169217f8f.1.2026.12.18.04.40.03
-        for <fuse-devel@lists.linux.dev>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:40:03 -0800 (PST)
-From: Miklos Szeredi <mszeredi@redhat.com>
-To: fuse-devel@lists.linux.dev
-Subject: [PATCH 8/8] MAINTAINERS: add fs/fuse/dax.c to VIRTIO FILE SYSTEM
-Date: Fri, 18 Dec 2026 13:39:55 +0100
-Message-ID: <20261218123956.502621-8-mszeredi@redhat.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218123956.502621-1-mszeredi@redhat.com>
-References: <20261218123956.502621-1-mszeredi@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQhoRVst
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD70F1F000D9;
+	Fri, 18 Dec 2026 13:00:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797598817;
+	bh=u7nuYueewnLSg+696vdmxOqwBCZ1e3uiTm0YCuXP6Z8=;
+	h=From:Subject:Date:To:Cc;
+	b=RQhoRVstrX7kv41KFWAM4s08cN4lO2czVWSh6NvJpBGn9wi2pV6LNWGtOsvohLkse
+	 NN90DIKk/S9inLdlU+floFMh1DJ/Q8BrgjeijGd9CNt6qjJ6qFb8HxIATJ+5O5BNh/
+	 0O7P9EfRcwvvAaiL6xzObqauzrig3LXn1qBCHnbrJ+Pw7/RFy2KU3UCvlaxZWK8B9/
+	 +9mtGDUlflCidVn9aVcbT7HATK3Pr/muFq9CweS8SfHiEkwmxiUJyI7vkZoOijaRTK
+	 mcpLxI3IC1+y3V5SD0+sYd7qBPzzkXPYPhdnZBYsPnj8M0Ev1TpJzqk5fOd92h3dVB
+	 Kf9V3rzOuiW2Q==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH v2 0/5] namespace: treat invalidated names like removed
+ ones
+Date: Fri, 18 Dec 2026 13:59:51 +0100
+Message-Id: <20261218-work-mount-trap-invalidate-v2-0-39cc891d60eb@kernel.org>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -103,32 +54,119 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 6i33UbCmnPlzrex5ZTTn4jx7CxyBZJKvqYw2n7l1Q7k_1797597604
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBBFr2K6dkiLoOLKexgWQxmgiq2Z1qoh3
+ F2KF3D5/v95+ZPwxIa8OG0mwRSNN84ukG83Qg9oewLTLixyme9VrhS8HN/g7p42QGB8gLERR9N
+ iIKhKpYvyqItGtmIRPJg6817ll/rH/tlcSYdkTIsGPUHDaPWQoth5OGRltupTPxgfHH/Wd1Elz
+ 19HogIJsmoRqUO569T5RmxpzBz3op7n+QuT8CpK9wAAAA==
+X-Change-ID: 20261211-work-mount-trap-invalidate-951c458c4b0d
+To: linux-fsdevel@vger.kernel.org
+Cc: linux-btrfs@vger.kernel.org, fuse-devel@lists.linux.dev, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-61706
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4630; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=LXtnsb0GfZuAbFInoeNk6zOVh9HsrtVpidFk2V2Quvg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJS5TrwCtNR3+66HRFLUZWDbcsloxd4FyGpjqL
+ IVFR0P6/r6JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayUuUwAKCRCOsFbVPuyx
+ LdvKEADPlLId62L+lSXmRi/RRqd9KvOt9PLWNoEU8SysPXSaEMY7O0NVB5WxF59IiA9sUEZZGAW
+ 5hv/BnE/ldSTAJWYbA/4TUzsT0rp4MFjS8WHLSimDO/VZtuaOduK8q+HNuvM4E7IscaC2pTTImG
+ Al1DhpNU+HJY5gclI547FGDR5OQsbnZHS1CLvCHuZFDSgeClY0VQmdpNXhZpns2tGdV6RRBI6s/
+ 0XQvqtHcTkr74zroSkfuUkyntkI+De4aUUmdxnM8YFRK0GvEyz+/vP23nO465/rFvWcYltZs9cv
+ pIVUEPDFpZIr+EtxW7gFWUQ+hgUfGaraPrBo8eXLyg68lQXnznkzewyOKpaLqHLQvZlNDvE8UpJ
+ ebciQXszKfQtbypzLlr82iw0aE0nbRsaaVF0/at+S5tP5oA6Uxt82AQfzEtI/fI2kn0DgTKSuQa
+ IYXbSNC6lGPZDpyhWNlC5h3DMGox3vEvx/6vO3YL/S7PbR4oZbP7WBVYd4+urQOht/X1QsWyG3V
+ 77ApyjxTlZTaqcLkItwUKvHNXfnjw69PNtpiTwSqXNGHXv/Zh04x111VxCaNQQWybeCsv5l1iv6
+ +S2qV/Oq8JjRLZah7jRLo250eQN/HXJ1QDSEW6GK+2vXnRv91kDRy/1gwAgWgT4EPWxqojbLmCP
+ tT+caHxZYU5ocXA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-fs/fuse/dax.c implements Virtiofs DAX (VDAX); this feature is virtiofs only
-which is codified in the VIRTIO_FS -> FUSE_VDAX -> dax.o dependencies.
+DCACHE_UNCOVERED is only raised for a name if dont_mount() was called on
+it before __detach_mounts() ran. But d_invalidate() gets to the name
+first in a lot of cases: a failed ->d_revalidate() on a network
+filesystem, FUSE_NOTIFY_DELETE, btrfs subvolume deletion, and debugfs,
+tracefs and binfmt_misc removing their own files. Then a walk that found
+the name before steps onto what the mounts covered. And a bind-mount of
+the name shows what was mounted on its root for as long as it exists.
 
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+d_invalidate() can't tell a removed name from a stale one so I stopped
+asking. Every name that is unhashed in __detach_mounts() is marked and
+the mounts on the root of their parent stay. For a stale name we retry a
+racing walk with LOOKUP_REVAL and a mount on the root of a bind-mount of
+it stays now. Everything reached through the name goes as before.
+
+I looked at a few other ways to do this:
+
+(1) Mark every name but still get rid of everything on a stale one.
+    That fixes the walks but the bind-mounts still show what was
+    mounted on their root.
+
+(2) Make filesystems call dont_mount() before d_invalidate() when they
+    remove a name. That doesn't help when the server removed it and we
+    only notice in ->d_revalidate(). And every new caller would have to
+    remember to do it.
+
+(3) Don't unmount anything in d_invalidate() at all. That changes what
+    users of every network filesystem see when a mounted-on name goes
+    stale and leaves mounts behind nobody can reach anymore. That's a
+    lot bigger than this.
+
+Two filesystem patches come first. fuse would otherwise fail
+FUSE_NOTIFY_DELETE with -EBUSY for an entry that is the root of a
+bind-mount with a mount on top. And btrfs lets a task with its current
+working directory in a deleted subvolume look up the names below it
+again. No mark helps with fresh lookups so btrfs refuses them now.
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v2:
+- Clear DCACHE_UNCOVERED in d_set_mounted() instead of in
+  mnt_set_mountpoint(). A d_invalidate() that ran between the two
+  skipped the name and the new mount ended up on an unhashed name.
+- Make get_mountpoint() go through d_set_mounted() for a dentry that is
+  a mountpoint already. The fast path skipped those checks and let a
+  mount through below an invalidated directory. Retry once if the final
+  mntput() of an unmounted tree freed the mountpoint in between.
+- Clear the mark when a name is hashed again with nothing mounted on it
+  or when its last mount goes away. A removed name keeps it until
+  d_delete().
+- btrfs: Refer to the right commit in the Fixes: tag.
+- fuse: Refer to the right commit and drop the mountpoint line from the
+  comment in fuse_i.h.
+- selftests: Add tests for mounting through an fd below a stale
+  directory and for a name the server replaced. Check that the
+  revalidation took the mark before the unlink returned. Bind the
+  loop device with LO_FLAGS_AUTOCLEAR, skip if the loop device nodes are
+  missing, avoid 64-bit atomics and fix a bunch of cleanup issues.
+- Link to v1: https://patch.msgid.link/20261211-work-mount-trap-invalidate-v1-0-09daaefa03f1@kernel.org
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 38fdab4554c6..322b7ec0a442 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -29684,6 +29684,7 @@ L:	linux-fsdevel@vger.kernel.org
- S:	Supported
- W:	https://virtio-fs.gitlab.io/
- F:	Documentation/filesystems/virtiofs.rst
-+F:	fs/fuse/dax.c
- F:	fs/fuse/virtio_fs.c
- F:	include/uapi/linux/virtio_fs.h
- 
--- 
-2.56.1
+---
+Christian Brauner (5):
+      btrfs: refuse lookups in a deleted subvolume
+      fuse: drop the mountpoint check from FUSE_NOTIFY_DELETE
+      namespace: treat an invalidated name like a removed one
+      selftests/filesystems: test walks racing d_invalidate()
+      selftests/filesystems: test mounts on names that a filesystem removes
+
+ fs/btrfs/inode.c                                   |  12 +-
+ fs/dcache.c                                        |  17 +-
+ fs/fuse/dir.c                                      |   4 -
+ fs/fuse/fuse_i.h                                   |   1 -
+ fs/namei.c                                         |   4 +-
+ fs/namespace.c                                     |  55 +-
+ include/linux/dcache.h                             |   2 +-
+ .../testing/selftests/filesystems/fuse/.gitignore  |   1 +
+ tools/testing/selftests/filesystems/fuse/Makefile  |   2 +
+ .../filesystems/fuse/invalidate_reval_test.c       | 833 +++++++++++++++++++++
+ .../selftests/filesystems/mount_cycle/.gitignore   |   1 +
+ .../selftests/filesystems/mount_cycle/Makefile     |   2 +-
+ .../selftests/filesystems/mount_cycle/config       |   1 +
+ .../filesystems/mount_cycle/fs_removal_test.c      | 501 +++++++++++++
+ 14 files changed, 1403 insertions(+), 33 deletions(-)
+---
+base-commit: a0c7ec6d5a6c1543b624612592aa43e0fc5ad03d
+change-id: 20261211-work-mount-trap-invalidate-951c458c4b0d
 
