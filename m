@@ -1,96 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797616957;
-	b=fh+b+RwulxuzR9PzzhdYaPWEejIHXa14r0A2VDHchEtK5TiIEcYQ8yMZmIaFgK4haN8m
-	 s5nQPia/5dabyj2dUVlsrVsMF4aaJn06jKxV6vkbp1+lUxDPTyq+1s7O2QD0AXot+osk7
-	 TPHbZNAKB9n49lIkDQN9Hw/mPzi6DKSxXYRfOAJrREURbTleHxxN+Cqfu8GgDZHAXteEn
-	 rRf1s0+etvmOSWVuzKqOKfBnJSsuTfWTnkVpqKgPYIv2j4O1VBU65z1WO+AC7rS2gJD7A
-	 HNK4mqBPiNWC5mTxQ1qqefOtJeIfzANwBh8F/AV5KF+HufBd+RdfOvIPHWX+eAfgghA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=AeBJ6gjM7RXrzG8cr2usjVTAwE6aZ+2Dn7JZQkMIHXk=;
-	b=grizNRBDpUhsbuClPyaZr65ZijuYdi/W60+pn6iLIYUHCnorgxAsEbhUJfNPRnYGfw3I
-	 AuQnrVxHpRRMvUXsI2JmQyiZhu1nMW9NnnVrbXdevUH5LWwI9X/EfH6IS1QCqOKaEjYvD
-	 cClT0flBorpudn9jjliWBtSZC+QXBlipyZ8aCPdhpigNBg1U89ZK4CVnaJnmgV52BRAUo
-	 IXwrYK1fAldCs+s9WoUaAJ9wMBjSZoy4O1Iibrrdqudaq5XrOaIBOcf3LInLDlRu8gs3O
-	 pctJmjjuOkER8c6XYKycbIKezrFIiFAGlVwwqSjICTuC0uIZjr4M44q8OkKWeTDyrpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szeredi.hu;
-	spf=pass smtp.mailfrom=szeredi.hu;
-	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=GSGraquC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797617216;
+	b=zIinJ4KX1Y+wUr63QJq1tuKC9AnGoiWWhGNSUjQh4opTpy7J3y9wj0pqm0VvKcwHFiqs
+	 mL6wVmnnutNjhX2PUtZEb0PO8t0tRR8s6MdwSamNKAMo+G2u+wdJBsn3E9lNKI7ZegaoJ
+	 HJAr4BYQDT/hzzPNdDUk89YZwyuensU1nzL60hXX2BepK2xXYK6U9Mk7PB0hei1mQOa9F
+	 QeLFWZ3uY+fKjNSMF49VKtUROr1ASMb2n2QgAFtPY/FpeFwB4UNiUQpRpagnC7sb/InJy
+	 OhFW3RS+bv002wBdVrlR7/35OqbfwCEPPxXRCNGVDTb8u9PRzkxCLrwKwslrYsPGRwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617216;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=qrpdgEXvHsRE6AyjhOVXMLAs7d+7opyYvfiSzDosg8w=;
+	b=YXF731kuaco4smADs5cukEAOs1DCoKKq43ca7bOHgo0vXPVdDAEwANSeSNWv1slHnSLg
+	 poriSPp8TxDdDXQN5StgWEmOHvFkJUo0D23+jYcXaqAFBrEgvMji8PMNUhFYUV5z9XUsz
+	 q8vVSvwM0gklFaiX4E4DXdM97g5GfGsnAOJRj+5Y0LQjIPeW5y7sl91qMGFz475FBpmLG
+	 lwvSeypCbR2KDrKFkQxisd+RjsFkPbx0q3ZSV7BXQX/Uq06yNOg6/eGZAJehbk27J9ytd
+	 +ugfE45j4vALsNOQH3rDFWuS6xCybU59kE0PZNexsAxXlkYaf/XAJAAJ35Y2GM1P/Gg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2BztZnh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC11606A684
-	for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 18:02:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CC11606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E2D606A32D;
+	Fri, 18 Dec 2026 18:06:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=GSGraquC
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-921cf98f9e4so10873716d6.3
-        for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 10:02:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797616956; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mTwRSraY0gb/5xSEEuUEtSJQxV3Kb4W06M3KYZrzJV5ZciR56QIhamro3nJWe3dYWD
-         D75CCh1cofYEwiM6FLmh/dpg3f0nw/E+Gfoc2uJ5501bYEkoSzHbcaUV6WZbyruO3lvh
-         ESHaOQuyRd1EXJd02u9x6cFzgM1yA5in1XGn0NdSMPwZdzmnu0H9W0D9qM/ZPZPFQrkW
-         zY84w4bpwn2x+bRT6+D/Gie9RgPVunFrSD9Xneeg12RCJVroO9vZgfyZwIEvp0T9UMjG
-         pjdo4FtGgFsHgGg8mVHflQx03QRwmW+dIdtMIYVqIg4KhWUa/1+YydT8t1bK/hAN0qzi
-         TJVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=AeBJ6gjM7RXrzG8cr2usjVTAwE6aZ+2Dn7JZQkMIHXk=;
-        fh=hT/Pa/QyCHIPXBtdrn/gdawT9KWe6oDd5UO6+/uKumk=;
-        b=kZnMQmS5V8Kpj+EPZsASOzb1fVrptuG1/Y3dJDWKzYLSo2QFN1ZxVGAzs7WFoj/ZAR
-         RCy04dR1QiwUFt5h4/nCTiusEqRodteidRxW/onR/mhZuxfWzdYZrPMFbS0P9s8csvuK
-         Gjvy/lcQm3/Xv+mpt7yV9rCFCcRraZaC6xMBlyn6ungMyDSRqoh0+hDY8nsBC4yDSbeG
-         ZFeaojoNkHHWoBufdDULTq9zwsYx7PM1pxhH2CL24Vgq2kt/ICWVSQGBwFsgCZN/UGae
-         4Hl1iVbtEUDJqwNZ1KHLmxYSqNZaO7Z40jolxoCUVwJvdB7K5R63T4soA3/byuakThZl
-         YG4w==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=szeredi.hu; s=google; t=1797616956; x=1798221756; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AeBJ6gjM7RXrzG8cr2usjVTAwE6aZ+2Dn7JZQkMIHXk=;
-        b=GSGraquC/1UWKX8BWOTzAQy850hod/Fi+TMqx5e3ff+Rq6ctDq4E2CiL6CXM+At7Wm
-         lcOWUxeJ1dzzpn5I0wgZNA+trl8EfdSydjzPD9Rhf1mxSXR7us9m/CYew0u4y47bJASB
-         2oX5g2hMQiZZ/CbxBdf63P97UUe6kO3PVRyFk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797616956; x=1798221756;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=AeBJ6gjM7RXrzG8cr2usjVTAwE6aZ+2Dn7JZQkMIHXk=;
-        b=XPmdzVBuHAxpaq/bQSzyG614+wiMpfy3s4o74TKdBGb5UBhIMjPSTHTN5JvCR3fnX3
-         U3QaBaasbGEnPcT03LEwDwiBQKfxjstgCpHKhRUnVDVLYIaf/D9gSktzcNxwDIoLaqwy
-         16mAJYXm/UhtepgSxgHEVBuVWxNIwKxeenzGMB8ivBqMxogljn49AFsIiYgVavS/fd+z
-         bWi9BzRoyRUhjal7NbhRlVApgRydpyuJZXw0zXawSXXprY9wZgdcDcbP2PXi392MgYZc
-         0HUbEn57fq46HYGJ7e1+bV96jt5UYcXcacVFUsIFOiHAvoecsFFga4k36Atie8iFRdTc
-         OnCw==
-X-Gm-Message-State: AB4q+uF+r3eREcMb8cffBeRFNN5joh9HsVtz/eOLn7JrjP5S9FVsl37q
-	tzZKE8/FDsg3pRKZeR2Nf7Br0HaLK1cAAOOyINPwXgKIW33mp8QGaAht4PdYAl/Xaj4v+ML5wJB
-	mpbNzbhu+J/zWdxPjAB79iS00dcGgU3pNXGCQxwJnuw==
-X-Gm-Gg: AZFdTZcEBFI1pPKtlAfWzhZJ94nfSEk/TUUON9fxkSAgzrxtxabdedE10TEiD0e/6VS
-	0lxANRBMvfE5KIhp170TY+pcFiiHZ/A4+1h1LaTNaGcn4Ar37PrdjEZ6j99zuMuT48qfAwNo9HF
-	A29rKOnJdqQS9yKd1ngL5Qkccq4GApcVhaMXWMVwLfgpXlgOsXYlCV/w6B6sf26FBuU4PfjSqKW
-	hg4XCsHLM6wYcwbFWJGYCMoGCqSWUoY8lD3kIqhXZrVZylP69Nt6g8GweHn/+T5uZ2ngzJ00sxR
-	xdRccOB0yEyW4u/E+rsf5SCTlwU+Yqe+LEjRJupt97TLprLd4ntuu8ePK2Fh3KtQSy9dDV1WS0w
-	FhSYdlm3mfbWu6FbBnsQlQImQFfdsNWGgQtvzf9BC93+6BdoqKr86EpUGkepChVjVZB+j8kTKWp
-	UnJCH3o5Bt5S0Z
-X-Received: by 2002:a05:620a:ac19:b0:94c:a02e:77dc with SMTP id
- af79cd13be357-94f11812ff0mr914538785a.41.1797616956114; Fri, 18 Dec 2026
- 10:02:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2BztZnh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8954A1F000D9;
+	Fri, 18 Dec 2026 18:06:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797617215;
+	bh=qrpdgEXvHsRE6AyjhOVXMLAs7d+7opyYvfiSzDosg8w=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=E2BztZnhAg9mkpWsPzoQk5a01Jmj5mSA4IGDKEiKQrMClgRg117Nalm3V2SXTne0y
+	 e0sw1x3Dftc4NbJITCebKHESS6Ci9nXMNOgkWAnT7EXAGjXfVfxyEh2OAFiysHzRZV
+	 iemSOqOa05Jo6xY+efSQoZ/7Po/w2Gtws4wN3TMGSTlytOUfKzKL2OiuHL25IMtRMi
+	 d+gzI6ZYw9ZuvdIFlGqPb0xAMLhFMIfw8HBFTsr7FP2c8gzps2RAZZggVPAcvkd2IA
+	 lTH8ih0Lxv8PrExV/JQ0jbAAV8JrWHD0tCtN0Rw8wvA3hMm+MVeq5HuTbC6IvT5Ok2
+	 he57m7kas6lMw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FCBC392ECF3;
+	Fri, 18 Dec 2026 18:06:55 +0000 (UTC)
+Subject: Re: [GIT PULL] fuse fixes for 7.4-final
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <CAJfpegvTnTVFqpPFaQpOQncZy0xcSEK=z9kz-NTWz-cR-f+hPg@mail.gmail.com>
+References: <CAJfpegvTnTVFqpPFaQpOQncZy0xcSEK=z9kz-NTWz-cR-f+hPg@mail.gmail.com>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <CAJfpegvTnTVFqpPFaQpOQncZy0xcSEK=z9kz-NTWz-cR-f+hPg@mail.gmail.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse.git tags/fuse-fixes-7.4-final
+X-PR-Tracked-Commit-Id: 5983268911d2a13d417856b573bf181109798a63
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 21eda3ea57c561749b61dfd15776c6da0dd9dc74
+Message-Id: <179761721400.1850146.14728234639973116838.pr-tracker-bot@kernel.org>
+Date: Fri, 18 Dec 2026 18:06:54 +0000
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, fuse-devel <fuse-devel@lists.linux.dev>, linux-kernel@vger.kernel.org
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -99,35 +67,16 @@ List-Subscribe: <mailto:fuse-devel+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261218170435.901059-1-jamz@amazon.com>
-In-Reply-To: <20261218170435.901059-1-jamz@amazon.com>
-From: Miklos Szeredi <miklos@szeredi.hu>
-Date: Fri, 18 Dec 2026 19:02:25 +0100
-X-Gm-Features: Aa3M54oDpEfzYuYIwQOxngXJF63yVqONu5qoMmKDQhzoXMt8KbUK20bXk7_1h9g
-Message-ID: <CAJfpegud64bbgEoSBz+JyCSKC00udXL-gLJiQgQUBJCzQ+53-A@mail.gmail.com>
-Subject: Re: [PATCH 0/2] selftests/fuse: fix the FUSE_OPEN_ATOMIC selftests
-To: Jimmy Zuber <jamz@amazon.com>
-Cc: fuse-devel@lists.linux.dev, linux-kselftest@vger.kernel.org, 
-	Shuah Khan <shuah@kernel.org>, Bernd Schubert <bernd@bsbernd.com>
-Content-Type: text/plain; charset="UTF-8"
 
-On Fri, 18 Dec 2026 at 18:04, Jimmy Zuber <jamz@amazon.com> wrote:
->
-> Two small fixes for the fuse selftests in for-next after the
-> FUSE_OPEN_ATOMIC series:
->
-> 1. atomic_open_test.c was missing from the applied selftest commit, so
->    the fuse selftests do not build. Add it as posted in v9.
+The pull request you sent on Fri, 18 Dec 2026 17:51:53 +0100:
 
-I did run that test, but of course it existed in my tree untracked,
-not sure how that happened...
+> git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse.git tags/fuse-fixes-7.4-final
 
-> 2. write_extend_eof_test and writeback_short_write_test answer unknown
->    requests with -EOPNOTSUPP. The kernel falls back from
->    FUSE_OPEN_ATOMIC on -ENOSYS only, so all their tests fail. Answer
->    with -ENOSYS.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/21eda3ea57c561749b61dfd15776c6da0dd9dc74
 
-Thanks, added.
+Thank you!
 
-Miklos
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
