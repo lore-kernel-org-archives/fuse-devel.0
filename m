@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797597608;
-	b=4prMs0mxKSWeR240lwj4R+SNfxahCUiFdu/n0B7KudoHUdx3gZrnDZzsZva22IUfW2xJ
-	 A0iC+YEYUDT9jPdT+gutCgwf7nmsoBO/sQ0z/Ndm/BPZpJkdtbstOo3KkM32IQUVDR9gH
-	 vpo7CPjx3fVCdzRXhHs3On2kIgrgetyg3TfZ2oKnMdWhyyG2xLjCeibhA7vMzcx7o2AIz
-	 L4TxN7LzvphmqwyfAbiyaaONZp+cetrJL/MVI6z/3gMgSmwYdMRdYFofsYzkI9/VxN8Zf
-	 3VxEYPmEGg14rMnuaUnhzOahg6UhUi8323f2iLflCqqrKcgGTt6pVSQsTSUj4tgFfeQ==
+	b=rH8N0Fs03VcJNyjuXLYUP02ciDBkjogRYvzy+KeWMiLfTP6BkIHYZxBOlS17DsSFJY7f
+	 34d7a75lsmO578h/CKoW1cM/61SGxCcqHmxWKfCZU6yLloFfJ/O9JwcABd2Km8u4w1ZQy
+	 yKF+v5b0xypNpU6wgebzRuMFc409AZNKGZg6yGFzXq7SzHt+NRYKYWHYiNdxv/5byS/S+
+	 5Tz3Np+BPBQWJFuPu7t6Oh3fjNKkqjtO8xSkvykDe7QuhhuXZ1LYn1f9yTS0kCPxn4w64
+	 rss29mDyGYG/gubFlxN1wCVVdAb4Mq5jBt5opY/teiW7JdNHjNobOntgZYHS3Rx+wwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797597608;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
@@ -14,83 +14,83 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
 	 Content-Transfer-Encoding:content-type;
-	bh=EO/j0MvGxcOJbukMPS+k1ZbistEhYeKYqXlsAjjTXY0=;
-	b=BkAUWqxknvhBP/sQBERAmQHUJAKNy1RwZohtQSrND0wQ4rxldazvOaUDvB5h4nlIQkS6
-	 lNk6V88palZ3MAkW000uMyHcGC1gF1A+jb28Av/+ioQhLfa6qobTa2X2yg09ydRall4cK
-	 4obuLMF9HtRps9s3LYeIeyFFo3iN7U+gXWiAle1ORnuVSbxwpybEubE0Lw5lzsqMdBVjR
-	 BiOttzEIzSIzt4VLlCGpd04BLf1qn8e9IhkoQy+9/+kp5Vo+Koz8vHH3u1ER6xI1vbp/0
-	 yXkUS1MOH6ijmsoBWo4HOI0UNPC5NZO35I2uUcurPg9IubKOQXRmqEt3YdCVJ0typxA==
+	bh=QOS896gHTRMfmXxG7ohTIXlF9bG5s5SVRlsSa9wFG4U=;
+	b=lDqCgEUOFqLy6tQUbPu1xyWUZ+hTY+3y61LCYtjQbQNQJMsKmQAVodSUOQ+5YDR1SG/r
+	 qhZwr1jeXmlvUKQTacCgQWhUyY0P6bEV+Z0FFVSPx3G9aWwme3Gd+5hVAdw/BDxpM6nQp
+	 zkG5r8xRSlTzR57CVr+o+oSp1rgUPOhWv3NXICvIlEX4q/mpCC9/x8kYhLn1aJuHiNlws
+	 bofb0y4VewlvQ6y6tFjHjPRu/ICHI6c1APtzGFVHFIEiU6PiDdOzHFPftOfdIXZ07lVx9
+	 9Q0ZrtbdupTgaFi+XBM3MhslBpeyby54WAKL4WutoLuLvhRs+i/hOFHwZzDYE27EQ6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gCW8a9KJ;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gcbK3BkV;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7988606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 312B5606A692
 	for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 12:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7988606A691
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 312B5606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gCW8a9KJ
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gcbK3BkV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797597606;
+	s=mimecast20190719; t=1797597607;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EO/j0MvGxcOJbukMPS+k1ZbistEhYeKYqXlsAjjTXY0=;
-	b=gCW8a9KJfMGz2fckQ+GZmMTgiPPkruacmeK2TNqrE0OpsBODSBf8L4+YxiyiO3wtLWf6wr
-	VLjCxLnsW2DaxiUA2zfG4ePaPOz3rgri7Y8Z6QTtVJnu/8MJKOuOWeMaijDXp3mZtg2v94
-	DxRB+VcK8oK1eyrdD2QDDhBmo/0e+Do=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=QOS896gHTRMfmXxG7ohTIXlF9bG5s5SVRlsSa9wFG4U=;
+	b=gcbK3BkVjbTyZMZfna/qWqnmp5oU25qQiP64r5ZgUlSeLRG23hX6RnDPFH4XYH6Kvrzqhv
+	8+fdlT5p1iNvCvHfdX+a04CzddNi8yi2QIrIpOSA5gT7rBfAXa0+hmji+CAwsRyiOolkXy
+	Q/9EAkzqXXnWxxHLvLYMAouaWeopEok=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-647-jqkuHpWBPpi5fI6yRVCwvw-1; Fri, 18 Dec 2026 12:40:04 +0000
-X-MC-Unique: jqkuHpWBPpi5fI6yRVCwvw-1
-X-Mimecast-MFC-AGG-ID: jqkuHpWBPpi5fI6yRVCwvw_1797597603
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4bbc86e1eb0so1560651f8f.0
-        for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 04:40:04 -0800 (PST)
+ us-mta-596-khfW8voQO1GVhONtPfq1iA-1; Fri, 18 Dec 2026 12:40:05 +0000
+X-MC-Unique: khfW8voQO1GVhONtPfq1iA-1
+X-Mimecast-MFC-AGG-ID: khfW8voQO1GVhONtPfq1iA_1797597604
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4deca7972c7so1793350f8f.1
+        for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 04:40:05 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797597603; x=1798202403;
+        d=1e100.net; s=20260707; t=1797597604; x=1798202404;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=EO/j0MvGxcOJbukMPS+k1ZbistEhYeKYqXlsAjjTXY0=;
-        b=Ffa+S4ikDedA24BmFJ0TKgHDjO5pj0OeMzLb3ogoKruWWDtCTs1ihfpCU7bH5+xRNX
-         LrVrohowdQHSAaOs1/PbMMKm6AijrZ4X/FgcjbWKK1ciy6qXJDyB7dfJ/bzVWym2iq1J
-         EmMXdZte8G5DBTIajvNdlNIOxOM6kWRVW0Ztlqof9awzKpvDEsXF0W7N11RTv+hbsGDH
-         wdiDRw4nd6soHLDGUuAqN9Z0djKzLhXfV9TggejIC24/igD2gAezpDu1zhvrl1myfMof
-         au6TjdsKuNOk+upy7SYq7tKvh4UaCAq1OixRvv4Diov0YH6bf2iCF7df39AErQtjlBlw
-         Pztw==
-X-Gm-Message-State: AB4q+uHceoz4zq/l1LxXtkR9ujOuv4lot1gLS343gUK0Qwp9QTYRfAqe
-	m4lSJzasKYaUZCglf7udH4dWjbqu/7w1BUKojSf0ACqalCikboEKXjNAtH1VylizWtQBobthOV7
-	SXYL6Vr9tdfYMNmjDrerszCJCOy3wV4HqMNSMthtxzqKAAeUgl6Jug4CKMqkR4kXlGbS/kLX5JW
-	bvMdCzM32qmuX8+aogIGIfCqY2KiSqBHxly/sXHc1KZ6ToxWY=
-X-Gm-Gg: AZFdTZdz+ofVTH/KaD/jJT/TabuEz5zRjlon2C7aB0S5L73qzauQzAveDrP61igAGIV
-	9HZ0WN/58OkytVKcyZ66EH5mrVS0nDRLXw/X7ERMEw3hydD7URTBd/h1L8mkmQrUGq7GrxQcUpu
-	NJbztHfSIVjw0oOo+9Ojb4caKxSCsA+ts/lnRS7XxnWl2UWNAI8jhCivqRZTy4T+SGe+W6kwdHZ
-	OXyEtePlwE35ju2aquoNoZy6EklP/p8tgGUjetKAI/TmehQktCoDqresS/iV18cG7zeZ+CBus0g
-	+b7xpOOZNFIU++/HjL/R+ZpfWZpLlk/0kFlqHXNDivzcTNrQdxjxVqDGMUjg81JnmxwyxA0IM7A
-	EqNHqZVGoJikKTf7+F+Le4uerUwj9AV/JH2wVpxLRiWVrdHJiPCVZYtTRERGPAq9TaBdN1NOl8E
-	IUy2x7bz//PftOTw5NO85jhXhh6fUsK0qkfpTV5udYxRaQCg==
-X-Received: by 2002:a05:600c:8b51:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bda5f3fc16mr33794885e9.6.1797597603514;
+        bh=QOS896gHTRMfmXxG7ohTIXlF9bG5s5SVRlsSa9wFG4U=;
+        b=N4c0TQGi9NgSuDpfuLnMB2mcFkWuG1OjYs4F0JF6pmb/nk4A2TW0y0CrfPiWtmT3NV
+         StbZEyY4u2DfQyGiVqCIjp+OcDycEltWJvILOq0dRjYfJQym0GGbJvylZrkWQkJcEDyi
+         QkJkzV9DGljakaAA2J2VjZX6Q/N8dp5jI+LAzMNXnyw91VGlKVkI6wrohmg/Tfd+ntfL
+         5wojihV8hAOFOXWSqvspms793NHM08UCZ4mjdpl0WAEz7r/tqqAsuELuIPu3aESRd0cA
+         AYjgpV1AbemHv7olzpSmzNYCT+rx0kDlQwgzlSJTPbZFxIqIPVAr4cabFjtO5dS8HZ3A
+         RzyQ==
+X-Gm-Message-State: AB4q+uEW2y5R2fxEpT7E3TJ9cDPmEf4XvG2JNHr18INKPyN8oqexDZuV
+	ktV5YqfjzIviHDZxHN0vT8ZiQ91NPFi/xAqzwAG2L4/6mvWRhCgFZp2s/7TBWz8dzzWF9HqEpOD
+	kngDVogQqMEqcHl47Mvq7+9/IrrkFjCDi5MXWh9pg3SmGqn693Huw9n8IrfN4tgEhXa7IadhDvS
+	Fc5Xj9TdTU24PD4ogJM5TN3YWZKTlAopaiBvBbCKPwdlIsK+M=
+X-Gm-Gg: AZFdTZdE/cudiHzF7psG70W88hI6v8VHdC+NhytCm4yxXbi0EQ1J1rLvgGEA3/CYGnz
+	r95ut24jnn+AYdSg+fKETqvKiHBkqGgZylxlyDxwI0bRTRzXqvxg3oik4btvOSSvfnmB8Ygea6i
+	+4rqa+n2NxJY0QcC14c93LAJg/yDjLmHRVM0JNEltGjtKwgyg1ez1pqhl3QG/6ZHOomQJDEGzkD
+	hpDA3N9iU+5K5KGoZl9Flm8KR4Nj4WcrncPy97ZuzBPTTDVPYzbptdIdwb0T2ndbwxzqhExaqSd
+	pUAVbQLwUgJJUFXyzEcAY3nvBwBgwQgb/F7gmW3Ox2d7mWfNSMto37roJJ0fwuVKl46KU2qPguy
+	BQwPrgYD26XlXe/oGxMVfdcdY1c9GZmIcsoVRH3DYWCyl+8Uhfrmx7d5lMM6A5eKMVmlZFRjTrJ
+	LPpvXsp4PY3diJP3W0295i17g2g0hpwB/b+den4lZ21E1qSw==
+X-Received: by 2002:a5d:5d0a:0:b0:4ec:c9bb:3842 with SMTP id ffacd0b85a97d-4ed71b4aa41mr3032599f8f.48.1797597604423;
+        Fri, 18 Dec 2026 04:40:04 -0800 (PST)
+X-Received: by 2002:a5d:5d0a:0:b0:4ec:c9bb:3842 with SMTP id ffacd0b85a97d-4ed71b4aa41mr3032542f8f.48.1797597603885;
         Fri, 18 Dec 2026 04:40:03 -0800 (PST)
-X-Received: by 2002:a05:600c:8b51:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bda5f3fc16mr33794535e9.6.1797597602980;
-        Fri, 18 Dec 2026 04:40:02 -0800 (PST)
 Received: from mszeredi-thinkpadt14gen6.redhat.corp (84-236-2-109.pool.digikabel.hu. [84.236.2.109])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eca70db00bsm9169217f8f.1.2026.12.18.04.40.02
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eca70db00bsm9169217f8f.1.2026.12.18.04.40.03
         for <fuse-devel@lists.linux.dev>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:40:02 -0800 (PST)
+        Fri, 18 Dec 2026 04:40:03 -0800 (PST)
 From: Miklos Szeredi <mszeredi@redhat.com>
 To: fuse-devel@lists.linux.dev
-Subject: [PATCH 7/8] fuse: check for bad inode in fuse_page_mkwrite()
-Date: Fri, 18 Dec 2026 13:39:54 +0100
-Message-ID: <20261218123956.502621-7-mszeredi@redhat.com>
+Subject: [PATCH 8/8] MAINTAINERS: add fs/fuse/dax.c to VIRTIO FILE SYSTEM
+Date: Fri, 18 Dec 2026 13:39:55 +0100
+Message-ID: <20261218123956.502621-8-mszeredi@redhat.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218123956.502621-1-mszeredi@redhat.com>
 References: <20261218123956.502621-1-mszeredi@redhat.com>
@@ -104,42 +104,31 @@ List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: LF0psMNfxFZ34oZr7opjAfb0pymsNXe18ytdrUTBFOc_1797597603
+X-Mimecast-MFC-PROC-ID: 6i33UbCmnPlzrex5ZTTn4jx7CxyBZJKvqYw2n7l1Q7k_1797597604
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 content-type: text/plain; charset="US-ASCII"; x-default=true
 
-fuse_page_mkwrite() is the only I/O path on a fuse inode left without a
-fuse_is_bad() check.  Every other data path has one: fuse_open(),
-fuse_flush(), fuse_fsync(), fuse_read_folio(), fuse_readahead(),
-fuse_file_read_iter() and fuse_file_write_iter(), as do the writeback
-paths fuse_writepages() and fuse_launder_folio().
+fs/fuse/dax.c implements Virtiofs DAX (VDAX); this feature is virtiofs only
+which is codified in the VIRTIO_FS -> FUSE_VDAX -> dax.o dependencies.
 
-Accepting an mmap store against such a stale inode and discarding it
-later is worse than refusing the fault, so return VM_FAULT_SIGBUS, as
-other filesystems report from ->page_mkwrite() on a hard error.
-
-Closes: https://sashiko.dev/#/bug/linux-db075ae1-a791-40ae-ab61-c15a74387086
-Fixes: 5d069dbe8aaf ("fuse: fix bad inode")
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 ---
- fs/fuse/file.c | 3 +++
- 1 file changed, 3 insertions(+)
+ MAINTAINERS | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-index e2e2c6ef886c..26bf3e4f018b 100644
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -2440,6 +2440,9 @@ static vm_fault_t fuse_page_mkwrite(struct vm_fault *vmf)
- 	struct folio *folio = page_folio(vmf->page);
- 	struct inode *inode = file_inode(vmf->vma->vm_file);
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 38fdab4554c6..322b7ec0a442 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29684,6 +29684,7 @@ L:	linux-fsdevel@vger.kernel.org
+ S:	Supported
+ W:	https://virtio-fs.gitlab.io/
+ F:	Documentation/filesystems/virtiofs.rst
++F:	fs/fuse/dax.c
+ F:	fs/fuse/virtio_fs.c
+ F:	include/uapi/linux/virtio_fs.h
  
-+	if (fuse_is_bad(inode))
-+		return VM_FAULT_SIGBUS;
-+
- 	file_update_time(vmf->vma->vm_file);
- 	folio_lock(folio);
- 	if (folio->mapping != inode->i_mapping) {
 -- 
 2.56.1
 
