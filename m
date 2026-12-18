@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621951;
-	b=RyFIyobiTY6w9BfSKqtlkzLZHnRvGIZ65PPkjekqDyUCqX6QO1zpx804o9qxuR5G/yoE
-	 QvRBsymzw2l3QVsGHsUmWnVO5x8qF/0Tm3JmLnM+AsidhgKdUqv6+ilI8z1YrJ/EtbBP3
-	 yE+sxHig5LxNfSv2vb3fKNHtQfBziBS882tJvMcpxyX9Jhxv7/wQoG43XShtIcrKra2st
-	 YqIIxjYSLFv7IblFRvOGld0XIipd9iJZUenrjq/z27rI1nYuUN9BWVLRvReZABMxwXUp+
-	 ecnLo146O6zuaEB7k3w1VMYtmM8ljNL3Ca8thQSRYSElNmwXzdNxlnxayZlAO9dp3nA==
+	t=1797623650;
+	b=OENBP97tXHXhk5gNuoEozpkRZNbC75FFWZUAjPd9bVCGsgRHoLLHm0mL1Z8X6OYpNpYG
+	 JaQ09Si3skvhOMYIsgtafGFFONpEExJwiLAXEPGKg6t1jA5mtyaOU8owC8T9RTAJo9TO5
+	 XrieucyUyQ23xuOt6ctVTUUNx3MKsWwlG1R3YLoSMsNbCnm9GiFjZmaT89TW8rVpTOxjB
+	 lQlUo6MGTJm23D28TcitmIatK4iGXsnI9XruygbXxti4JjAenX1uKrjJtPg1yA9zYqdCp
+	 5u9HDyKwby+kYzPEi76nQ5/6fZVhNpayyp8tkPpgEXlLEhY1ej3Yni098ReNkLche8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621951;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9QWACOTxQpX68AGud+jF2MAS2iJW0Bobq6ocFjrz+Yk=;
-	b=yPMS8ifuYr5IGmOcnr6yJf4lDnaCT9swvldk+Ju6lOD8uldHwBchQIBiHc3wWt4+fCdO
-	 fPPZfK2lrFzAYuvOdGZW2txxqDYIfF9OR8g40+8ajK2NrHWxVdgKMSBPwV9hVRBnKGYaJ
-	 YrOFiyElog5afk7AIVPDDcuPWbMtYjgBGZKogq8j9avMIghxyVGH2RjwUUY+SDT94zwou
-	 ZqB6Fhte0eLWKxgxQ8YZ4PsUymhubJdGfAbkgDAYKyKuTTSFYFmSDI3Ootr5X26McR691
-	 2JoVbH+8nMhWjVZKRekFlndxrrh3q+hO9kmqAK5HQIuddENZJ/itRx0rBNsZYhklIjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623650;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=PB2PdmWlPYkaiTCGzdxfUhMhu8vQTilM9/WB789rrBQ=;
+	b=Uy3KxSlnKk2nLfTiE48AWsqhWfMan2nh64UBE6maLqOezsdSW9ZAVA1huiorxt7LeABe
+	 E9vd5dQlVVdynVJV2A0n/3XyM8xIJ8wsHspJ5mqImMDTfJQSRu2HDoC+bL8alrIevIL7L
+	 2YAtDZ7SzLMKylGtLt9+8O50AaRIF0FTnw8/CNWxaUNjV0GIA1olV/7dIi2rEhHghwtRd
+	 de3sxE+lJiTyuWl7pw1oDNXRyw0QoXQyhlHuOfqwyRX1nL6yVwGJ2k/eRiAIE7dzwr2qc
+	 pf6g9XEJ0yT4aYfpe0zyuTGR70dhXejGUMR9o4fy3zkDdozqQXNFEucVDoWwWUi673Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyfIOxWd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Tg6nx+uR;
+	arc=none smtp.remote-ip=52.12.53.23
+Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051F2606D056;
-	Fri, 18 Dec 2026 19:25:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 430C0606A32D
+	for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 19:54:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 430C0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyfIOxWd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49ADE1F000DB;
-	Fri, 18 Dec 2026 19:25:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621950;
-	bh=9QWACOTxQpX68AGud+jF2MAS2iJW0Bobq6ocFjrz+Yk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=QyfIOxWdUGVgdh6BavmvkBj1s7G5M9VkoR/Cp5IaRZ73wUAmlp/n17SUe5RwXAx2u
-	 Ag2Uia1nmZaV4ClSgs1cnk/HL6+7Ljg0W02YWGXTnqgThJ3MMouJbNjXsYZGEEK8Iz
-	 7u5LshsRkDoVLBn/YUYHd2lXOhLCIvn2h+R7RATKOGF+dv2VpeO4iwuOg/0gguRIVb
-	 +Ldmdht5uM4UsC/Q7zMdzJC5EjruivaWeGvBN2K7gwtD4tLPkLd0c9ARjd11SwlN30
-	 JzVWK30UPRYRcr6XXGxl6D8709IjLa+xr3D9DLyEIqtmsakeABOaOU2z3DbyhEbw6r
-	 nUUsnnJha984g==
-From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:17:21 +0100
-Subject: [PATCH RFC 83/83] selftests/pipe: test a write() whose page
- allocations fail
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Tg6nx+uR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797623650; x=1829159650;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=PB2PdmWlPYkaiTCGzdxfUhMhu8vQTilM9/WB789rrBQ=;
+  b=Tg6nx+uRIi7rJQGEUfgx0MqY24G2D7wCossBgHy9ZXI6hjyXCqot1itS
+   zzX0B3Rqp97IK58GyWILKK29Yy66UwtWvUE/k9+KNh2cCyMhCCjwuFxtM
+   7A55cWZUDwH7G+3Q4YzFad2NApFrYjrRPFnoDfluC2OWees8LbpnizQ7a
+   Ch0zuh80R7kympgZV+8DinaDrWHFqMfQvz0/iOtPNvtHlyF/X27AmRZ+a
+   JD/wDoO1Oxj7wfpt05s0T4nfoPHfpB3yFNm4qxyyOXifr4Fy3YcNDKsgO
+   Td25QMHDpMW1W846/Qyx7cYwqg5nsFQlTyZ+sT7185uc4gFQ+j4rm5jrL
+   g==;
+X-CSE-ConnectionGUID: pirbqlfETQ6UkR8Ta7NvVQ==
+X-CSE-MsgGUID: OiHAqC2CRySQJMYY3R21Yg==
+X-IronPort-AV: E=Sophos;i="6.29,114,1794873600"; 
+   d="scan'208";a="37235701"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 19:54:09 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:30392]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
+ id cedee834-af67-465e-bed0-c89c5103c51e; Fri, 18 Dec 2026 19:54:09 +0000 (UTC)
+X-Farcaster-Flow-ID: cedee834-af67-465e-bed0-c89c5103c51e
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 18 Dec 2026 19:54:09 +0000
+Received: from dev-dsk-jamz-1e-e35f4cd9.us-east-1.amazon.com (10.189.35.140)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 18 Dec 2026 19:54:08 +0000
+From: Jimmy Zuber <jamz@amazon.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+CC: <fuse-devel@lists.linux.dev>, <linux-kselftest@vger.kernel.org>, "Shuah
+ Khan" <shuah@kernel.org>, Bernd Schubert <bernd@bsbernd.com>, Luis Henriques
+	<luis@igalia.com>
+Subject: [PATCH 0/4] selftests/fuse: use a shared raw /dev/fuse test server
+Date: Fri, 18 Dec 2026 19:51:35 +0000
+Message-ID: <20261218195139.3074303-1-jamz@amazon.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -53,511 +83,51 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-83-363587629cf2@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
- Jeff Layton <jlayton@kernel.org>, Chris Mason <mason@kernel.org>, 
- Josef Bacik <josef@toxicpanda.com>, David Hildenbrand <david@kernel.org>, 
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
- netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
- Jan Kara <jack@suse.cz>, fuse-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, virtualization@lists.linux.dev, 
- linux-unionfs@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, linux-mm@kvack.org, 
- Jens Axboe <axboe@kernel.dk>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13862; i=brauner@kernel.org;
- h=from:subject:message-id; bh=FUHfTPE2krhWjPnrP0yyUSt8G0V8CkubzE4BSanm9hQ=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcknG4+UuD8qTsE1B2N8E/JEh5lJ9x8Socf9
- k4ZVbipzxOJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHJAAKCRCOsFbVPuyx
- Lc+5EAC7J29N9wUu53ni08+WLGQ4wn/Grhb2zORNPQPu9pVY5w3DX3zfrEjA4xVO/pzkcE7/PxB
- oUyVJ3eg9Gn20qRR521UIS0uj5LTZ2A+jvxUKpkuBi3PJZr/VDATWdMStAkXSuBnvBaz65Y+hh/
- u/w/ylU+uKXa9Jjqnfah+OvZCMcfSVaNoDTx/3Nrp8KYGpEkmJrf0l6gFxG7fmmt+4c5LsoQ1NB
- FecC23mTDJrCB/wBlD5mubmt770p2GKgiMT5C8cD5iP0ZOmNg8D+ZvwByYSL1maRJg02WLUGpv+
- 56/+qpkUHEoBtmjy92czTWPgZOsHykY+myF+ijx5EKcf7YZNJ45ky6ukRqrgaq5KCtONyttouff
- aB34YtLFqNZLJZovbuxud4Holrn4x6MWR4HQNBM51/0sbTSrKeMVlMoQF3lCMPtgMCnakF4tBjp
- TzOXTc8vkcUyIYaQWb7evDZqQivyeUtjsOqVKEO+tepaM2174HGyBpVROvHCZRy/71y4Nme5NCK
- MSBJV6EALARx1jvU1JxrEjWJMgZXOdzf+rcse1KJhSv7kW/nrayvOi6q2jdq3ui8NmxFsKs/oLz
- YKU85DZ8iXy3rWqaU4Q6r16/0LcNO3LqxywIG7IRtFfLT1/c1dTVv4fMAjE528SlZKngnxCitbW
- y1k8MY43uAnpAHQ==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-With the pipe locked a write() takes its pages from the pool of the pipe
-and allocates what the pool lacks without sleeping. If that fails it
-goes on by reservation where it may sleep for the pages. That doesn't
-happen unless memory is tight. So let's make it happen.
+Three fuse selftests have their own raw /dev/fuse server. This series
+moves them onto one shared server, fuse_raw_server.c, so that each test
+keeps only its handlers and assertions.
 
-Use fail_page_alloc to fail the page allocations of the writer that must
-not sleep, all of them or half of them. The pages of a pipe are single
-highmem pages. fail_page_alloc leaves both alone by default so set
-min-order to 0 and ignore-gfp-highmem to N. With task-filter only the
-task that writes is made to fail. Check that:
+Patch 1 adds the server. Patches 2-4 convert the tests, and their cases
+and assertions stay the same.
 
-- streams of writes of 1, 8 and 16 pages are still received in order and
-  completely
-- a write() that fits still shows up as a whole
-- its first bytes still go behind the data in the last buffer
+  atomic_open_test.c            920 -> 725
+  write_extend_eof_test.c       475 -> 390
+  writeback_short_write_test.c  443 -> 353
+  fuse_raw_server.c, .h         new:   446
 
-The test needs root, debugfs, CONFIG_FAIL_PAGE_ALLOC and
-CONFIG_FAULT_INJECTION_DEBUG_FS and is skipped without them. It is also
-skipped if the pages are bigger than 4 KiB. The pool then has all of the
-pages that a write() needs with the pipe locked.
+The libfuse-based tests stay on fuse_common.c.
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- tools/testing/selftests/pipe/.gitignore        |   1 +
- tools/testing/selftests/pipe/Makefile          |   4 +-
- tools/testing/selftests/pipe/config            |   4 +
- tools/testing/selftests/pipe/pipe_alloc_fail.c | 397 +++++++++++++++++++++++++
- 4 files changed, 404 insertions(+), 2 deletions(-)
+Tested under UML with KASAN and lockdep on fuse for-next 485cabb01826.
+Each test gives the same results before and after its conversion.
 
-diff --git a/tools/testing/selftests/pipe/.gitignore b/tools/testing/selftests/pipe/.gitignore
-index a4241fa6c916..665e43685074 100644
---- a/tools/testing/selftests/pipe/.gitignore
-+++ b/tools/testing/selftests/pipe/.gitignore
-@@ -1,3 +1,4 @@
-+pipe_alloc_fail
- pipe_bench
- pipe_fault
- pipe_fuse
-diff --git a/tools/testing/selftests/pipe/Makefile b/tools/testing/selftests/pipe/Makefile
-index dac3793030e4..a1a3cc8da3a1 100644
---- a/tools/testing/selftests/pipe/Makefile
-+++ b/tools/testing/selftests/pipe/Makefile
-@@ -4,8 +4,8 @@
- 
- CFLAGS += -O2 -Wall -pthread $(KHDR_INCLUDES)
- 
--TEST_GEN_PROGS := pipe_bench pipe_fault pipe_fuse pipe_hold pipe_integrity
--TEST_GEN_PROGS += pipe_splice_users pipe_user_limits
-+TEST_GEN_PROGS := pipe_alloc_fail pipe_bench pipe_fault pipe_fuse pipe_hold
-+TEST_GEN_PROGS += pipe_integrity pipe_splice_users pipe_user_limits
- LOCAL_HDRS += pipe_util.h
- LOCAL_HDRS += fuse_stall.h
- 
-diff --git a/tools/testing/selftests/pipe/config b/tools/testing/selftests/pipe/config
-index bdd8066422d1..846a790a7faf 100644
---- a/tools/testing/selftests/pipe/config
-+++ b/tools/testing/selftests/pipe/config
-@@ -1,4 +1,8 @@
- CONFIG_CGROUPS=y
-+CONFIG_DEBUG_FS=y
-+CONFIG_FAIL_PAGE_ALLOC=y
-+CONFIG_FAULT_INJECTION=y
-+CONFIG_FAULT_INJECTION_DEBUG_FS=y
- CONFIG_FUSE_FS=y
- CONFIG_IO_URING=y
- CONFIG_KEYS=y
-diff --git a/tools/testing/selftests/pipe/pipe_alloc_fail.c b/tools/testing/selftests/pipe/pipe_alloc_fail.c
-new file mode 100644
-index 000000000000..0960acb7adca
---- /dev/null
-+++ b/tools/testing/selftests/pipe/pipe_alloc_fail.c
-@@ -0,0 +1,397 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * With the pipe locked a write() takes its pages from the pool of the pipe and
-+ * allocates what the pool lacks without sleeping. If such an allocation fails
-+ * the write() goes on by reservation and allocates where it may sleep. That
-+ * doesn't happen unless memory is tight so make it happen. Use fail_page_alloc
-+ * to fail the page allocations of the writer that must not sleep, all of them
-+ * or half of them. Check that:
-+ *
-+ * - the stream is still received in order and in full
-+ * - a write() that fits still shows up as a whole
-+ * - its first bytes still go behind the data in the last buffer
-+ *
-+ * This needs CONFIG_FAIL_PAGE_ALLOC, CONFIG_FAULT_INJECTION_DEBUG_FS, debugfs
-+ * and root. The tests are skipped without them.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <pthread.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/ioctl.h>
-+#include <sys/types.h>
-+
-+#include "../kselftest_harness.h"
-+#include "pipe_util.h"
-+
-+/* A pipe of the default size */
-+#define PIPE_BYTES	(16 * page_size)
-+
-+#define KNOBS		"/sys/kernel/debug/fail_page_alloc/"
-+/* Enough for any run and what is left of it tells us how often we failed. */
-+#define FAIL_TIMES	1000000000L
-+
-+static const char * const knobs[] = {
-+	"task-filter", "ignore-gfp-wait", "ignore-gfp-highmem", "min-order",
-+	"interval", "probability", "times", "space", "verbose",
-+};
-+#define NR_KNOBS	(sizeof(knobs) / sizeof(knobs[0]))
-+
-+static int knob_read(const char *name, char *val, size_t size)
-+{
-+	char path[128];
-+	ssize_t n;
-+	int fd;
-+
-+	snprintf(path, sizeof(path), KNOBS "%s", name);
-+	fd = open(path, O_RDONLY);
-+	if (fd < 0)
-+		return -1;
-+	n = read(fd, val, size - 1);
-+	close(fd);
-+	if (n <= 0)
-+		return -1;
-+	val[n] = 0;
-+	val[strcspn(val, "\n")] = 0;
-+	return 0;
-+}
-+
-+static int knob_write(const char *name, const char *val)
-+{
-+	char path[128];
-+	ssize_t n;
-+	int fd;
-+
-+	snprintf(path, sizeof(path), KNOBS "%s", name);
-+	fd = open(path, O_WRONLY);
-+	if (fd < 0)
-+		return -1;
-+	n = write(fd, val, strlen(val));
-+	close(fd);
-+	return n == (ssize_t)strlen(val) ? 0 : -1;
-+}
-+
-+/* How many allocations were made to fail since the knobs were set. */
-+static long failed_allocs(void)
-+{
-+	char val[32];
-+
-+	if (knob_read("times", val, sizeof(val)))
-+		return -1;
-+	return FAIL_TIMES - atol(val);
-+}
-+
-+/* Only the calling thread is made to fail, and what it creates from now on. */
-+static int make_me_fail(int on)
-+{
-+	int fd, ret;
-+
-+	fd = open("/proc/thread-self/make-it-fail", O_WRONLY);
-+	if (fd < 0)
-+		return -1;
-+	ret = write(fd, on ? "1" : "0", 1) == 1 ? 0 : -1;
-+	close(fd);
-+	return ret;
-+}
-+
-+FIXTURE(alloc_fail)
-+{
-+	char old[NR_KNOBS][32];
-+	int armed;
-+};
-+
-+FIXTURE_VARIANT(alloc_fail)
-+{
-+	const char *probability;
-+};
-+
-+/*
-+ * Each allocation that must not sleep fails so each write() that needs one
-+ * falls back.
-+ */
-+FIXTURE_VARIANT_ADD(alloc_fail, always)
-+{
-+	.probability = "100",
-+};
-+
-+/* Half of them fail so both ways are taken and holds end in the middle. */
-+FIXTURE_VARIANT_ADD(alloc_fail, half)
-+{
-+	.probability = "50",
-+};
-+
-+FIXTURE_SETUP(alloc_fail)
-+{
-+	char times[32];
-+	unsigned int i;
-+
-+	/*
-+	 * A write() copies up to 64 KiB with the pipe locked. The pool has
-+	 * enough pages for that, unless they are small.
-+	 */
-+	if (page_size > 4096)
-+		SKIP(return, "the pool has every page that is needed with the pipe locked");
-+	for (i = 0; i < NR_KNOBS; i++) {
-+		if (knob_read(knobs[i], self->old[i], sizeof(self->old[i])))
-+			SKIP(return, "no " KNOBS "%s", knobs[i]);
-+	}
-+	if (make_me_fail(0))
-+		SKIP(return, "no /proc/thread-self/make-it-fail");
-+
-+	snprintf(times, sizeof(times), "%ld", FAIL_TIMES);
-+	self->armed = 1;
-+	/*
-+	 * Only fail allocations of tasks that request it and only allocations
-+	 * that must not sleep. The pages of a pipe are single highmem pages.
-+	 * Both are left alone by default.
-+	 */
-+	ASSERT_EQ(knob_write("task-filter", "Y"), 0);
-+	ASSERT_EQ(knob_write("ignore-gfp-wait", "Y"), 0);
-+	ASSERT_EQ(knob_write("ignore-gfp-highmem", "N"), 0);
-+	ASSERT_EQ(knob_write("min-order", "0"), 0);
-+	ASSERT_EQ(knob_write("interval", "1"), 0);
-+	ASSERT_EQ(knob_write("space", "0"), 0);
-+	ASSERT_EQ(knob_write("verbose", "0"), 0);
-+	ASSERT_EQ(knob_write("times", times), 0);
-+	ASSERT_EQ(knob_write("probability", variant->probability), 0);
-+}
-+
-+FIXTURE_TEARDOWN(alloc_fail)
-+{
-+	unsigned int i;
-+
-+	if (!self->armed)
-+		return;
-+	make_me_fail(0);
-+	/* The probability first so nothing fails while the rest is put back. */
-+	knob_write("probability", "0");
-+	for (i = 0; i < NR_KNOBS; i++)
-+		knob_write(knobs[i], self->old[i]);
-+}
-+
-+/* Word @i of the stream is @i. */
-+static void stream_fill(uint64_t *buf, size_t words, uint64_t first)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < words; i++)
-+		buf[i] = first + i;
-+}
-+
-+struct reader {
-+	int fd;
-+	uint64_t next;
-+	uint64_t bytes;
-+	int torn;
-+};
-+
-+/* Read until EOF. The words need to come in order across reads as well. */
-+static void *stream_reader(void *arg)
-+{
-+	struct reader *r = arg;
-+	uint64_t *buf = malloc(PIPE_BYTES);
-+	ssize_t n;
-+	size_t i;
-+
-+	if (!buf) {
-+		r->torn = -1;
-+		return NULL;
-+	}
-+	while ((n = read(r->fd, buf, PIPE_BYTES)) > 0) {
-+		if (n % sizeof(*buf)) {
-+			r->torn++;
-+			break;
-+		}
-+		for (i = 0; i < n / sizeof(*buf); i++) {
-+			if (buf[i] != r->next++) {
-+				r->torn++;
-+				break;
-+			}
-+		}
-+		r->bytes += n;
-+	}
-+	free(buf);
-+	return NULL;
-+}
-+
-+/*
-+ * Test streams of writes of 1, 8 and 16 pages through a pipe of 16 pages with
-+ * a reader that takes them out as they come. A write() of 16 pages needs more
-+ * than the pool of the pipe has so it has to allocate with the pipe locked.
-+ */
-+TEST_F(alloc_fail, stream_in_order)
-+{
-+	const size_t sizes[] = { page_size, 8 * page_size, 16 * page_size };
-+	const size_t total = 8192 * page_size;
-+	unsigned int i;
-+	uint64_t *buf;
-+
-+	buf = malloc(PIPE_BYTES);
-+	ASSERT_NE(buf, NULL);
-+
-+	for (i = 0; i < sizeof(sizes) / sizeof(sizes[0]); i++) {
-+		struct reader r = {};
-+		long failed;
-+		pthread_t th;
-+		size_t done;
-+		int p[2];
-+
-+		ASSERT_EQ(pipe(p), 0);
-+		ASSERT_EQ(fcntl(p[1], F_SETPIPE_SZ, PIPE_BYTES), PIPE_BYTES);
-+		r.fd = p[0];
-+		/* The reader is created first so it isn't made to fail. */
-+		ASSERT_EQ(pthread_create(&th, NULL, stream_reader, &r), 0);
-+		failed = failed_allocs();
-+		ASSERT_EQ(make_me_fail(1), 0);
-+		for (done = 0; done < total; done += sizes[i]) {
-+			stream_fill(buf, sizes[i] / sizeof(*buf), done / sizeof(*buf));
-+			if (write(p[1], buf, sizes[i]) != (ssize_t)sizes[i])
-+				break;
-+		}
-+		ASSERT_EQ(make_me_fail(0), 0);
-+		failed = failed_allocs() - failed;
-+		close(p[1]);
-+		pthread_join(th, NULL);
-+
-+		EXPECT_EQ(done, total);
-+		EXPECT_EQ(r.torn, 0);
-+		EXPECT_EQ(r.bytes, total);
-+		/* Without a failure the writes of 16 pages tested nothing. */
-+		if (sizes[i] == 16 * page_size)
-+			EXPECT_GT(failed, 0);
-+		TH_LOG("writes of %zu pages: %ld allocations failed",
-+		       sizes[i] / page_size, failed);
-+		close(p[0]);
-+	}
-+	free(buf);
-+}
-+
-+struct sampler {
-+	int fd;
-+	int stop;
-+	unsigned int seq;	/* odd while a write() into the empty pipe runs */
-+	unsigned long step;
-+	unsigned long odd;
-+	unsigned long seen;
-+};
-+
-+/*
-+ * Call FIONREAD over and over while a write() runs. Only multiples of @step
-+ * may be in the pipe then.
-+ */
-+static void *fionread_sampler(void *arg)
-+{
-+	struct sampler *s = arg;
-+	unsigned int seq;
-+	int count;
-+
-+	while (!__atomic_load_n(&s->stop, __ATOMIC_RELAXED)) {
-+		seq = __atomic_load_n(&s->seq, __ATOMIC_ACQUIRE);
-+		if (!(seq & 1) || ioctl(s->fd, FIONREAD, &count))
-+			continue;
-+		if (__atomic_load_n(&s->seq, __ATOMIC_ACQUIRE) != seq)
-+			continue;
-+		s->seen++;
-+		if (count % s->step)
-+			s->odd++;
-+	}
-+	return NULL;
-+}
-+
-+/*
-+ * Writes of 9 and 16 pages into an empty pipe of 16 pages fit. Make sure
-+ * that we see either all or nothing of each write in the pipe even if it
-+ * falls back in the middle.
-+ */
-+TEST_F(alloc_fail, write_whole)
-+{
-+	const size_t sizes[] = { 9 * page_size, 16 * page_size };
-+	unsigned int i;
-+	char *buf;
-+	int p[2];
-+
-+	ASSERT_EQ(pipe(p), 0);
-+	ASSERT_EQ(fcntl(p[1], F_SETPIPE_SZ, PIPE_BYTES), PIPE_BYTES);
-+	buf = malloc(PIPE_BYTES);
-+	ASSERT_NE(buf, NULL);
-+	memset(buf, 'w', PIPE_BYTES);
-+
-+	for (i = 0; i < sizeof(sizes) / sizeof(sizes[0]); i++) {
-+		struct sampler s = { .fd = p[0], .step = sizes[i] };
-+		int rounds = page_rounds(10000), bad = 0;
-+		pthread_t th;
-+		size_t left;
-+		ssize_t n;
-+
-+		ASSERT_EQ(pthread_create(&th, NULL, fionread_sampler, &s), 0);
-+		ASSERT_EQ(make_me_fail(1), 0);
-+		while (rounds-- && !bad) {
-+			__atomic_add_fetch(&s.seq, 1, __ATOMIC_RELEASE);
-+			n = write(p[1], buf, sizes[i]);
-+			__atomic_add_fetch(&s.seq, 1, __ATOMIC_RELEASE);
-+			if (n != (ssize_t)sizes[i])
-+				bad = 1;
-+			for (left = sizes[i]; left && !bad; left -= n) {
-+				n = read(p[0], buf, left);
-+				if (n <= 0)
-+					bad = 1;
-+			}
-+		}
-+		ASSERT_EQ(make_me_fail(0), 0);
-+		__atomic_store_n(&s.stop, 1, __ATOMIC_RELAXED);
-+		pthread_join(th, NULL);
-+
-+		EXPECT_EQ(bad, 0);
-+		EXPECT_GT(s.seen, 0);
-+		EXPECT_EQ(s.odd, 0);
-+	}
-+	free(buf);
-+	close(p[0]);
-+	close(p[1]);
-+}
-+
-+/*
-+ * A write() of 15 pages and 100 bytes behind 100 bytes in a pipe of 16 pages
-+ * only fits if its first bytes go to the last buffer. Make sure that they
-+ * still do when it falls back.
-+ */
-+TEST_F(alloc_fail, write_merges)
-+{
-+	const size_t len = 15 * page_size + 100;
-+	uint64_t *buf, *in;
-+	int p[2], count, i;
-+
-+	ASSERT_EQ(pipe(p), 0);
-+	ASSERT_EQ(fcntl(p[1], F_SETPIPE_SZ, PIPE_BYTES), PIPE_BYTES);
-+	ASSERT_EQ(fcntl(p[1], F_SETFL, O_NONBLOCK), 0);
-+	buf = malloc(PIPE_BYTES);
-+	in = malloc(PIPE_BYTES);
-+	ASSERT_NE(buf, NULL);
-+	ASSERT_NE(in, NULL);
-+	stream_fill(buf, PIPE_BYTES / sizeof(*buf), 0);
-+
-+	ASSERT_EQ(make_me_fail(1), 0);
-+	for (i = 0; i < 1000; i++) {
-+		ASSERT_EQ(write(p[1], buf, 100), 100);
-+		ASSERT_EQ(write(p[1], (char *)buf + 100, len), len);
-+		ASSERT_EQ(ioctl(p[0], FIONREAD, &count), 0);
-+		ASSERT_EQ(count, len + 100);
-+		ASSERT_EQ(write(p[1], buf, page_size), -1);
-+		ASSERT_EQ(errno, EAGAIN);
-+
-+		ASSERT_EQ(read(p[0], in, len + 100), len + 100);
-+		ASSERT_EQ(memcmp(in, buf, len + 100), 0);
-+	}
-+	ASSERT_EQ(make_me_fail(0), 0);
-+	free(in);
-+	free(buf);
-+	close(p[0]);
-+	close(p[1]);
-+}
-+
-+TEST_HARNESS_MAIN
+Thanks to Bernd for suggesting a shared server [1].
+
+I used Claude Code to help write and review the code. I reviewed and
+tested every change.
+
+[1] https://lore.kernel.org/r/bc89b0d6-73e8-4db0-bfc6-f4aeecb9b847@bsbernd.com
+
+Jimmy Zuber (4):
+  selftests/fuse: add a raw /dev/fuse test server
+  selftests/fuse: use fuse_raw_server in atomic_open_test
+  selftests/fuse: use fuse_raw_server in write_extend_eof_test
+  selftests/fuse: use fuse_raw_server in writeback_short_write_test
+
+ .../selftests/filesystems/fuse/Makefile       |   6 +-
+ .../filesystems/fuse/atomic_open_test.c       | 673 +++++++-----------
+ .../filesystems/fuse/fuse_raw_server.c        | 348 +++++++++
+ .../filesystems/fuse/fuse_raw_server.h        |  98 +++
+ .../filesystems/fuse/write_extend_eof_test.c  | 405 +++++------
+ .../fuse/writeback_short_write_test.c         | 292 +++-----
+ 6 files changed, 951 insertions(+), 871 deletions(-)
+ create mode 100644 tools/testing/selftests/filesystems/fuse/fuse_raw_server.c
+ create mode 100644 tools/testing/selftests/filesystems/fuse/fuse_raw_server.h
 
 -- 
-2.53.0
+2.50.1
 
