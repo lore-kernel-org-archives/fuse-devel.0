@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797605524;
-	b=g1br3KObRWTr0mZt6NcFpf5F/HDtNcfUYsy/QrWepY7WAeGVgIxQgys3v/j5oNUkf2Wu
-	 4Hho74k9sfOxUkixxG83e7zQ0I7YXT8NCztka9VnGs5tKwszkpZHTa6cI07zkOj7M8VSV
-	 YLepy6V95LNXkk/gSbojkcQEyiPbZ9zutJjSuw+Te0+3GKx9E47eIkjjclWmamaTBL5oL
-	 PAGqUQaDTYuyJgzySxspH72aO+MubAcjSwawj/YFyDByXVq2jjN681MoydeaHul10IT0T
-	 7Zy4fvKOJLC1Bf6Jxefke3zMthsldxgVy/IjV2isWW+I9/O8KJt33T0vtHH6ZxriVTA==
+	t=1797612727;
+	b=H6KtNil40lwj9JE65RH7hm5n8moOOVMaICfs/F6ripoq2mczE8wLpS6YgoQF6sSeakEX
+	 sRlejYdAlAxldsYrX35QXwnjs0sNZnOQZTUd0Tp7+ZZs3qP09IiaClOHEBZDVfrVyz1on
+	 cd3vpwa+Gt2+hmqvQT0uC2Mb23ZobwjZYvE5uzjJKx/xfDj2gneRQMsMBm4MrTdu/KTxY
+	 d9uXBK448gbwSoau4xigI3o9J3q7tpl8dDL3WFEsHr4qEHKDPm2hHSKCkGipW+sxPZ2d5
+	 kc8vh9gTyJF+zGKPia45GUrY363YYyHVAaHnONNtr8k7/gm6hCcFMq8CNVLIMJyX70A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612727;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=w9ZrCcoNzuDZ/oTxgz86SoA87eUm+O3clTE2cimVJHw=;
-	b=TAsx9bKIKim0iB9+lMcuFZt2xDQVX+klUdZSB6GIli4BJVDN60gxeV1lxRv9hELWpUnN
-	 pPO6jYyVvL+lGM3DXxUvSZuMJUlITch7VidsXzcl0h4yRhBGxb6xHT+LFF/qS/Gvy81jI
-	 NB15a7mUMKtFgAkmuSdtMqLt9tFi+ZdMBwyhuB0pGLcoXdsoKfAAQ8W0q5nFAkeYVDit+
-	 awXGI8clOOddHdPKEpkCkIusNYH0pIgfTGWY2uNlJmoAdJBs4dT427fTXmVnkBWHwlvZI
-	 V7O2s844gVfM7VbeSqybr/g0kmJ+a+t906sFO7w6GJUIvO++K5mMTaSSq6n210R91Fw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=cxqHycgfO7IECl3w5AK9Q3l5+w2KsVI565EdPSyzMSc=;
+	b=ADB5LhADY2ewurFv3hf4mpqYzJz8sFfpkEji0Eky25ZZT8la9P7aasWoFsOCrc8ZLttB
+	 wmvwJex6DyYHCjXp4wqrU64woFHRJOYU5+S5w7f6aPv6vSckU+7SioEP42zX5bm4o9SWj
+	 L0h4hIAgC2aLtiOffYNxY7oWWJIgLL2T1+ZX35p39cNxqEaw6GdopBvAEQDUngdQNbLB4
+	 cjZpJYc2mDUST94FgfQJ32P7BotVWPtUjQQ0s8zZOy9rK/cg9cRX5pE18h05lKmBGultX
+	 F/GkQb+V0WBt6AI6KDMeYLKChdaXxG0sU2ueOjUZalzburHg+PnENZ8oO1qNVRTR7bA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=szeredi.hu;
 	spf=pass smtp.mailfrom=szeredi.hu;
-	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=Y6djpemd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=KYb3Pbsu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D42606A32E
-	for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 14:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5D42606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E17606A32D
+	for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 16:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56E17606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=Y6djpemd
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5361e313e63so20382551cf.3
-        for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 06:52:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797605522; cv=none;
+	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=KYb3Pbsu
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-5366ae57896so17724581cf.3
+        for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 08:52:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797612725; cv=none;
         d=google.com; s=arc-20260327;
-        b=RU48H/yQC7Lvr5QF3MzAZF6nFMEdHh4dv72VmQlDVzITPTOPycE6Sgu0zrgR/R+Myr
-         Z6EWujm0YPwewfEuDoOL2/RZ+4ZonoLgM4RnsZLARSLlcaLqRsMQKffm0dVjmQuZ0ErR
-         9bP7Ut/QayfY3guF29gc9+xw7yWvD08Lkzvjnd7mcdhQBt3ta/Uq3SbtFfC61vgaeb1D
-         Pl0cbgzWkSnFkupj7wZfiSZqBf2BLnkAzc9gsOI86qxZNKOcVcTxvjS5C5Qat3r1MVKg
-         TrVar74RIw3VX6MYz01dwQmknLTkPNzahuBya0m/LoW8ZpyHwgkhuDqtRRtSySP6VDxP
-         VpNw==
+        b=Kfwn6z3HxcPmdzMEsy8koQ/kvoOQjdRnaLB+B4gnUoX8EoO+v6xCSZv1tYBFABK0w8
+         9rxcBZHnOr1XV2QPgzkbEb0E9lnzRcRcQFTqRnLibVGyJwQjhJ1F3VTd0FjYdhd8oIIF
+         RRNlV92pgkSqaDxdJxqevsgUGEAXtYCIgDSs5ZYULXbRRTdew4lETJO/yfHOZ4IC6xm4
+         bUWshfrz/qTp/5hCCUNm6X5tyOCUu1mLIyMfVustKcTndD7ZoKkjrNYTR2GTv0PQogGB
+         mSJ9b3tJs+WuDYVyRmZHCsux90hVMN7MbDakwqOodhWWvq2Fyr7x/ZfbH/PYvoqfFQK/
+         MB8w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=w9ZrCcoNzuDZ/oTxgz86SoA87eUm+O3clTE2cimVJHw=;
-        fh=rDpucCsTX4CCx0LtljPpikvm6jZkJQG+XyS37cma3Qk=;
-        b=CYqiFvITpII2l88vNkJS9TatP2pqFk70BhGCL8NQYhBXostVEg2ALO9XKBFWr6+cOB
-         eiJtxkysLKMtWGeP2IEsiwgXIqWYMH+Fo8xnVffgVODSMoWo1FjDOwMPY77veOpWw2RB
-         9bMq3O8yuhNQZOrbqmSy0oYCKopEnx2zGlASSzA85o5KwxaFMGWkPtf3TX/cL4cENGxh
-         TqGzDcKOiq9yWHULd69wrg/a61eELRZO1xnMajIU27b+c5c6VL618jqNwFkUQ43GKlW+
-         2wF/wIklZ0whBBZgh/3YfZz7ftqFuG+RHk4Ox4XH3ZQjkFtzso8HADuqN2NfEpAZLOS+
-         7GQQ==;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=cxqHycgfO7IECl3w5AK9Q3l5+w2KsVI565EdPSyzMSc=;
+        fh=qEXaCcHbm7rQSclTjgZND43crpPJ9obOJty2J5U/1UU=;
+        b=XiJ0igpRKPBRpiazcBCUPO42OcutOv89Gyj3Lz8giiWqjyZSMUWNPmDGf8MtY7Hml4
+         yQbkJYLCSkMypQ2Pgtp2OYTfzS1wsQHSXI8peRwnb9R1/4/5qMkrKb9vcwEF6Q58hbjF
+         EmR9e+wYvOoqYvEQunFWSrQeGnwmFwr85p+49mXNab9zM03p5N2Cm9eflzXJE2bSpqf/
+         T4CkkcbPzQlq1xiCImoQpk0LqYS/llH46uBQIQWHY/7eJo56ekejiqV8oj5wJkWpmEOb
+         8yXCJfGSNOzPEHfYoyuYHPOHfKNwBvO6XLdfhsQ+LOPfIoFghPvxcn862OWJEDoPShNA
+         nXqg==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=szeredi.hu; s=google; t=1797605522; x=1798210322; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w9ZrCcoNzuDZ/oTxgz86SoA87eUm+O3clTE2cimVJHw=;
-        b=Y6djpemdbDLsNnLFyLbYPYuEmZ0N+r76zGdynL+wW5iktp93TvHz74qhpWkaRG6hXh
-         9Mvnh+gb/kM/kJL+VyJdus+3ramoHUhYKjqsvNhpotIXrze+1oV9yUa0TX/kJ8CKDEUp
-         U9uBRsDW8sKi7jOcIhjbFWlXlZMkFPb4ifCFE=
+        d=szeredi.hu; s=google; t=1797612725; x=1798217525; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cxqHycgfO7IECl3w5AK9Q3l5+w2KsVI565EdPSyzMSc=;
+        b=KYb3PbsukuznSBeWYHRLkx0rOTYOLJ9d2OQDRD1sADr0XWJWE5K3bTwNdL0S8me4Fp
+         Mi8OGEiLROBW3QtlLrrJMulaPB2/y6Cz9XZeRnGdO3ZhC9s6Px97thtd0XnlF82ka1m1
+         jx0bx1r1fQbZlxtoR1UoxilOz6PeIXAL8WyHo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797605522; x=1798210322;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=w9ZrCcoNzuDZ/oTxgz86SoA87eUm+O3clTE2cimVJHw=;
-        b=vv5Z9Y/M1Zdul8ux4LTyB/37J/C/+EUNFLD7SiVFRGArhioNN7HD9dhN5PiYiupMIj
-         U5Jwb0rKC2Va33eRDQ+wfLRrO/kbfXkiC8LQhwuLPTHfAGWx9A65lawIgzBW4CpFYx4P
-         /xEhES/s1qEift9UDDeeoM+hqsbtf2lh5GjsjnqLDu2urFHHapY/6F8/0sQkk+NvyAv8
-         K6/x/w2PnO9fivr9W6XDLJeV2yBoB4CMuC/eB+LeTUAlsb7I7sKCQHderzSZAOqH3pgA
-         3uKdK8HcREW+RtfNRi6g4mTHAS9KSPedNQWgPPkVOmtXO+3+U4hb446hcVzkwbwt4pOQ
-         kwXg==
-X-Gm-Message-State: AB4q+uHhS3WA1zjkVh4GBJz7Qf0bkrPaYj8heAdNqeTxiUt6+EPR7Gsr
-	gkzzKwW4DTfR7Q924AWS48XCYt+ho18Z1vQCTAvD2NGpECmsx3/jZ0n4E1GedmD74yYogKs04iC
-	qDGmizi/ZiAHVFtOCk0qNI118f8YaJwWVA6QQOm0Ujw==
-X-Gm-Gg: AZFdTZdHUJU0xGGOGwUbWS9iB4NF6XmoEcTvVNtPdSzr/zzQEwdiVbZhWR41Gl0uxl6
-	n/4NZ40B68XEIlmr92lpPef7Qn6jqqKgpjI6K3jM7ZgZ1PjaesxnVrRnX5s1ZrCUKe116JpajfB
-	+PVIyQQA6BhaEt2LxIVXBEm9YN5XwEj+gk8+IBeROTDWY84OFVjx6fIXtTdjYs2PGdhCC6V8UY2
-	QuTpsNTB2qLvNYbGoDxYNU19zOkjgDkpN5i161eh1aXF88yNMumCrs0kDpAAVcagzxXQKVryYid
-	vzS1JrqMMyx+pEKLRm9evpaXvbeWq7zSqAUHUyysGBg7/Ypai2xXuf2MdxCOB2GQSOSdmcn3tgw
-	d9x7rs2D8WCSiTdjzhJ+U7tCRK9Qp8YSOdq3cSc9MKvNQZBvroQHpluzP1SL9pZojgA4qR1KoZT
-	WfAmMETH6RfxMp
-X-Received: by 2002:a05:622a:1ba0:b0:560:1f7b:71cd with SMTP id
- d75a77b69052e-5605d04e331mr37865421cf.72.1797605522545; Fri, 18 Dec 2026
- 06:52:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797612725; x=1798217525;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=cxqHycgfO7IECl3w5AK9Q3l5+w2KsVI565EdPSyzMSc=;
+        b=w7wibGArH+qwatHhM+1+mmHgkarz54Lyh2zL/CltQpJBY/mPkeGoEkW4CntkZZ4Vm5
+         9Fh0Lo9g2djjeFxtI3QGPMn+SQ1iRsVi9hu2rBtlY8zI4vcYNJAjJccS1Am8dPVPwsAI
+         jqF9kjwmAYy02koJDNCBT5ubHqB2Xh5zCwMehH+1qDScDIS+6H19IlPL9jwZ6RzSl9A8
+         FHoRGzxkPKhpcaq2EF5QOdyKPgeJbkoy+FY4tw8vDzGBsfSbkD4MA8aBTlXxkNYPxV6K
+         TVNgCM5rZzHWH29c6pwOpiSoKYu4phNMELBxsclWoE3Xn1USF2yDJ6xOXzIdLA4OOo4O
+         6ANg==
+X-Gm-Message-State: AB4q+uFkWD4a1Us3xei88Cv+RyDta0SmYgrlMos6IkEJ6oiPspMyOlqI
+	nnLROMQzCgiRIIFNLZNGHnxRFtyoYuDi+RuEOVoWuVdk0Q44zgLzmf3gOfzNVzXDoRRsZnOillm
+	Zsssm5Q6ittaeIts3GfW1Db+bmmDY6t3YvBGn8miKbAX8GsT5J2kLEU8=
+X-Gm-Gg: AZFdTZckd2yfkEX0gtg3znkKDc98SbOt46oPa1UwiefOIwqwahrS4jTPeS43dxmumMP
+	VgesSAQxJLULrN9YAowzoOfncTQnE0OQRpZr+7lnbLGoZI0uUJxBFzPNBy/XuYTM6jk/mERwwWd
+	fl4jxPHcQCzS57NO1c1F6m55V9wYRYJGSChl68xyH2o6XFwpoU1PpaPjuqMP2vBirOW+TsVw/3M
+	LHeJ0G4dfoktyxDxoMtlzTMpdLwbRi4Kz2+xJwaKySZ78klpc7nLcTyFou2zvp679Zi9od0lSAn
+	BNggTImbehW3qZbaqyJ63UJqOX6q5VTSTTcW5vtsdLUdlEKhjPdPZbm9SJQr3Y5RHRgkxxDgWY+
+	i0duF5esW76b/pW0nH5Um5ACMOn3+WnkwN4H4PrwDaEt4F9UIm+/L1Yezi7PoYN4xmGADXdQA0p
+	yWxTUg+OIY23V0
+X-Received: by 2002:a05:622a:872b:b0:560:513b:4550 with SMTP id
+ d75a77b69052e-560513b494fmr129712641cf.7.1797612725204; Fri, 18 Dec 2026
+ 08:52:05 -0800 (PST)
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -100,34 +97,23 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJfpegs3VUTFMsARxOWCpoD2+RZjL9=SNerKnLCCkPBod5D9-g@mail.gmail.com>
- <20261218032302.1339779-1-jamz@amazon.com>
-In-Reply-To: <20261218032302.1339779-1-jamz@amazon.com>
 From: Miklos Szeredi <miklos@szeredi.hu>
-Date: Fri, 18 Dec 2026 15:51:51 +0100
-X-Gm-Features: Aa3M54pagJTBqF_OkAgYzQVZ3SnVmCy6H2hnYxwMjzt64kLCw9Nm4UP1k2u25oE
-Message-ID: <CAJfpegsJ8K3K+czATVS_N-tRm=o4CCTyCpO2bJEAdk-0veVdLg@mail.gmail.com>
-Subject: Re: [PATCH v9 0/3] fuse: atomic open
-To: Jimmy Zuber <jamz@amazon.com>
-Cc: fuse-devel@lists.linux.dev, linux-kselftest@vger.kernel.org, 
-	Shuah Khan <shuah@kernel.org>, Bernd Schubert <bernd@bsbernd.com>, Jim Harris <jiharris@nvidia.com>, 
-	Horst Birthelmer <horst@birthelmer.de>, Luis Henriques <luis@igalia.com>, NeilBrown <neil@brown.name>, 
-	Joanne Koong <joannelkoong@gmail.com>
+Date: Fri, 18 Dec 2026 17:51:53 +0100
+X-Gm-Features: Aa3M54pUzxWByD5-M3YMqeZUWNmpRMtVIMzOnrDYhakee5Ch9CeMP7OBvFTnbB4
+Message-ID: <CAJfpegvTnTVFqpPFaQpOQncZy0xcSEK=z9kz-NTWz-cR-f+hPg@mail.gmail.com>
+Subject: [GIT PULL] fuse fixes for 7.4-final
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: fuse-devel <fuse-devel@lists.linux.dev>, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Fri, 18 Dec 2026 at 04:23, Jimmy Zuber <jamz@amazon.com> wrote:
+Hi Linus,
 
-> - Uncached open+close, 1 thread: 511 -> 616 ops/s, median latency
->   1.94 -> 1.59 ms.
-> - Uncached open+close, 16 threads: 5598 -> 7089 ops/s, median latency
->   2.69 -> 1.89 ms.
-> - O_CREAT open of an existing file, 16 threads: 5783 -> 8477 ops/s,
->   median latency 2.68 -> 1.76 ms.
-> - O_CREAT|O_EXCL create, 1 thread: 168 -> 207 ops/s, median latency
->   5.81 -> 4.57 ms.
+Please pull from:
 
-Applied with some updates that were missed during the 7.4 cycle.
-Pushed to fuse.git#for-next.
+git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse.git
+tags/fuse-fixes-7.4-final
+
+- Fix bugs introduced in this cycle, all simple few-liners.
 
 Thanks,
 Miklos
