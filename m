@@ -1,96 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797612998;
-	b=Oi8RQZ4rIVLLOSYaJxJMW/JDAp7zPSKYhJ99suZuiOSl+Ecr+JoEauGSE3oD3l+9Nnub
-	 wC9++HMI5O/MHSUj008kMvx7pVvlvxU9NuPGNeoG1AYYogvJtHOTUTrqPA8yJqaPZ1Hq1
-	 e4j6gvJHAZeIyvqLcpAcpiuA9B/k8EDnxU6vVdSieVdXQO3/Gw8uR8oE7yeDvVASRGHJe
-	 cZYsEac/tD0JmOAgTn+yBdTMh3JRcmvoHGXUrxOAbmlsm4xo/YQb/BtSB7y9+6J5RqPZL
-	 qer1T6HCD9qH7RM6XXLauEsyLk4KeIDDI2Zjr3DJEA8PQyvRzYs3lOddOTa4vmySw3w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612998;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=QTpHVdyRqDDlj+UxmU+OIpQzMEK6k3twSHLkyPjqJ8I=;
-	b=CGudxtI07zhTTDv/Tww0vwfmW/iMBReI0Gsd8m5QKCaBaX7X2BMQ/xl++FXkQQ6FYQwK
-	 66s/nO3Clld+tyqr+abG/tcFSBn6Mkk7JNRDWASnPb5NsmnQfZfQuaeNczqVaT79ZR2nj
-	 rrTtUwD4Qf7mhorp1Z0LVV/wxBmEpgnTGNC3C9YbjAeVggx4bywW3qfMsy5wtOqJxB9Iv
-	 Ga5P0p4sxsweKBSvNdFEmx8qF5In+9Lnr8Ptc/S/jAO34iBM3fkQnLyn16DficYb+uAf2
-	 6F6qGNDqikm3koSRY5STsgrmfOZzE/Fevhn5YpZk/g5XD9ed8xH3AzOewuNaggTAraA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szeredi.hu;
-	spf=pass smtp.mailfrom=szeredi.hu;
-	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=gkfix1jj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797613487;
+	b=OT7xnp6MAnDLcU/zAHDQDR1PEe5P59+J2wxFaxWpCsVHzeCiaCUtN9VgI+JYnvEXEUke
+	 zmeCFHNXIRjGdJpqOb5gL2lFFehbd79bi0+avcnVRzKG6FBOmFUcoWeG2PRmW+xvm9Tfx
+	 D2HwsucdetFQRgV40pCjCjXL/2VcGvAsve7Iv0PHnl7i3mlU4GMn1lah8oYbjJ1T73S0t
+	 0U+W/viSWpbhwd0UkA05BHGvaFRwvqMpWvJuf6LtBtBryLZKUQ5AxSrSkIXGWT00KnvE1
+	 B6nUNpFx7kPlBnCLS2rxN+YMwP7nG4G13YM4rsdSiRnY9szIyLmIUXaDjSYb/Zr9BuA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613487;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=dr9b+sc9UfRrskWnEG/ULASu4qkV3HZRMJGQ4AaHZaQ=;
+	b=bceiRrIABk3rtd4kX1hWfVeI6sHlSO+5X2MKacOjH/e0DCG3psHZAQ+BKWPVavk1cWnf
+	 WFFnCgfVxxyJ5nEqv1iB/h6daarLEP3MFdHSRK7etuESVsll7t/Msy0AYsfM8rvfLr0BT
+	 gBqu29mqAGVlUA7XsHqfhrbWhbgUfvNtoOjBU6GLUJ6l+oF0vaELHFN0XkdG2wPiIzKev
+	 CHkP6M0ZZ+wRZpc6m7bLsTIWqbgTPkXh7MEP/8pFhQW8TZ2N9CEH9L89JXSSHV8v+l1T7
+	 nrJrQTOTvJ6W+2ooeKDGrob9hj8NJ6tMeSP0W54PS0ZP4tCzh0imeL18vmxVvBq5lGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="jCagFI/l";
+	arc=none smtp.remote-ip=44.245.243.92
+Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3B7606A32D
-	for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 16:56:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E3B7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FEE9606A339
+	for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 17:04:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FEE9606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=gkfix1jj
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-949dcf80821so214039785a.0
-        for <fuse-devel@lists.linux.dev>; Fri, 18 Dec 2026 08:56:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797612997; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NP+4U4NBiIjNFVrmwSncJOaBvbDcowhCZdcg8y9Fb4Ntqx1FfJK5f6Cyzl1lmDNKqi
-         LHgznWBY0xYm7hMWdfWQyShz3aB7hXvjPEr0T7a0UgaCJX9ppe31qonXe8KBWVgDNmXx
-         YrcQ4hdVfUMaCEXF56BkUTRIn8VmnvqhgoA4Vgh7MbACKWoDI9BrhaBFyEZCvo5dgcIq
-         0k/0Yun9r28tLLaUsmjF/tEYisxpmrj4WMgmVi0mOQsBEvUywuppTvCtzJ1+aUlBI4XS
-         rm0T3FTdltXCyQBqRiZr0rPWW/P3qjpnDtiCKLeCGB4ZC/sBiG0gBqtYH/o1IiEWPpxw
-         cDSQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=QTpHVdyRqDDlj+UxmU+OIpQzMEK6k3twSHLkyPjqJ8I=;
-        fh=qEXaCcHbm7rQSclTjgZND43crpPJ9obOJty2J5U/1UU=;
-        b=VAnRjeshLGq+d71eCgLTTg2pqBp8OYXqst5SIrHrtWAixfGuY1LRS0ZAUhYW3QynJv
-         qwAPExPoGeQSFG5uLKcDghvaIMeje535dzjCUqV8ate388g9N1Eetig1grqbYyh8dfhg
-         yuThmTft9sG3d0Qoi7CIr0YesCt+05e0NZXXVIokXfDkeoiuKjjHH/OA55RXhVJg1mhs
-         m5BtzZ8NiD8wjEgC/TfA9aqQ4LAU8gNQlTwrx+IGoz8RcRyAmLSjGWsDk2aFnQf7NKzz
-         z98CtteM0SiolWVOuxecih9UiDu+j3MVj7+tUkbiedGl/KkK3uteqn9LYswyP/bNxCMW
-         /gFg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=jCagFI/l
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=szeredi.hu; s=google; t=1797612997; x=1798217797; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QTpHVdyRqDDlj+UxmU+OIpQzMEK6k3twSHLkyPjqJ8I=;
-        b=gkfix1jjMow9ywz0JNfYH3OY/mK4RcRomg9T480Ufu6VdgPox/WwnZv7i8xKSeHdiI
-         alMlpn0dd3Bcipd4hKMEyRIvpnUOhg/yH41n0bdVORxjXnrJVcIA5fElv7fuo1M+5jGQ
-         IATJa4sRSaKRGcoZuSgXtwwo2rgTWo7lej/WQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612997; x=1798217797;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QTpHVdyRqDDlj+UxmU+OIpQzMEK6k3twSHLkyPjqJ8I=;
-        b=gbQNNbroN8J4iCukrEx1BFraWC7VVw2qsmZMuQN4h5NxwG+AvFtKDuahumTcajFupq
-         NTFcOQwovrmF5Im2+TbQ6YLlz3fB7amn+75v7lRPBaY/LoUqkPez5spcJrOm4T8VNx6J
-         Vqs6C39RA0UMHZl1m7ET0Ei4xXFWGrXrJtyOP55GWuSJe81QovC6LKb1T0cnW74wxJF1
-         yWJhsuCx3IEcSDrdDgI5E09V8Gq/IWD87jM08LVabbYV+MUgpgWQOQKbE8U7hW5lViYl
-         Ikz/LvnyYrQlIZ1kHkWu/0kvf+bKDzG1o9HclKzzh5WMXBVvDaA4PDb1EVAQ9kHPdkTt
-         IcXA==
-X-Gm-Message-State: AB4q+uGgWcDhuhjr6yfoAFndT04Vnv7u60j4+Uoc4S1Qbzyn0HPApOBs
-	19sbtBIXFMoUsbyKFbsCxagK2MOVwjGrfGwnKWT47/g91rcsWus5pKTgZBkcODTIbWO0mAyYap8
-	CsTPA46JVThrVeEpN0XrimD801j+65VmNzXxznrRoag4jRhtYnnse1Ao=
-X-Gm-Gg: AZFdTZdOGjX/on0i4k4EM+G2XHdoeobamtrs/7bkk78sCwobONyk4BRda7iiz3g2Z83
-	WVn/EgLY60S6dHWEQu+92e0p4PUQn9KKsdLhNsiWAgdmvD8BKbz29l7PUE3c/TW5cTyqMA816fh
-	eSc+uVg0rD2Ii9aPCikEam94gbl1JXRZg/rU0TtJhT0le7v44reBtNsQ3AC9nw3FJg9/dJKWY3O
-	WSFz/zDpzE4IwG0A2aMABzr94cshxV/HZjytWQXCfy5oqPpBvqw+lnIKF2bghGXf317q9jC4qdT
-	VYv9CzsvwwhlZGn6JyNacEKuO2VaC3C0/owIZ9eQoncNWlJopW1pO1hOK4IE/ayhokrBgosXZys
-	LkH5+2FDTR6N5nF4lhc8VmwX9pDhDpR4KbImqW6P5QFFZMpYDc2yD/P2AymoLH/xJBYcRafa3xx
-	lY/m1DWbPEPxUS
-X-Received: by 2002:a05:620a:f04:b0:949:7759:7fb2 with SMTP id
- af79cd13be357-94f12aa8dbemr1043557085a.47.1797612997413; Fri, 18 Dec 2026
- 08:56:37 -0800 (PST)
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797613486; x=1829149486;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=dr9b+sc9UfRrskWnEG/ULASu4qkV3HZRMJGQ4AaHZaQ=;
+  b=jCagFI/levCjeUSguBxnPsvagZ+dq1kPLNHeBCxSpPfAxEG/J6QlVGHh
+   OWIkSI0YA9Lr16ueJueHn+ZpxG/5+eISOtf9Pwzd+32jGk6gf5uoGehmj
+   CIvtfR7NIyVJUQcmRVaCU7OZRcLSvMkCW46sGnlmBTdpCAXAxbOMnA/dv
+   QZqN6K90YNPaZO/A9SiqYx1pm2VYzyU0+YphUDCaUFcPCso2WdTIiWNNV
+   4RI3NK0s//KRqYhMf+BWqQBA7noVkVKtSjwuLmr5mIOdJ7hjtev+yjYIi
+   jMIWKBDCRWfx3HVoWFdd6NaOrzAryHmY2Ex8wV6MpnXChb6wlET/PMLgW
+   Q==;
+X-CSE-ConnectionGUID: OUduFnJ9QISa9gMubHYm+g==
+X-CSE-MsgGUID: +37yMjUzTo6QDGTCjB7AwA==
+X-IronPort-AV: E=Sophos;i="6.29,113,1794873600"; 
+   d="scan'208";a="36902899"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 17:04:46 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:8270]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.10.47:2525] with esmtp (Farcaster)
+ id 720674aa-41f6-4b1c-a2b2-cfe8b8e7de7c; Fri, 18 Dec 2026 17:04:45 +0000 (UTC)
+X-Farcaster-Flow-ID: 720674aa-41f6-4b1c-a2b2-cfe8b8e7de7c
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 18 Dec 2026 17:04:45 +0000
+Received: from dev-dsk-jamz-1e-e35f4cd9.us-east-1.amazon.com (10.189.35.140)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 18 Dec 2026 17:04:45 +0000
+From: Jimmy Zuber <jamz@amazon.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+CC: <fuse-devel@lists.linux.dev>, <linux-kselftest@vger.kernel.org>, "Shuah
+ Khan" <shuah@kernel.org>, Bernd Schubert <bernd@bsbernd.com>
+Subject: [PATCH 0/2] selftests/fuse: fix the FUSE_OPEN_ATOMIC selftests
+Date: Fri, 18 Dec 2026 17:04:33 +0000
+Message-ID: <20261218170435.901059-1-jamz@amazon.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -100,40 +82,31 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJfpegvTnTVFqpPFaQpOQncZy0xcSEK=z9kz-NTWz-cR-f+hPg@mail.gmail.com>
-In-Reply-To: <CAJfpegvTnTVFqpPFaQpOQncZy0xcSEK=z9kz-NTWz-cR-f+hPg@mail.gmail.com>
-From: Miklos Szeredi <miklos@szeredi.hu>
-Date: Fri, 18 Dec 2026 17:56:26 +0100
-X-Gm-Features: Aa3M54pk8eLV3TeIzX5E6e_Ab2JSN04lxY2vYjR_M_jDMWSPOIrIrMnQoge2bJA
-Message-ID: <CAJfpegvEG_uG+sxm=FNcyOpXS2d+m6rQFzs2ghCqzOCXdq0FFw@mail.gmail.com>
-Subject: Re: [GIT PULL] fuse fixes for 7.4-final
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: fuse-devel <fuse-devel@lists.linux.dev>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Fri, 18 Dec 2026 at 17:51, Miklos Szeredi <miklos@szeredi.hu> wrote:
->
-> Hi Linus,
->
-> Please pull from:
->
-> git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse.git
-> tags/fuse-fixes-7.4-final
->
-> - Fix bugs introduced in this cycle, all simple few-liners.
->
-> Thanks,
-> Miklos
+Two small fixes for the fuse selftests in for-next after the
+FUSE_OPEN_ATOMIC series:
 
-And missing gitstat:
----
-Miklos Szeredi (3):
-      fuse: prevent UAF write to fb->backing_id in fuse_backing_id_alloc()
-      fuse: check connected state in fuse_get_conn_for_passthrough()
-      fuse: don't invalidate the data of a DAX inode
+1. atomic_open_test.c was missing from the applied selftest commit, so
+   the fuse selftests do not build. Add it as posted in v9.
+2. write_extend_eof_test and writeback_short_write_test answer unknown
+   requests with -EOPNOTSUPP. The kernel falls back from
+   FUSE_OPEN_ATOMIC on -ENOSYS only, so all their tests fail. Answer
+   with -ENOSYS.
 
----
- fs/fuse/backing.c | 6 ++----
- fs/fuse/dev.c     | 2 +-
- fs/fuse/inode.c   | 4 ++--
- 3 files changed, 5 insertions(+), 7 deletions(-)
+Jimmy Zuber (2):
+  selftests/fuse: add the missing FUSE_OPEN_ATOMIC test
+  selftests/fuse: answer unhandled requests with -ENOSYS
+
+ .../filesystems/fuse/atomic_open_test.c       | 920 ++++++++++++++++++
+ .../filesystems/fuse/write_extend_eof_test.c  |   2 +-
+ .../fuse/writeback_short_write_test.c         |   2 +-
+ 3 files changed, 922 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/filesystems/fuse/atomic_open_test.c
+
+-- 
+2.50.1
+
