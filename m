@@ -1,101 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797770292;
-	b=oQ47RRqOcTzawtbNkSpk2viGJ63ihGTFnr0jjZxU9ZyGcMca+RkprF9i9nI5hvwd4lok
-	 BXSruTxss2kYJcnxtKxjKrpQExpLjjthNXbKbKL/7CXKfre0YplU6YnhcJ0TVXKoubwu8
-	 p7SY2MPeqeJtT6GLTTNnYj6FimOk2elaVGX845mjqgxyNLMyZnCDJf2cir99Lffe9nSL5
-	 1yP4r4mePyVoX5Ifsf6PNLP1T7EdOQefmyUEkLAn8nuPPwt0zNpKEuS6/+59HxebjkmTj
-	 +GdOG258/nMYtKwoSuMk/esv4Ley6QwAEkyth2U4TIBeNiZz5GtKwQI5kzi5rIQ6FmQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797770292;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797801897;
+	b=GoRNPsb3mvhgejqdiDSQM565mnd86J1pFH5mMuWM7oddv71vMZvAO8IIF9Yu1lpRkSfF
+	 HbHy93SSTBWiakNbbSpslpBT0LFel/E3udId2+mx6O3DPKyS0r5V9050YH7BdDO6V2uY8
+	 rHAcjaRli0jRz5xiq1mTEPS2cZ7t64H55Dfsy1Fy7rMy0OKBR+LQhMq5JXW8lR+hupq6H
+	 DrsYNZbRPObRCgDNCEJUx1TnRcqytOElJyQo27rwChV0l/zVnKqH0YRF3EfEXTbf2jcom
+	 zU8tIJf96nrmDVR8oi7RJOiW/xcWEVlqRfSsmloA639U6H01O0fje3aNAx+4LUhIEWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797801897;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=e3WwLyGhdovbT5BMjf7tY1hsmumH5h6PMoAY/P7zSVQ=;
-	b=yRorqZ2/unPGdAVCezohtIt+uL9avCP6mjchbQZPKPP0lZOpMqsbhU+zbvTBdQ7GKuKV
-	 4N3Pco8WgZciSUwtI2fOnyIIyEZW5vkbKsMD8MguVl0Ely+tYVtOR2ClZf1Llpp6CpwKj
-	 hsa7ntlQRY7NDGXSJfXj++Gf1TRAjk0Reh+appeusZ6g10PV4p1LECFRbuo8s9IjEqaW9
-	 ttzyTYvkp9xhgy7qpiusQgeUqexBofbX9SGLzEwaCM0fF+E5o7nPorSNhUyY6NIG0cN2e
-	 bsOwCIUoJ4Bds6Y16HR3ztEHNJPQd3KhMgsNhaV2h1EMENcNgsx3K84hmwD44KD7I6g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0rUsK/xZmgqzxByM84i1W8WExg3nq7Wv1z/GEud9WPY=;
+	b=MFY0XKyipxomeUmLRHtj4gKmQjemIlRISWhqaTj+hjIsD6lYfCYrYiELC07XqhLlS/lz
+	 Th4y6CuT6/nEqMffP38AE08lu+w1lnDEe9MIw8qATWQ4PbFr7upx+bVK1ePlcOJKmCNlN
+	 0QInU5ANjDWn6n5p4aoQam0pkPkBHQ0L11vKUKm7HKfaUrJkipAzOq8KSlZS373P6rHyM
+	 XDIfciTtn4cgedTNV6UJ62jR3NgmRTLkSYzZNYlTkq7QGYOd7J4uZD3Nd6gBYdv2q9CHK
+	 QJdnDF+xAfnslKK/SUmaV904+sXLBnDybJ0KLJCQlDXNe4YiAPXNZHmx7BS8SlR27xA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OHr8jDXk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YZL/N5tx";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4925D606A325
-	for <fuse-devel@lists.linux.dev>; Sun, 20 Dec 2026 12:38:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4925D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7A1606A336
+	for <fuse-devel@lists.linux.dev>; Sun, 20 Dec 2026 21:24:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7A1606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OHr8jDXk
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-681ed7a1f78so234299d50.2
-        for <fuse-devel@lists.linux.dev>; Sun, 20 Dec 2026 04:38:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797770291; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Csq8u38DEB+fAKi1zXGK8bYr70v/j5DfIl+vG7fYW3PF5GMQSMoQz3K7+7RfdbuoPj
-         8dSNkzr5WlHzbaKJzVb6GuGHLvFnlH8MMpROp3QhQ/kNhjTjjRcHkwBgqvCJasWo9a9S
-         TZM8UMnyfwurbwuiwRWwrd/gv2oibtwm45hd9XsIjb+ugc5fJ5pd8DkHlnyV9cHiG5QV
-         oVRKX+3i04oDcy74fT7ish/g8mWGcGR4OaMcgN5y2bfAbK3dYnEvwx4z7H1rVThrtPM5
-         SbgiPGyWmh/zCYt1DD37ESv0UnS2Wa18zaubr6brTJKLKoKD6rP5W7rYUzreQQgmQsis
-         1o6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=e3WwLyGhdovbT5BMjf7tY1hsmumH5h6PMoAY/P7zSVQ=;
-        fh=UGQKu2tFTy2V5ltI+AGgatleJEIZIc2LEok8YRKX1ek=;
-        b=CDkyWf/Sbm3rcpwZ53vz3cvQJR6/cY5afTptJLtlZDH06Rs51gRM6blXHV9C0bqL10
-         zZPJ9CHE7LvLUAfDbOYk0gCYVi0M68DHbKApiqUd2/y5XTJBuWC38SDtEpYXZ+ftftAA
-         nPo0yBK3g/TOJ71biC09Xd51L9FIK1dYI0y6DBqenW3wrWeC300/oYOGD+YzfLb8D8Cy
-         Gi+PfIX5EBRQqcnxOBpneZhBtOObf/GBOpN1GwjuDfI8K37PsYVoaWJL1PA/0E8Qzu3t
-         WnvBe6NRJUGMm4JxieWaWkZx3VhgTek6b1jckEpLYH6oZRYsWkOMSseZ4UgGauVc6bP+
-         r20A==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YZL/N5tx
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso19451825e9.0
+        for <fuse-devel@lists.linux.dev>; Sun, 20 Dec 2026 13:24:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797770291; x=1798375091; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e3WwLyGhdovbT5BMjf7tY1hsmumH5h6PMoAY/P7zSVQ=;
-        b=OHr8jDXk+Ysh5p4NDRNGaWauVMTqZWTEWu8l0P7GlLcwU2E0PKUw8EiPbGjzWMkiV6
-         rOdb8TjbcGJWpI1GbrK25rU8nsCLI8UEu7h1jas2UBDA+6mgJ+xykQtEL3y0zsIfrPIY
-         g38xuUe2x8ZASo4GSIPfKUIw9OiBWx02eR8IBkH5Ws24uf1oxBcIZDd5E0sQfYV/A6gc
-         onSJ2qLSjdehFcCtxf3ZeaXGLdzKOi9fpaH95LIlXtxDDpIQyxi8nQHLLjyHn9yiIDbc
-         FyMKn0LtsPRJ3hYGsRtOCJpexLK8vHvMm574NHXjm5HKVKxWbG0oYI1TuBvmw9SLRi/S
-         547A==
+        d=gmail.com; s=20260707; t=1797801896; x=1798406696; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0rUsK/xZmgqzxByM84i1W8WExg3nq7Wv1z/GEud9WPY=;
+        b=YZL/N5txvs/cXaamZHobOao6eK3TC0eMj+y1kDH6/VJm/k1W+Bvm3DrLXedv2TAv+U
+         7uzs7e+/C4+xWlvzVwuxoHvzvQzrUAeOSSYzMQXxFxf8OxkjxSA17BJtl1Z9VTt9qJqa
+         MaRPw5PUNAuUSPrBhZF2/jE96FRzFfHZnZAeQ5HViH/cqkpYrQXdWKidSTSad4M43CFb
+         gRbDaUlWwNBUxse+4L2lv2CjcEqIKwQaIauLQ5mzzOKy8Llj3LTVaNmx14yN6tuEHTMK
+         TqEUnleIXlxNr4Vj/Lt7h7phY4X5ZfPi66/y27EsDpQX3QMJ5dxk4RWeCpUub2jsMgCq
+         09jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797770291; x=1798375091;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=e3WwLyGhdovbT5BMjf7tY1hsmumH5h6PMoAY/P7zSVQ=;
-        b=zduGZW+KHpkzVx8/i3561HN5+l8XBFE7ERe/SLS4gA1I8pz55QcLb8zR/MyVTOMnML
-         2gYKbRNVDHy75ckyGbWbJokYwUrgRIHI4yQcesoy7xpAygtoxifBQX/4vf63NcyoCGLR
-         phI0rYFsazZjub4IZylNg6QQhb/MHNvivoYgEkDOD0rfNVBaZtVeiWVL/DmkjW1tSQud
-         Rogkrh248CuZrqU8JnuG5VZ+pMeqB4tKsiBJbJIR4ZQ2XibxJEq0beDfV2oPeUef7E3v
-         85DeunvM44Mica3HR47KEb9xEKrhFGdikxWjzHqjJYEyEr06m20lTirFE4W4/YsxlXMm
-         UQpw==
-X-Forwarded-Encrypted: i=1; AL+hErF5Dis4Y19nbDtXeTIhifZEEtiNRK1e1e4sfAM98vw95Ysv77VOCVlwTro7Jr6rV4Cb9P0icKaZLMEy@lists.linux.dev
-X-Gm-Message-State: AB4q+uGH/SURdV0QJXnVMz7dJvo0sbf6UIFe/g/MHZHeaZzA9fiYjDDN
-	401sZbgkM7OU1HEN8zA77awiBukx9wXVXTBwOq7PMk7eR67bLRHsDxK29rmm0J3DlT5KzGcwemT
-	2/Th8e01OV3LTEnoREtz4ggwZeZX/m2M=
-X-Gm-Gg: AZFdTZfbdkON6jc/T9OyKLw0oNWOvwLIsE52s73U76StqdMVz1loJ99VBJ7QX0tCXyd
-	1fHfx0H7bSOJ7Ic7QWxcDwA5vtl1qxnmBPzobh6E1FxV++o6kAyoL5pAYUMHa2fMHpAchL1IsRm
-	xV7vxbACvcFGaAh4TGvaobrGj7aedvltN20HMKVYLIQsu/cKvRXbTNh2HEQ1vPKBg9r6H3mzNVe
-	NZsu0sFI9s48IbwgUZIISaKF7Ze3uL4rzvyaxOWr1Hj8L0eqHNsliK8zLtC0UlSJAwHf692c3zN
-	YFcMcuy+2ul0BZgxTWj5jJqo2TovSgXWMEW7eSTdaVJPNwdSZclzNjvaKxut9V9F9Z+HqF0u34x
-	0iouAO+snyKloXG86rqfPyLWt743ZxmKuK4HRwJpylffJ/zVPru0seongS1IHkLYv3FqzMyOfBH
-	jBnM3gBnNuS84kWvwP9Jt+ynMmZ8oldYDx2r/1
-X-Received: by 2002:a05:690e:484e:b0:67d:a4fa:86df with SMTP id
- 956f58d0204a3-681d9e9f6cfmr722677d50.99.1797770291302; Sun, 20 Dec 2026
- 04:38:11 -0800 (PST)
-Received: from 138594053405 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 20 Dec 2026 13:38:10 +0100
-From: David Fisk <lord.xidious@gmail.com>
+        d=1e100.net; s=20260707; t=1797801896; x=1798406696;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0rUsK/xZmgqzxByM84i1W8WExg3nq7Wv1z/GEud9WPY=;
+        b=h8Q0t9/4zrIEFS2ciBUBpgp+hpktqBgF3aKTlAWepI3hpsLoisDmBe+4ZJvRPAFj2X
+         XTSGMc47R+u8Swk3ZsQS9lh6vuF1q+U1Mn+9MMCGChPBcdcUdzDbo93p4+wvqoGnntvU
+         wqDa+EWjd7ZVi7xz+NvNhP3Smjn4PBx29chMNSYagLPCtQy0F9Zj89zSYYpp7iYkIebl
+         vLT0HkEpFghLdfK+HnRorGby65QQB/pm8hdq+DweKodfp4PNp/405GqW8UxTHXBm0dQ0
+         deAmOATLd6ATQe4ElbU/lJ9CnCChMMSIT81A7jCEdK6uUzZy2M/BVuVujprh5mWRmvG9
+         DBvA==
+X-Gm-Message-State: AB4q+uGGPNiTkgPG0k3C+OHefBywSNNDtxJDCP4TjD2Fo4SWbqWjp2Xn
+	rOZoI8oPHTFB7T0nWyS6riy7gdRBh3CoVM4w+pjPSiFYISlNFKQ3RL7A
+X-Gm-Gg: AZFdTZfFGJjctnNRB2GuEOwhSeXKaFCxEJEU+L44DyF3t67tkfXuM5crlAXsvlH5bbo
+	Y1zDKaKjaxrfF3oEtQd5Gzny5z1S0TmEty9bA0tW0wkaqRBRFp4wg26j0r91tKwEnZhDCnBvW8V
+	OTMQwBXoyRK+LLCJ6AnSLtfK2AHrPUKdYX2C2POJy3GLY2CxsZjLIXgmGfv/JPNJJsZpl/5/BxR
+	uhHiYHZqeAYxLLOyriIJYK55f0lAIUakey8PDAa5pAm3nPUjcToITlhzFxpe4rzWtiMgaCzP2JW
+	MDJcqzjbJ8yDKs8ACPKpF8n2oS5Jsqs/PK4/JXJ2r8q+UnuTWp5HE+Kko+/7cGXV6Dngvek5HS+
+	mSs6kF0Qyo56VeRNwQIpp8kP+bljjKrmqWkIaliO1t+pMky23hSWSF3k22Zn4EqZZ2iNAYzCCVq
+	cLbYKoZgdnsZcQOPm+tgwIxsL3V62bNru74A7Vt3IhLzoBrplP46q8pMuMEvvK9wmgaPdLDuReq
+	qy8n1u7mVgUqXYuR0GElFqPzZxBAV/CLCPRcIFSbv7mOkViwKF2oRI8VBA5CY//yw/iLSfNPLci
+	9m+T8WtIHVHNOLJB8JdCDeMw0aLMMH1CP7iCh3hwGOnoL/QtI+IFTG9tBpiUhKQRI7E0GcZh0G1
+	mFgpJCET/fHUmFLKY
+X-Received: by 2002:a05:600c:aca:b0:4bc:1cc8:9500 with SMTP id 5b1f17b1804b1-4bdade6316emr87569285e9.15.1797801895792;
+        Sun, 20 Dec 2026 13:24:55 -0800 (PST)
+Received: from DESKTOP-OL07BOP.localdomain ([87.116.177.70])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eedde09e1asm10570258f8f.5.2026.12.20.13.24.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 13:24:55 -0800 (PST)
+From: Hristos Nenkov <nenkov2004@gmail.com>
+To: miklos@szeredi.hu,
+	shuah@kernel.org
+Cc: fuse-devel@lists.linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] selftests/fuse: test non-owner ACL updates with and without POSIX ACLs
+Date: Sun, 20 Dec 2026 22:24:43 +0100
+Message-ID: <20261220212443.367596-1-nenkov2004@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -105,123 +94,81 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 13:38:10 +0100
-X-Gm-Features: Aa3M54qNhvX1j4BSAKChFd4SHb8bUDwJ9dFtNWMAe3wC5WJrGp2HbqtPGTGWXXQ
-Message-ID: <CAJiLh+2fK3XZn+Q+YPfnDLK+f5MhGFU_PkQFRUZMzHgL1xnR+A@mail.gmail.com>
-Subject: Re: [PATCH v2] fuse: check the file's errseq cursor in fuse_flush()
-To: kurath0307@icloud.com
-Cc: miklos@szeredi.hu, joannelkoong@gmail.com, jlayton@kernel.org, 
-	fuse-devel@lists.linux.dev, regressions@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, ericyunlinchiang@gmail.com
-Content-Type: multipart/mixed; boundary="0000000000009a08b00663100397"
+Content-Transfer-Encoding: 8bit
 
---0000000000009a08b00663100397
-Content-Type: text/plain; charset="UTF-8"
+When default_permissions is off, FUSE leaves ACL permission checks
+to the daemon. The existing cache tests run as the file owner, so
+they cannot detect an unconditional ownership check in the kernel.
 
-Hi Yuxiang,
+Use the acl_cache_onoff fixture with a root-owned file and an
+unprivileged mount owner. Without FUSE_POSIX_ACL, require the daemon
+to receive the exact ACL bytes. With FUSE_POSIX_ACL, which enables
+default_permissions, expect EPERM and verify the ACL was not stored.
 
-I tested v2 against v7.4-rc7.
+Skip the test for root and skip the passthrough case when the mount
+does not support it.
 
-Setup: fuse-overlayfs 1.13-1 (same package Eric used), a tmpfs backing
-directory sized so a 1 MiB write fills it with about 4 KB to spare,
-then your calls.py from the first report: write 1 MiB, then one of
-futimens/fchmod/fsync, then close, and print what each call returned.
+Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+---
+Test sources: linux-next next-20261218 (1c7085b7b1c1)
+QEMU x86_64, 1c7085b7b1c1, uid 1000 in the guest.
+non_owner_set_acl passed in both docache and nocache, no skips.
+LIBFUSE 3.17.2 (temporary static library)
 
-Unpatched v7.4-rc7:
+OpenAI Codex assisted with source review, drafting the regression
+test, commit message and local validation scripts. The request was
+to identify missing coverage and check for prior submissions.
 
-  write 1048576; close ENOSPC
-  write 1048576; futimens ENOSPC; close 0
-  write 1048576; fchmod ENOSPC; close 0
-  write 1048576; fsync ENOSPC; close 0
-
-With v2 applied:
-
-  write 1048576; close ENOSPC
-  write 1048576; futimens ENOSPC; close ENOSPC
-  write 1048576; fchmod ENOSPC; close ENOSPC
-  write 1048576; fsync ENOSPC; close 0
-
-This is an exact match to the table in your first report: the
-futimens and fchmod lines change from "close 0" to "close ENOSPC",
-and the fsync line, which was never affected, is unchanged.
-
-To make sure this was actually testing what it claims to, and not
-just passing regardless, I tried a mutant of the patch that calls
-filemap_check_wb_err() but drops its return value instead of folding
-it into err:
-
-  if (file->f_mode & FMODE_WRITE)
-  	filemap_check_wb_err(file->f_mapping, READ_ONCE(file->f_wb_err));
-
-That builds fine but reads back exactly like the unpatched kernel,
-"close 0" on both futimens and fchmod, confirming the test is
-sensitive to the patch actually using the errseq result, not just to
-a patch being present.
-
-It builds with W=1 and no warnings, and checkpatch.pl --strict on the
-diff reports no errors, warnings or checks.
-
-I did not test copy_file_range() or fallocate(PUNCH_HOLE/ZERO_RANGE),
-which the commit message also says this covers; this only verifies
-the setattr path (futimens/fchmod) and that fsync is unaffected.
-
-The test setup was prepared with the help of Claude, an AI coding
-assistant. I read the patch, built it, and ran every test myself.
-
-Tested-by: David Fisk <lord.xidious@gmail.com>
-
---0000000000009a08b00663100397
-Content-Type: text/plain; charset="US-ASCII"; name="0005-reply-fuse-errseq-tested-by.txt"
-Content-Disposition: attachment; 
-	filename="0005-reply-fuse-errseq-tested-by.txt"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: a75769f516a125a3_0.1
-
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PQpUSElTIElTIEVNQUlMIE5VTUJFUiA1IE9GIDUuClNFTkQgVE86IGt1cmF0aDAzMDdA
-aWNsb3VkLmNvbQpDQzogbWlrbG9zQHN6ZXJlZGkuaHUsIGpvYW5uZWxrb29uZ0BnbWFpbC5jb20s
-IGpsYXl0b25Aa2VybmVsLm9yZywgZnVzZS1kZXZlbEBsaXN0cy5saW51eC5kZXYsIHJlZ3Jlc3Np
-b25zQGxpc3RzLmxpbnV4LmRldiwgbGludXgta2VybmVsQHZnZXIua2VybmVsLm9yZywgZXJpY3l1
-bmxpbmNoaWFuZ0BnbWFpbC5jb20KU1VCSkVDVCBMSU5FIChjb3B5IGV4YWN0bHkpOiBSZTogW1BB
-VENIIHYyXSBmdXNlOiBjaGVjayB0aGUgZmlsZSdzIGVycnNlcSBjdXJzb3IgaW4gZnVzZV9mbHVz
-aCgpCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT0KRVZFUllUSElORyBCRVRXRUVOIFRIRSBUV08gTElORVMgQkVMT1cgSVMgVEhF
-IEVNQUlMIEJPRFkuCkNPUFkgQUxMIE9GIElULCBFWEFDVExZIEFTIElTLgpETyBOT1QgQ0hBTkdF
-LCBTVU1NQVJJWkUsIE9SIFJFRk9STUFUIEFOWSBPRiBJVC4KLS0tLS0tLS0tLS0tLS0tLS0gQk9E
-WSBTVEFSVCAoY29weSBmcm9tIGhlcmUpIC0tLS0tLS0tLS0tLS0tLS0tCkhpIFl1eGlhbmcsCgpJ
-IHRlc3RlZCB2MiBhZ2FpbnN0IHY3LjQtcmM3LgoKU2V0dXA6IGZ1c2Utb3ZlcmxheWZzIDEuMTMt
-MSAoc2FtZSBwYWNrYWdlIEVyaWMgdXNlZCksIGEgdG1wZnMgYmFja2luZwpkaXJlY3Rvcnkgc2l6
-ZWQgc28gYSAxIE1pQiB3cml0ZSBmaWxscyBpdCB3aXRoIGFib3V0IDQgS0IgdG8gc3BhcmUsCnRo
-ZW4geW91ciBjYWxscy5weSBmcm9tIHRoZSBmaXJzdCByZXBvcnQ6IHdyaXRlIDEgTWlCLCB0aGVu
-IG9uZSBvZgpmdXRpbWVucy9mY2htb2QvZnN5bmMsIHRoZW4gY2xvc2UsIGFuZCBwcmludCB3aGF0
-IGVhY2ggY2FsbCByZXR1cm5lZC4KClVucGF0Y2hlZCB2Ny40LXJjNzoKCiAgd3JpdGUgMTA0ODU3
-NjsgY2xvc2UgRU5PU1BDCiAgd3JpdGUgMTA0ODU3NjsgZnV0aW1lbnMgRU5PU1BDOyBjbG9zZSAw
-CiAgd3JpdGUgMTA0ODU3NjsgZmNobW9kIEVOT1NQQzsgY2xvc2UgMAogIHdyaXRlIDEwNDg1NzY7
-IGZzeW5jIEVOT1NQQzsgY2xvc2UgMAoKV2l0aCB2MiBhcHBsaWVkOgoKICB3cml0ZSAxMDQ4NTc2
-OyBjbG9zZSBFTk9TUEMKICB3cml0ZSAxMDQ4NTc2OyBmdXRpbWVucyBFTk9TUEM7IGNsb3NlIEVO
-T1NQQwogIHdyaXRlIDEwNDg1NzY7IGZjaG1vZCBFTk9TUEM7IGNsb3NlIEVOT1NQQwogIHdyaXRl
-IDEwNDg1NzY7IGZzeW5jIEVOT1NQQzsgY2xvc2UgMAoKVGhpcyBpcyBhbiBleGFjdCBtYXRjaCB0
-byB0aGUgdGFibGUgaW4geW91ciBmaXJzdCByZXBvcnQ6IHRoZQpmdXRpbWVucyBhbmQgZmNobW9k
-IGxpbmVzIGNoYW5nZSBmcm9tICJjbG9zZSAwIiB0byAiY2xvc2UgRU5PU1BDIiwKYW5kIHRoZSBm
-c3luYyBsaW5lLCB3aGljaCB3YXMgbmV2ZXIgYWZmZWN0ZWQsIGlzIHVuY2hhbmdlZC4KClRvIG1h
-a2Ugc3VyZSB0aGlzIHdhcyBhY3R1YWxseSB0ZXN0aW5nIHdoYXQgaXQgY2xhaW1zIHRvLCBhbmQg
-bm90Cmp1c3QgcGFzc2luZyByZWdhcmRsZXNzLCBJIHRyaWVkIGEgbXV0YW50IG9mIHRoZSBwYXRj
-aCB0aGF0IGNhbGxzCmZpbGVtYXBfY2hlY2tfd2JfZXJyKCkgYnV0IGRyb3BzIGl0cyByZXR1cm4g
-dmFsdWUgaW5zdGVhZCBvZiBmb2xkaW5nCml0IGludG8gZXJyOgoKICBpZiAoZmlsZS0+Zl9tb2Rl
-ICYgRk1PREVfV1JJVEUpCiAgCWZpbGVtYXBfY2hlY2tfd2JfZXJyKGZpbGUtPmZfbWFwcGluZywg
-UkVBRF9PTkNFKGZpbGUtPmZfd2JfZXJyKSk7CgpUaGF0IGJ1aWxkcyBmaW5lIGJ1dCByZWFkcyBi
-YWNrIGV4YWN0bHkgbGlrZSB0aGUgdW5wYXRjaGVkIGtlcm5lbCwKImNsb3NlIDAiIG9uIGJvdGgg
-ZnV0aW1lbnMgYW5kIGZjaG1vZCwgY29uZmlybWluZyB0aGUgdGVzdCBpcwpzZW5zaXRpdmUgdG8g
-dGhlIHBhdGNoIGFjdHVhbGx5IHVzaW5nIHRoZSBlcnJzZXEgcmVzdWx0LCBub3QganVzdCB0bwph
-IHBhdGNoIGJlaW5nIHByZXNlbnQuCgpJdCBidWlsZHMgd2l0aCBXPTEgYW5kIG5vIHdhcm5pbmdz
-LCBhbmQgY2hlY2twYXRjaC5wbCAtLXN0cmljdCBvbiB0aGUKZGlmZiByZXBvcnRzIG5vIGVycm9y
-cywgd2FybmluZ3Mgb3IgY2hlY2tzLgoKSSBkaWQgbm90IHRlc3QgY29weV9maWxlX3JhbmdlKCkg
-b3IgZmFsbG9jYXRlKFBVTkNIX0hPTEUvWkVST19SQU5HRSksCndoaWNoIHRoZSBjb21taXQgbWVz
-c2FnZSBhbHNvIHNheXMgdGhpcyBjb3ZlcnM7IHRoaXMgb25seSB2ZXJpZmllcwp0aGUgc2V0YXR0
-ciBwYXRoIChmdXRpbWVucy9mY2htb2QpIGFuZCB0aGF0IGZzeW5jIGlzIHVuYWZmZWN0ZWQuCgpU
-aGUgdGVzdCBzZXR1cCB3YXMgcHJlcGFyZWQgd2l0aCB0aGUgaGVscCBvZiBDbGF1ZGUsIGFuIEFJ
-IGNvZGluZwphc3Npc3RhbnQuIEkgcmVhZCB0aGUgcGF0Y2gsIGJ1aWx0IGl0LCBhbmQgcmFuIGV2
-ZXJ5IHRlc3QgbXlzZWxmLgoKVGVzdGVkLWJ5OiBEYXZpZCBGaXNrIDxsb3JkLnhpZGlvdXNAZ21h
-aWwuY29tPgotLS0tLS0tLS0tLS0tLS0tLSBCT0RZIEVORCAoY29weSB0byBoZXJlKSAtLS0tLS0t
-LS0tLS0tLS0tLQo=
---0000000000009a08b00663100397--
+diff --git a/tools/testing/selftests/filesystems/fuse/fuse_acl_cache_test.c b/tools/testing/selftests/filesystems/fuse/fuse_acl_cache_test.c
+index 9c8840fe816b1213eb954b88a3a7ac38c67c65a6..d2659ba60e7dacf9b2cf5b5ee38a591df8c8475b 100644
+--- a/tools/testing/selftests/filesystems/fuse/fuse_acl_cache_test.c
++++ b/tools/testing/selftests/filesystems/fuse/fuse_acl_cache_test.c
+@@ -519,4 +519,48 @@ TEST_F(acl_cache_onoff, test_acl_cache_invalidation)
+ 	TH_LOG("Invalidation through FUSE_NOTIFY_INVAL_INODE: OK");
+ }
+ 
++/*
++ * The mount owner is not the inode owner. A daemon handling permissions
++ * must see the ACL change. With POSIX ACLs the kernel checks ownership
++ * before forwarding it. Check both the syscall and the daemon's state.
++ */
++TEST_F(acl_cache_onoff, non_owner_set_acl)
++{
++	struct stat st;
++	size_t stored;
++	bool matches;
++	int ret, err;
++
++	if (!geteuid())
++		SKIP(return, "run as an unprivileged mount owner");
++
++	pthread_mutex_lock(&g_ds.lock);
++	g_ds.uid = 0;
++	pthread_mutex_unlock(&g_ds.lock);
++
++	ASSERT_EQ(lstat(self->pathname, &st), 0);
++	ASSERT_NE(st.st_uid, geteuid());
++
++	ret = lsetxattr(self->pathname, "system.posix_acl_access",
++			acl_a, sizeof(acl_a), 0);
++	err = errno;
++	if (ret < 0 && err == EOPNOTSUPP && !variant->cache)
++		SKIP(return, "ACL passthrough unavailable on this mount");
++
++	pthread_mutex_lock(&g_ds.lock);
++	stored = g_ds.acl_size;
++	matches = stored == sizeof(acl_a) && !memcmp(g_ds.acl, acl_a, stored);
++	pthread_mutex_unlock(&g_ds.lock);
++
++	if (variant->cache) {
++		EXPECT_EQ(ret, -1);
++		EXPECT_EQ(err, EPERM);
++		EXPECT_EQ(stored, 0);
++	} else {
++		EXPECT_EQ(ret, 0)
++			TH_LOG("lsetxattr: %s", strerror(err));
++		EXPECT_TRUE(matches);
++	}
++}
++
+ TEST_HARNESS_MAIN
