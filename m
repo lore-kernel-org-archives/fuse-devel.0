@@ -1,90 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797801897;
-	b=GoRNPsb3mvhgejqdiDSQM565mnd86J1pFH5mMuWM7oddv71vMZvAO8IIF9Yu1lpRkSfF
-	 HbHy93SSTBWiakNbbSpslpBT0LFel/E3udId2+mx6O3DPKyS0r5V9050YH7BdDO6V2uY8
-	 rHAcjaRli0jRz5xiq1mTEPS2cZ7t64H55Dfsy1Fy7rMy0OKBR+LQhMq5JXW8lR+hupq6H
-	 DrsYNZbRPObRCgDNCEJUx1TnRcqytOElJyQo27rwChV0l/zVnKqH0YRF3EfEXTbf2jcom
-	 zU8tIJf96nrmDVR8oi7RJOiW/xcWEVlqRfSsmloA639U6H01O0fje3aNAx+4LUhIEWQ==
+	t=1797864519;
+	b=2rqVLuupTqWzmJS+LRioeeZ1Wa15+WbK8k9dT+DL3VBg3rRuqrE5iAOVnN6btVlGKCkw
+	 RtVIxzkBxIQDJOfMu6My23OToL+ZCXkgnaaRb5wXS3K66GDkuCBS5VhAhcWS3NFlrS5yt
+	 GLDoSAsBsCGQOaT7VDTcQQr6Cr7i3pO7qXO1wJoMLiVeZiUzbvIJbPxQUWRBTkR65ZpHm
+	 2iV3qVm+a4mVyEBMt/5qxv6Npgq4tLDLzTEzz+6Ru92UlrMMlntKm73gJra7tr7FMr64H
+	 UPfBVXZGz/C5yl5Tj2t3sbNO1zoAdLUz4DXglRjRqjRkimUe4RS7+NWA8z1d0P1UQbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797801897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864519;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0rUsK/xZmgqzxByM84i1W8WExg3nq7Wv1z/GEud9WPY=;
-	b=MFY0XKyipxomeUmLRHtj4gKmQjemIlRISWhqaTj+hjIsD6lYfCYrYiELC07XqhLlS/lz
-	 Th4y6CuT6/nEqMffP38AE08lu+w1lnDEe9MIw8qATWQ4PbFr7upx+bVK1ePlcOJKmCNlN
-	 0QInU5ANjDWn6n5p4aoQam0pkPkBHQ0L11vKUKm7HKfaUrJkipAzOq8KSlZS373P6rHyM
-	 XDIfciTtn4cgedTNV6UJ62jR3NgmRTLkSYzZNYlTkq7QGYOd7J4uZD3Nd6gBYdv2q9CHK
-	 QJdnDF+xAfnslKK/SUmaV904+sXLBnDybJ0KLJCQlDXNe4YiAPXNZHmx7BS8SlR27xA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
+	b=l92ycHHTUU4SGPeUv7mfvYwlERPP32KOqRsuMnl2NKIsslGQCfXWLuFyM6FN/ML/NY32
+	 +heR77UXEzkllZZz8VuwMyLvjHQUyel3GzCAZrvKs3p7uAvbbffO7CkjeGkxAWjcPgm0B
+	 u3v0SQ2kvZ4sdjVPOlpfbfY7iC3eOmPtc45aq8Y0TQFGsh9I2ZnPCycBaVRN9O48XhrIx
+	 3KGQNMyQV90BjmVp1gjHX1A/DZe4hmf3D66abPnCZO68n0b+9XltcVjZDpkf9NoXmFFrH
+	 f09TVrNBrXehLP5CEbu4uuS72xsN1yQiKB6y6GAUztbkq5wJpQWrbcWDWn3E5pRY44Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YZL/N5tx";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=CBn27GD1;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7A1606A336
-	for <fuse-devel@lists.linux.dev>; Sun, 20 Dec 2026 21:24:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7A1606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 806E8606A336
+	for <fuse-devel@lists.linux.dev>; Mon, 21 Dec 2026 14:48:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 806E8606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YZL/N5tx
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso19451825e9.0
-        for <fuse-devel@lists.linux.dev>; Sun, 20 Dec 2026 13:24:57 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=CBn27GD1
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so10447275e9.1
+        for <fuse-devel@lists.linux.dev>; Mon, 21 Dec 2026 06:48:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797801896; x=1798406696; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0rUsK/xZmgqzxByM84i1W8WExg3nq7Wv1z/GEud9WPY=;
-        b=YZL/N5txvs/cXaamZHobOao6eK3TC0eMj+y1kDH6/VJm/k1W+Bvm3DrLXedv2TAv+U
-         7uzs7e+/C4+xWlvzVwuxoHvzvQzrUAeOSSYzMQXxFxf8OxkjxSA17BJtl1Z9VTt9qJqa
-         MaRPw5PUNAuUSPrBhZF2/jE96FRzFfHZnZAeQ5HViH/cqkpYrQXdWKidSTSad4M43CFb
-         gRbDaUlWwNBUxse+4L2lv2CjcEqIKwQaIauLQ5mzzOKy8Llj3LTVaNmx14yN6tuEHTMK
-         TqEUnleIXlxNr4Vj/Lt7h7phY4X5ZfPi66/y27EsDpQX3QMJ5dxk4RWeCpUub2jsMgCq
-         09jw==
+        d=chrisdown.name; s=google; t=1797864518; x=1798469318; darn=lists.linux.dev;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
+        b=CBn27GD1zzMu9lB9No8XbOn+Shwpj65XaE3X0NvHHlzW5hNlXINjQuNa3M9ph+s+tT
+         jkCYXgbEp9zIGuaD2lOj9r3kdXzLvmCDGEz5jWmBJRiAjOGRq9OI746hTcJ5Afw1JkPI
+         7lPA6NHmumcUVeopke4wVFU/WgwH3QCYPh/EU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797801896; x=1798406696;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0rUsK/xZmgqzxByM84i1W8WExg3nq7Wv1z/GEud9WPY=;
-        b=h8Q0t9/4zrIEFS2ciBUBpgp+hpktqBgF3aKTlAWepI3hpsLoisDmBe+4ZJvRPAFj2X
-         XTSGMc47R+u8Swk3ZsQS9lh6vuF1q+U1Mn+9MMCGChPBcdcUdzDbo93p4+wvqoGnntvU
-         wqDa+EWjd7ZVi7xz+NvNhP3Smjn4PBx29chMNSYagLPCtQy0F9Zj89zSYYpp7iYkIebl
-         vLT0HkEpFghLdfK+HnRorGby65QQB/pm8hdq+DweKodfp4PNp/405GqW8UxTHXBm0dQ0
-         deAmOATLd6ATQe4ElbU/lJ9CnCChMMSIT81A7jCEdK6uUzZy2M/BVuVujprh5mWRmvG9
-         DBvA==
-X-Gm-Message-State: AB4q+uGGPNiTkgPG0k3C+OHefBywSNNDtxJDCP4TjD2Fo4SWbqWjp2Xn
-	rOZoI8oPHTFB7T0nWyS6riy7gdRBh3CoVM4w+pjPSiFYISlNFKQ3RL7A
-X-Gm-Gg: AZFdTZfFGJjctnNRB2GuEOwhSeXKaFCxEJEU+L44DyF3t67tkfXuM5crlAXsvlH5bbo
-	Y1zDKaKjaxrfF3oEtQd5Gzny5z1S0TmEty9bA0tW0wkaqRBRFp4wg26j0r91tKwEnZhDCnBvW8V
-	OTMQwBXoyRK+LLCJ6AnSLtfK2AHrPUKdYX2C2POJy3GLY2CxsZjLIXgmGfv/JPNJJsZpl/5/BxR
-	uhHiYHZqeAYxLLOyriIJYK55f0lAIUakey8PDAa5pAm3nPUjcToITlhzFxpe4rzWtiMgaCzP2JW
-	MDJcqzjbJ8yDKs8ACPKpF8n2oS5Jsqs/PK4/JXJ2r8q+UnuTWp5HE+Kko+/7cGXV6Dngvek5HS+
-	mSs6kF0Qyo56VeRNwQIpp8kP+bljjKrmqWkIaliO1t+pMky23hSWSF3k22Zn4EqZZ2iNAYzCCVq
-	cLbYKoZgdnsZcQOPm+tgwIxsL3V62bNru74A7Vt3IhLzoBrplP46q8pMuMEvvK9wmgaPdLDuReq
-	qy8n1u7mVgUqXYuR0GElFqPzZxBAV/CLCPRcIFSbv7mOkViwKF2oRI8VBA5CY//yw/iLSfNPLci
-	9m+T8WtIHVHNOLJB8JdCDeMw0aLMMH1CP7iCh3hwGOnoL/QtI+IFTG9tBpiUhKQRI7E0GcZh0G1
-	mFgpJCET/fHUmFLKY
-X-Received: by 2002:a05:600c:aca:b0:4bc:1cc8:9500 with SMTP id 5b1f17b1804b1-4bdade6316emr87569285e9.15.1797801895792;
-        Sun, 20 Dec 2026 13:24:55 -0800 (PST)
-Received: from DESKTOP-OL07BOP.localdomain ([87.116.177.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eedde09e1asm10570258f8f.5.2026.12.20.13.24.55
+        d=1e100.net; s=20260707; t=1797864518; x=1798469318;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
+        b=uPBfktOMOdx1VmcPwnlX/18dPXeho/aGinOkS42vjW75mRTqV/TaiaWUtJs7SAuYjA
+         egxMBWnyblFMl/vor4tgbiSAkcsXavRQKbIkMtNtZxXjIK6+t7GS22yRrlS8kwz90lSN
+         WDCWYZ6zD42zSeF8wX8m8OQuId/eWCBFH1i4lRqwhd+fBKIr48bD3Iefe8lSSjph4TKj
+         gIl3R6oW0gL1C5yokQF9zcCYQHf6RZduzFcvNa6um0KQwZLPTI7Ry4YDUcTk0ELiscEV
+         +nxZs77y1lQ3jK+GHAZt0x3x6azitlbW74tKOgH49s6t9flwmLofLzi/FP4e20mOIDuU
+         t73A==
+X-Forwarded-Encrypted: i=1; AL+hErHdSIXqBiB5RYm8mqHKmO3QhqOtEDGn1lvB4q/73DIt1zdtoSpPacjSzuQOg+ndg6iunYiGEotXTB/R@lists.linux.dev
+X-Gm-Message-State: AB4q+uGsLcIZIxcsCdse28UvU2x3vf096aC2zKU08eagA8J+vVBiUVF3
+	hhA5vklcOKPoEfJnxGRPfcSNDne9/K4wkAie4/f0GwRdtdqbWWpH/EJMunctxUeIIts=
+X-Gm-Gg: AZFdTZffYkj+T5pVhVZdxH3Ki7Fa5/Su8OxmeuwfFeInBd9uRhN6QglYoYD8ftRvb5I
+	b1PdMIAlcFTVGiu56rgpIQ3gLyx11eDAf3ak3BfNGocnMwvanGX0orrtAtdl7yXw6duLegIDLX1
+	NK2nMmgd+hFRe8mN0NRyAoVwfAqQjOyPrwL2i+MxpB3P8x734ZiA6H5lPW94qGMx85gNgUJJ2Ff
+	30tO4htehxUDSDDlX5rSOG65T6Iz9b5mE4CkpsoLhXKtPN1O+z/09inLT3HpSPW3iiEZTP+uZn1
+	fRgk2q7C0xmW9/6Pb2q09Z1zTc2TPOWO2ciCmxewssfb4OX0xXsrxe95w5FV1qugMz66q+vAtIq
+	/wOKQZdp29lm1xC61N88XIJiQ/8Q7/eU7V2sEcUFVWoHyO+yechgkRskBfTD8wRFfFQ1MYyOO8j
+	k14JNwYpPqhXgq349QrAKeDVZ8IInJqUv0aXXN+c+OpwLVuFzA+frw8lcGmKLW+dyJ3mvgiYPuH
+	2RE4mE4iu1lPFadb2Sl9L6oVHd3c/8qAs2a1OQ0PSSv6v2CiP7UzUxiJxYjwEiJjvCu07qwRHMA
+	SBoGuVBV0rJtV54raGKwCWp8cD9omJYoFLIUXjTHt+UJOYUFh4Dms97M2Jr1cbKTW3gsoErykWf
+	osnHqfB+DYvy0hK7wDMjtI4E0DLD2NxSI9FC6SEHkSQ+UTXyaxI7cq2nre6uT2Dr6k+aycpMYyd
+	cN/AJJ+Jv5kO+6jUUPL5eXZRAQwlIjIjiPIzFXxMeN61J9fK+ugkbDz2h/XGVwS10sxhTGa+GdH
+	Rw4rxwoM7dPElbKhL8LSMfdSQX2hnE=
+X-Received: by 2002:a05:600c:8716:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bdb256b3b7mr115031125e9.28.1797864517875;
+        Mon, 21 Dec 2026 06:48:37 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a05::1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm173220215e9.0.2026.12.21.06.48.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 13:24:55 -0800 (PST)
-From: Hristos Nenkov <nenkov2004@gmail.com>
-To: miklos@szeredi.hu,
-	shuah@kernel.org
-Cc: fuse-devel@lists.linux.dev,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH] selftests/fuse: test non-owner ACL updates with and without POSIX ACLs
-Date: Sun, 20 Dec 2026 22:24:43 +0100
-Message-ID: <20261220212443.367596-1-nenkov2004@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Mon, 21 Dec 2026 06:48:35 -0800 (PST)
+Date: Mon, 21 Dec 2026 14:48:32 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Li Wang <liwang@kylinos.cn>
+Cc: Miklos Szeredi <miklos@szeredi.hu>,
+	German Maglione <gmaglione@redhat.com>,
+	Vivek Goyal <vgoyal@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	kernel-team@meta.com
+Subject: Re: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim
+ sends a FORGET
+Message-ID: <ayk8QPrCeYOV1PZn@chrisdown.name>
+References: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
+ <cb126765-2281-4cbe-ae21-9724f9f546d2@kylinos.cn>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -94,81 +104,40 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cb126765-2281-4cbe-ae21-9724f9f546d2@kylinos.cn>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-When default_permissions is off, FUSE leaves ACL permission checks
-to the daemon. The existing cache tests run as the file owner, so
-they cannot detect an unconditional ownership check in the kernel.
+Hi Li,
 
-Use the acl_cache_onoff fixture with a root-owned file and an
-unprivileged mount owner. Without FUSE_POSIX_ACL, require the daemon
-to receive the exact ACL bytes. With FUSE_POSIX_ACL, which enables
-default_permissions, expect EPERM and verify the ACL was not stored.
+Thanks for the review!
 
-Skip the test for root and skip the passthrough case when the mount
-does not support it.
+Li Wang writes:
+>The worker allocates all virtio_fs_forget structures from deferred_forgets
+>up front before sending them. For the test case mentioned in the patch, that
+>could mean allocating up to 200,000 virtio_fs_forget entries at once.
+>Under memory pressure, the worker could end up waiting for a long time.
+>Instead, we could allocate and submit one at a time, since the existing
+>logic already handles retrying when the vring is full via the completion
+>callback.
 
-Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
----
-Test sources: linux-next next-20261218 (1c7085b7b1c1)
-QEMU x86_64, 1c7085b7b1c1, uid 1000 in the guest.
-non_owner_set_acl passed in both docache and nocache, no skips.
-LIBFUSE 3.17.2 (temporary static library)
+Agreed, that's better. I'll do that in v2.
 
-OpenAI Codex assisted with source review, drafting the regression
-test, commit message and local validation scripts. The request was
-to identify missing coverage and check for prior submissions.
+>During unmount, virtio_fs_conn_destroy() sets connected to false on the
+>hiprio queue before calling virtio_fs_drain_all_queues(). The drain waits
+>on in_flight requests, while the worker would still try to allocate all
+>those FORGETs that are going to be dropped anyway. Under low memory,
+>unmount could end up stalling unnecessarily while waiting for allocations.
 
-diff --git a/tools/testing/selftests/filesystems/fuse/fuse_acl_cache_test.c b/tools/testing/selftests/filesystems/fuse/fuse_acl_cache_test.c
-index 9c8840fe816b1213eb954b88a3a7ac38c67c65a6..d2659ba60e7dacf9b2cf5b5ee38a591df8c8475b 100644
---- a/tools/testing/selftests/filesystems/fuse/fuse_acl_cache_test.c
-+++ b/tools/testing/selftests/filesystems/fuse/fuse_acl_cache_test.c
-@@ -519,4 +519,48 @@ TEST_F(acl_cache_onoff, test_acl_cache_invalidation)
- 	TH_LOG("Invalidation through FUSE_NOTIFY_INVAL_INODE: OK");
- }
- 
-+/*
-+ * The mount owner is not the inode owner. A daemon handling permissions
-+ * must see the ACL change. With POSIX ACLs the kernel checks ownership
-+ * before forwarding it. Check both the syscall and the daemon's state.
-+ */
-+TEST_F(acl_cache_onoff, non_owner_set_acl)
-+{
-+	struct stat st;
-+	size_t stored;
-+	bool matches;
-+	int ret, err;
-+
-+	if (!geteuid())
-+		SKIP(return, "run as an unprivileged mount owner");
-+
-+	pthread_mutex_lock(&g_ds.lock);
-+	g_ds.uid = 0;
-+	pthread_mutex_unlock(&g_ds.lock);
-+
-+	ASSERT_EQ(lstat(self->pathname, &st), 0);
-+	ASSERT_NE(st.st_uid, geteuid());
-+
-+	ret = lsetxattr(self->pathname, "system.posix_acl_access",
-+			acl_a, sizeof(acl_a), 0);
-+	err = errno;
-+	if (ret < 0 && err == EOPNOTSUPP && !variant->cache)
-+		SKIP(return, "ACL passthrough unavailable on this mount");
-+
-+	pthread_mutex_lock(&g_ds.lock);
-+	stored = g_ds.acl_size;
-+	matches = stored == sizeof(acl_a) && !memcmp(g_ds.acl, acl_a, stored);
-+	pthread_mutex_unlock(&g_ds.lock);
-+
-+	if (variant->cache) {
-+		EXPECT_EQ(ret, -1);
-+		EXPECT_EQ(err, EPERM);
-+		EXPECT_EQ(stored, 0);
-+	} else {
-+		EXPECT_EQ(ret, 0)
-+			TH_LOG("lsetxattr: %s", strerror(err));
-+		EXPECT_TRUE(matches);
-+	}
-+}
-+
- TEST_HARNESS_MAIN
+Yep, good point. I'll make the worker free the links without allocating
+anything once the queue is disconnected.
+
+>Inserting new forgets at the head of the list reverses the order
+>compared to eviction; preserving the eviction order might be better.
+
+Will do :-)
+
+Thanks!
+
+Chris
