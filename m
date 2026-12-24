@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798095541;
-	b=D8I3xed+pjG4O1+6Xy5TJV1IXF6ThWzAXcALK83V0xQFRn2xhlm9Xkfs344hQrsPaoqB
-	 /Sz7iLOmG+Bakxc71/ckpZyjMSY//KRSzlLegQBqmg4Ly5SwaH1pdQax56m/u5deYKXzs
-	 8/0Ar5GRBubtq+cNTSyV8dqZqFzmJqh8iwqAaj04WyEKUkMZKYYJ4zCvX0mBCXrA1SjHZ
-	 TbVV7fVhDj5EnkA7onkXsBCBr1/mqrc+OsFmTrVJ1MhJEP8i8hBZTaG2qmko1MHgDv+p6
-	 T5iBCuWJCSCYeVkk3QoaBEmJVpvQ//svqmbkpbbloVMNC54RTu0CUaQ+BMUJlk8C9/w==
+	t=1798098703;
+	b=Aak59CKLQrQm67bmZKbaTWML9SWHb11RLPjiiIGu3GFMT+XihpTdn1OLh8yhZxwUfJmL
+	 DLcGe9ZDJ4c5iEE/QZzj0A8dBGKSPJBPNsagDxsV0IxvEXk77dJMgkGMZp/SAtkFq4omh
+	 w0VpsD/1iIdtmVBbXILWo6kfCjb2AVZyDgpEqT1jgHqaPPWK8BljTyFcyT1o53KeLb2VI
+	 a6DlvWd8U9k8J5uLgKUeXnM/7YSYsqdMmoCxFqOvV7dcVFeYzuUcxK6k48cKUAMTnB/QZ
+	 3Xn5ET5zdsf9PE4DAw4LZgu/jVGCyyDcn5p4XgVvEVF/ymDCh9ZnURMKshsfR7LkVXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798095541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798098703;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1Nfg7IwbQu/RKQK+6TYD7KG4EcCU+kG43tivrvvLVV8=;
-	b=lcVhj1mNYrV7kCu0cukJf+5986VVOGmLXFxy0jL393txXwzNNtUPb5y7KyAP3HfWy6Xa
-	 490pKGQILOCkt6b8Wa7MuCWUQOAC0ZO8hcYdFtO1VqxmY2EeeOGLP6KKRROCiM9xE6pGb
-	 ZzEHMXcLeAzecml+yoXxLt/byYAuC+3u3IYfPsOafxeCe59omzzYsGt2+YVIoPVBo8u8R
-	 3ZasNT7KEKzYKgHtQfZUrppPWpbyP4lRuZfrpBB4r1EzDyZ5tg36E5nw6LgB+8UTwIGuT
-	 PyYM7NfhLRBBBmTuma5+ZtxmdvRMp+zx1t1Nf7Uqe4ENVE5wG4C8qppYi0V/hyYjDug==
+	bh=VK4EpA9P0Y260Bugi9Fw0brT74eTilk8RwVi0ctAlXg=;
+	b=UKckymTQGXoIHs6u8TIZSVJMmGrA29+l6omF0AHKutdwMYG5ZCJdUIktMiPkFh4O8sUr
+	 +i7KGb6mAgkwgwTooHHdjptSb2b2g/xuLSNapiAtC31GIDzQP6kKTMcjJZbicSvUk+3Hg
+	 WE2nZa74jUb44qdG8f2/JsLPVsty36oUVf2HgwGKNJh5Uf74Qa67lJFMA/WYLjp0BoVFY
+	 Yudi55x07p5emqcnkMi1VqiJrlU1Z5zJbrvCAqT7Ya+X7iepYJP4NUOfKnX8K+KrcRfeS
+	 xQQ1mr4t8h7GMxxT+B5A0/pPs2gK9s+z9Vy/InjMsF81XdnCKbxolx3A0dxifZ9Er4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGju02Xc;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nsl491J9;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C22B606A333
-	for <fuse-devel@lists.linux.dev>; Thu, 24 Dec 2026 06:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C22B606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A811A606A336
+	for <fuse-devel@lists.linux.dev>; Thu, 24 Dec 2026 07:51:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A811A606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGju02Xc
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38a3a7cb097so5047815eec.0
-        for <fuse-devel@lists.linux.dev>; Wed, 23 Dec 2026 22:59:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nsl491J9
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1300863a91.0
+        for <fuse-devel@lists.linux.dev>; Wed, 23 Dec 2026 23:51:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798095540; x=1798700340; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798098701; x=1798703501; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1Nfg7IwbQu/RKQK+6TYD7KG4EcCU+kG43tivrvvLVV8=;
-        b=MGju02XcYFAYMDLKOrNmfvLQOGDWOZKdbdFwqm7FcV7eCb1s+geWn0kcB604Ha+nEM
-         cYOi1nh3BF72+veghstB3rs7E15ox5vq1h6dEWxHDAPDT5fhk6uZcstuU7LS0LdAehRe
-         mrhcub/it/pBWGQDkOMdyrftNVFjVKlh77ZKdNX/cC4p9nQ3DroRvOIjn5nOOCMzKR14
-         AtxxpQbJbu6Jk8sazbs/OhjcRV53GC8Xnbf4ONldBpH2KnJT2IzrNahJuOM7CVFCBpvA
-         SQ9S+yof3FfypbCKLhxa7z/ufJR5iJjfAuYx0bbfmA80DXpDNxbhyY7SQpNaoB5uYmVL
-         d2eQ==
+        bh=VK4EpA9P0Y260Bugi9Fw0brT74eTilk8RwVi0ctAlXg=;
+        b=Nsl491J9iuFITNhAmtuLYvdh7HaiV0TQAb9TkH3tM1ZPyAYcXfPvJYSOaKJCO/GfvS
+         /PITlf1UhjHXuKYd0kWrynFJV60rZp5QFkD7MAJC8kXeTQbvXrr3kgC7a0ej89q3Jadh
+         pC4AX1vWAEzgKrEe13VdPs0dw4E8cXX9OtXMmzta89IfR+DRYH0MyTkB6cPWAoUMgNHp
+         XTex8ifBXiexF8THuFiwDwZib5Ls/s7fykF0yGlHCKYB1gNtGTln/F/vIwIkx3p0bh+L
+         ilWFrA1U85G+oZLkj6oZVDd/t4kPaZDFOASbC9C+z+2ZZQdCzYxoMDTq59CJWXKXYRJ7
+         oIgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798095540; x=1798700340;
+        d=1e100.net; s=20260707; t=1798098701; x=1798703501;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1Nfg7IwbQu/RKQK+6TYD7KG4EcCU+kG43tivrvvLVV8=;
-        b=JEb3eyeCyswanybFyLneLVIZVCDTS73ZhEjvJs5U6URWq4LNTz66+n4j1qRU2hJvtP
-         IN8H4NlzgR/kPlGzqOxjweBqtvQktnCDDNkZv57+kO6FaIe8p/N/CNS4Ar2IHsO4mU3+
-         eoQA0E5hRtmeG6WPIRBhLlMtFINLKNh3yiW4qRsK4hU/Yaf6PDqWr7IBQMKtzue6dDT5
-         y56I8E1Szu3qOaDtr6t4ZMI0leC3U8jz4Xnfs9wI0a/i1awoSlZDYdrhjat8Wqe2saOZ
-         nhjXBzz5aEmWF03Nziz4g5aCb7VMI/7QKHaDOiol2x7j8xnw3FryR8mmKmOfunx4M0Xf
-         SaWA==
-X-Forwarded-Encrypted: i=1; AL+hErFPq/oY8Al8UyvDc+7VfFSoxCO4bj2OtIlTB2FXPCQ/07tu1SX66uERWgnFVskyjSkVr4gxOAIfbwl9@lists.linux.dev
-X-Gm-Message-State: AB4q+uGwcoyFPWBN5kDrfP98weYKBCoIkcE95WXiPpByOrHr/66QG6s4
-	j2QPCgLK/jgZS4hqbpCRuWGWUzhySYsMDjk9ZM361h31xVYyZA00Cc+s
-X-Gm-Gg: AZFdTZdG6FfSVrETGTs5LZsSKMzNoEfG7bgnUBzRuEaE6hV/jzFXif6Vgt7eu5idQoe
-	1xWY9rXzKYx++/WxNe2uH9g2WeDw7v4vShcvJoRRMYLUkCMmIApUxABXjeMaJ5SVqUYoCVlinOA
-	cj0vL8Z+N6Uc0xOX0nQMfPsTSIfXJgJM0E39UeCD5hndcvnRVnr0ygk/Y1kq06hzyJzEOmUuFCs
-	ulmsHQxqGxJaqVtLctNs2cDTIesBDWTmgEGTLYHyma2Eav6/vWcWlYfenKmfyolwZei2QO0hdmm
-	7lgJXWvvigPK5795U2uFm5qqscVtxPuwrVQOxrqy9XSSfuLqqFdqhRzgPPvIW8ESitdxrsVxMYU
-	YUcojM1eH8wgmTDe8X8LKJC1eUKH22vvNmOvoR6qIQD45nByOBdoq479wnJyFKdbZAhpm8QUfEV
-	t4Tq7kvs84fVahn0pPQSiE4+DQCoF3YksPfCc2zxQnIFFEYOa2pz1eQk/CSdKknjjIHCq4gXbfo
-	bv84o5gWLsSAsvnLLIKB49j+ePTJCOh14tLnGCrVnrQeYPoh9vIR+j2aNWaKBrUIG2APFglDTNg
-	vq887UGe8wehwDcO5e8ppIrpF9OSGuXUsO4RdWp0M/E3qMJKyj9b2Q4Lvj5rD9pJ+zNM+Qo92fH
-	xCfjrxfSjzTKVQqc=
-X-Received: by 2002:a05:7300:e60d:b0:38d:9cb:e8a6 with SMTP id 5a478bee46e88-38d09cbf4admr7152801eec.16.1798095539318;
-        Wed, 23 Dec 2026 22:58:59 -0800 (PST)
+        bh=VK4EpA9P0Y260Bugi9Fw0brT74eTilk8RwVi0ctAlXg=;
+        b=RChr/kfwJJ6JXA1osL9ldNgxSEgJlpyPQ/b6HhA+fdTtzUqhu1xRrgl1GEsXzdkJh9
+         la/RIsLc/hqbQcKoD8/85Bn0AW9v82jJ4pE0S/Qk21JD3AOeeaHnwTF5pT64hiUxH+0M
+         qA6fKQlyy7NwGHnnWEUT0/PDHum4fByPM5zbRRZSAOkU9uoRZyhEvfABR5H6cpRwZ+MP
+         7anwHsf7KTrGToudwRiiD5aPxmz0GidnMXZLrW/NOqyOSYy02NqbfmTuh6MMfs2BvePP
+         7hsQ065oLyJpRctGVN2faRjjDQ2ZRP80UN1y+UIfWLz++Dyyp51I+p1GGcVU7xcGXJQT
+         BbNQ==
+X-Forwarded-Encrypted: i=1; AL+hErHnqtMYnGArTBmg5xBYYxWS0EiuNGMYXDJEIzExECtMcgYnvSaP+1vtf9Ow8SUrcDAPcmVbb4qY53Qi@lists.linux.dev
+X-Gm-Message-State: AB4q+uG/r1PaW3cvprgqX3eswge/pc8d+aHukJvmyYLW7qBqIVoOXSzc
+	raEg9n8Vq5mfLLRargFpaELkD/Xok1YHgczAJ29SxkhljzQNbVQtZJwy
+X-Gm-Gg: AZFdTZfp8ifWY8EmTxruINXiY4MsNRzbkC9iz0qxDXgvh4iOKWQ20kWOw81FAJV2oRt
+	0vm+2ocazuR+k5SCC5RLT7YWgqHtUPntGfcrG7rJEalKx3gW9ytCfreb8AHOWjybq9AbLiDUMH8
+	CQ28MoSYi20BdQk0t29MTxH2TlsfHHwsWqKBDQoS54Kpi+Au4jgBphDyfys4RfsF4wBH1cGUJWn
+	AWUnsfE6nlR7T66FAGEQmKcVgjPjWeX6DPfWoMRbVtLbpfSuq35aZxhjX2dqTic7FPF0D/Y1WB0
+	Zz3mjImtaMx/j/rOVPDWOCZbk86XUR5MgJhTMbQJP+uLdE5Qsr4/uwIlwxCwYvlhwOHQ2uBloOq
+	b/63f7t7jMNchPYmz/h8mIh+OJCpIa3ywCWK5xwqjvnh5D1U9nhKhdB8II26MF0VOwY9/GRMQT0
+	DIWWT0+bTM/lpryV8yUm5VwuErizLqRw/CkFNsjwIHdoZZ64/CqSfbE1gdCxa5R7ikXiGE0S0RT
+	WnbdbIk2o81lo/U6WhhGhv/cFBCQTMAOfnR9JgAvNxRHYK7iMM7fqhZ3o/WjlxSE6mHM0lg62Vb
+	JCSWFBO+JvgWPCm5W7IMnFlQ7j5gXh3rS05qL1n1iMp/e2M1lL2QnISH3ga5nNZSgl6AYc13tSz
+	XcyF9fvyiGKGcTlw=
+X-Received: by 2002:a17:90a:928b:b0:3ac:7c52:faeb with SMTP id 98e67ed59e1d1-3bbbb4961a3mr5478203a91.41.1798098700599;
+        Wed, 23 Dec 2026 23:51:40 -0800 (PST)
 Received: from localhost.localdomain ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm2790791eec.2.2026.12.23.22.58.55
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm13093789a91.1.2026.12.23.23.51.36
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 22:58:58 -0800 (PST)
+        Wed, 23 Dec 2026 23:51:40 -0800 (PST)
 From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
 X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 To: Miklos Szeredi <miklos@szeredi.hu>,
@@ -94,9 +94,9 @@ Cc: Dan Williams <djbw@kernel.org>,
 	linux-cxl@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7] fuse: avoid touching torn-down DAX pages on inode eviction
-Date: Thu, 24 Dec 2026 14:58:53 +0800
-Message-ID: <20261224065853.58968-1-zhuruofan.zrf@alibaba-inc.com>
+Subject: [PATCH v8] fuse: avoid touching torn-down DAX pages on inode eviction
+Date: Thu, 24 Dec 2026 15:51:33 +0800
+Message-ID: <20261224075133.50669-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
@@ -116,21 +116,23 @@ extent-map inode's address_space are invalidated later from
 fuse_evict_inode() via dax_break_layout_final(), which walks them with
 dax_to_folio()/pfn_to_page() and faults on the released vmemmap.
 
-Add a FUSE extent-map specific dax_break_layout_final_fsdev() that takes
-a live dev_pagemap reference before dereferencing each DAX entry's folio.
-All acquired pagemap references are retained in a growable per-eviction
-cache (inline array for common <=4-device inodes, grown with GFP_KERNEL
-outside xas_lock_irq() for larger multi-device extent maps, latching
-growth failure under OOM to a single overflow slot) across busy waits
-until the entire inode scan completes.  Cache both the last matched
-pagemap range for O(1) consecutive lookups and rejected/dead ranges so
-eviction of stale or rebound mappings stays O(N), and batch all
-put_dev_pagemap() calls strictly outside xas_lock_irq().  Tag fsdev_dax
-pagemaps with PGMAP_FSDEV_DAX published via smp_store_release() only
-after devm_memremap_pages() and the probe-time folio cleanup have
-initialized all ranges and struct pages, and register cleanup before
-devm_memremap_pages() so devres LIFO clears the flag only after
-memunmap_pages() has drained pgmap->ref and unmapped the ranges.
+Dispatch AS_FSDEV_DAX mappings inside dax_break_layout_final() to a
+safe teardown path (dax_break_layout_final_fsdev()) that takes a live
+dev_pagemap reference before dereferencing each DAX entry's folio.
+Retain acquired live pagemap references across busy waits until the
+entire inode scan completes, and index both live and rejected/dead PFN
+intervals in a unified sorted, disjoint range cache (4 inline entries,
+grown geometrically with GFP_KERNEL outside xas_lock_irq(), with an
+O(1) last-hit shortcut, O(log R) binary search, coalescing of adjacent
+rejected/dead ranges, and an OOM overflow slot that avoids restarting
+the XArray walk).  Batch all put_dev_pagemap() calls strictly outside
+xas_lock_irq().  Tag fsdev_dax pagemaps with PGMAP_FSDEV_DAX published
+via smp_store_release() only after devm_memremap_pages() and probe-time
+folio cleanup have initialized all ranges and struct pages.  Register
+fsdev_clear_pgmap_state() immediately after installing pgmap->ops/owner
+and before devm_memremap_pages() so both probe failures (including on
+static devices) and devres LIFO unbind clear pgmap->ops, pgmap->owner,
+and PGMAP_FSDEV_DAX cleanly after memunmap_pages() drains pgmap->ref.
 dax_break_layout_final_fsdev() acquires PGMAP_FSDEV_DAX, verifies
 MEMORY_DEVICE_FS_DAX and valid non-altmap range bounds, and skips
 entries whose pagemap is dead, still probing, belongs to another driver
@@ -155,24 +157,45 @@ dax_disassociate_entry(), and dax_break_layout_final_fsdev() using
 cacheline-aligned striped spinlocks hashed by pfn >> PMD_ORDER so
 compound PMD heads and tails serialize on the same lock, acquiring the
 lock before resolving dax_to_folio(entry) so head/tail transitions cannot
-tear.  Gate locking in dax_associate_entry() and dax_disassociate_entry()
-on a per-mapping AS_FSDEV_DAX flag (set for FUSE extmap-DAX inodes and
-automatically in dax_insert_entry() whenever a dax_device is marked
-DAXDEV_FSDEV by fsdev_dax), so XFS, ext4, EROFS, and virtiofs never
-acquire dax_folio_state_locks even when fsdev_dax devices are bound.
-Use plain spin_lock() with lockdep_assert_held(&mapping->i_pages.xa_lock)
-for PREEMPT_RT compatibility.  Annotate the concurrent FUSE dax_error
-accesses with READ_ONCE() and WRITE_ONCE().
+tear.  Gate this locking on a per-mapping AS_FSDEV_DAX flag (set for
+FUSE extmap-DAX inodes and automatically in dax_insert_entry() whenever
+a dax_device is marked DAXDEV_FSDEV by fsdev_dax) combined with an
+RCU-synchronized dax_fsdev_evicting flag enabled lazily only while an
+fsdev eviction inspects live folios.  Non-fsdev filesystems (XFS, ext4,
+EROFS, virtiofs) never enter the RCU/lock path, and normal AS_FSDEV_DAX
+faults incur only a local rcu_read_lock() with zero spinlock traffic
+when no fsdev eviction is active.  Use plain spin_lock() with
+lockdep_assert_held(&mapping->i_pages.xa_lock) for PREEMPT_RT
+compatibility.  Annotate the concurrent FUSE dax_error accesses with
+READ_ONCE() and WRITE_ONCE().
 
 Fixes: e8bc74b6ed1b ("fuse: add extent map I/O support")
 
 Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 ---
 
+Changes since v7:
+- Merge fsdev_clear_pgmap_ops() and fsdev_clear_pgmap_flags() into
+  fsdev_clear_pgmap_state() and register it immediately after installing
+  pgmap->ops/owner and before devm_memremap_pages(), preventing leaked
+  pgmap->ops/owner on static-device probe errors while preserving devres
+  LIFO cleanup after memunmap_pages().
+- Gate dax_folio_state_locks[] in dax_associate_entry() and
+  dax_disassociate_entry() behind an RCU-synchronized dax_fsdev_evicting
+  flag toggled lazily by dax_fsdev_evict_enter()/dax_fsdev_evict_exit(),
+  eliminating spinlock acquisitions on normal AS_FSDEV_DAX faults while
+  skipping synchronize_rcu() when evicting empty or dead/rebound inodes.
+- Replace the linear pgmap scan and 4-entry rejected ring with a unified
+  sorted, disjoint range cache (O(1) last-hit shortcut, O(log R) binary
+  search, coalescing of adjacent rejected/dead intervals, and direct
+  handling via @overflow under OOM without restarting the XArray walk).
+- Unify fsdev teardown dispatch inside dax_break_layout_final() via
+  mapping_fsdev_dax(inode->i_mapping), making dax_break_layout_final_fsdev()
+  static in fs/dax.c and leaving fuse_evict_inode() unchanged.
+
 Changes since v6:
 - Switch fuse_evict_inode() from FUSE_IS_EXTMAP_DAX() to IS_DAX(inode) &&
-  !FUSE_IS_VDAX(inode) (same semantics, builds cleanly across both
-  v7.4-rc7 and trees without FUSE_IS_EXTMAP_DAX()).
+  !FUSE_IS_VDAX(inode) (later unified into dax_break_layout_final() in v8).
 - Replace lockdep_assert_irqs_disabled() with
   lockdep_assert_held(&mapping->i_pages.xa_lock) for PREEMPT_RT safety.
 - Replace the global dax_fsdev_active static key with a per-mapping
@@ -180,13 +203,11 @@ Changes since v6:
   in dax_insert_entry() via DAXDEV_FSDEV) so XFS, ext4, EROFS, and
   virtiofs never touch dax_folio_state_locks even when fsdev_dax devices
   are probed on the system.
-- Cache rejected pagemap ranges (and dead subsections) in a 4-entry ring
-  and batch deferred put_dev_pagemap() calls outside xas_lock_irq() at
-  batch-full/XA_CHECK_SCHED/locked-entry wait/exit so stale or rebound
-  mappings stay O(N) without per-entry xas_pause() root re-walks.
-- Add an O(1) last-hit range shortcut and per-entry cached [start, end]
-  bounds to dax_pgmap_cache_find(), and latch grow_failed under OOM so
-  dax_pgmap_cache_add() does not retry GFP_KERNEL allocation repeatedly.
+- Cache rejected pagemap ranges (and dead subsections) and batch deferred
+  put_dev_pagemap() calls outside xas_lock_irq() at batch-full,
+  XA_CHECK_SCHED, locked-entry wait, and exit.
+- Add an O(1) last-hit range shortcut and latch grow_failed under OOM so
+  eviction does not retry GFP_KERNEL allocation repeatedly.
 
 Changes since v5:
 - Remove the devres unbind sweep (fsdev_clear_folio_state_action) so unbind
@@ -206,19 +227,19 @@ Changes since v5:
   dax_break_layout_final_fsdev() so multi-device pinned inodes never drop
   live pgmap references mid-eviction, and defer all put_dev_pagemap() calls
   outside xas_lock_irq().
- drivers/dax/fsdev.c      |  72 ++++--
- drivers/dax/super.c      |  17 ++
- fs/dax.c                 | 516 ++++++++++++++++++++++++++++++++++++++-
+ drivers/dax/fsdev.c      |  89 ++--
+ drivers/dax/super.c      |  17 +
+ fs/dax.c                 | 947 ++++++++++++++++++++++++++++++++++++++-
  fs/fuse/backing.c        |   2 +-
  fs/fuse/ext_map.c        |   2 +-
- fs/fuse/inode.c          |   9 +-
- include/linux/dax.h      |  16 ++
+ fs/fuse/inode.c          |   1 +
+ include/linux/dax.h      |  11 +
  include/linux/memremap.h |   2 +
  include/linux/pagemap.h  |  11 +
- 9 files changed, 627 insertions(+), 20 deletions(-)
+ 9 files changed, 1051 insertions(+), 31 deletions(-)
 
 diff --git a/drivers/dax/fsdev.c b/drivers/dax/fsdev.c
-index 910665c..ad0dee5 100644
+index 910665c..2083f42 100644
 --- a/drivers/dax/fsdev.c
 +++ b/drivers/dax/fsdev.c
 @@ -10,6 +10,7 @@
@@ -229,26 +250,44 @@ index 910665c..ad0dee5 100644
  #include "dax-private.h"
  #include "bus.h"
  
-@@ -142,6 +143,18 @@ static void fsdev_clear_pgmap_ops(void *data)
- 	pgmap->owner = NULL;
+@@ -125,21 +126,28 @@ static void fsdev_clear_ops(void *data)
+ 	dax_set_ops(dev_dax->dax_dev, NULL);
  }
  
-+static void fsdev_clear_pgmap_flags(void *data)
-+{
-+	struct dev_pagemap *pgmap = data;
-+
+-static void fsdev_clear_pgmap_ops(void *data)
++static void fsdev_clear_pgmap_state(void *data)
+ {
+ 	struct dev_pagemap *pgmap = data;
+ 
+ 	/*
+-	 * fsdev installs pgmap->ops and ->owner at probe. For a static device
+-	 * the pgmap is shared and long-lived (owned by the dax bus), so
+-	 * leaving fsdev's ops behind on unbind would let a later
+-	 * memory_failure -- after rebind to another driver, or after this
+-	 * module is unloaded -- dispatch through a stale or freed
+-	 * ->memory_failure handler. Clear them so the pgmap carries no fsdev
+-	 * state once we are unbound.
++	 * fsdev installs pgmap->ops, ->owner, and PGMAP_FSDEV_DAX at probe.
++	 * For a static device the pgmap is shared and long-lived (owned by
++	 * the dax bus), so leaving fsdev state behind on probe error or
++	 * unbind would let a later memory_failure -- after rebind to another
++	 * driver, or after this module is unloaded -- dispatch through a
++	 * stale or freed ->memory_failure handler.  Registered before
++	 * devm_memremap_pages() so devres LIFO clears these only after
++	 * memunmap_pages() drains pgmap->ref and unmaps the ranges.
+ 	 */
+ 	pgmap->ops = NULL;
+ 	pgmap->owner = NULL;
 +	WRITE_ONCE(pgmap->flags, pgmap->flags & ~PGMAP_FSDEV_DAX);
 +}
 +
 +static void fsdev_clear_dax_fsdev(void *data)
 +{
 +	set_dax_fsdev(data, false);
-+}
-+
+ }
+ 
  /*
-  * Page map operations for FS-DAX mode
-  * Similar to fsdax_pagemap_ops in drivers/nvdimm/pmem.c
-@@ -191,27 +204,36 @@ static const struct dev_pagemap_ops fsdev_pagemap_ops = {
+@@ -191,27 +199,36 @@ static const struct dev_pagemap_ops fsdev_pagemap_ops = {
   * At probe time, no filesystem should be mounted yet, so all mappings
   * are stale and must be cleared along with compound state.
   */
@@ -292,30 +331,42 @@ index 910665c..ad0dee5 100644
  static int fsdev_open(struct inode *inode, struct file *filp)
  {
  	struct dax_device *dax_dev = inode_dax(inode);
-@@ -340,6 +362,21 @@ static int fsdev_dax_probe(struct dev_dax *dev_dax)
- 	pgmap->ops = &fsdev_pagemap_ops;
- 	pgmap->owner = dev_dax;
+@@ -330,6 +347,18 @@ static int fsdev_dax_probe(struct dev_dax *dev_dax)
+ 	for (i = 0; i < dev_dax->nr_range; i++)
+ 		dev_dax->cached_size += range_len(&dev_dax->ranges[i].range);
  
 +	/*
-+	 * Mark dax_dev as fsdev-backed and register flag cleanups before
-+	 * devm_memremap_pages() so devres LIFO clears PGMAP_FSDEV_DAX and
-+	 * DAXDEV_FSDEV only after memunmap_pages() has killed and drained
-+	 * pgmap->ref and unmapped the ranges.
++	 * Mark dax_dev as fsdev-backed before mapping, and register pgmap
++	 * cleanup immediately after installing pgmap->ops/owner and before
++	 * devm_memremap_pages() so both probe failures (including on static
++	 * devices) and devres LIFO unbind clear them cleanly after
++	 * memunmap_pages() drains pgmap->ref.
 +	 */
 +	set_dax_fsdev(dax_dev, true);
 +	rc = devm_add_action_or_reset(dev, fsdev_clear_dax_fsdev, dax_dev);
 +	if (rc)
 +		return rc;
 +
-+	rc = devm_add_action_or_reset(dev, fsdev_clear_pgmap_flags, pgmap);
+ 	/*
+ 	 * Use MEMORY_DEVICE_FS_DAX without setting vmemmap_shift, leaving
+ 	 * folios at order-0. Unlike device.c (MEMORY_DEVICE_GENERIC), this
+@@ -340,26 +369,30 @@ static int fsdev_dax_probe(struct dev_dax *dev_dax)
+ 	pgmap->ops = &fsdev_pagemap_ops;
+ 	pgmap->owner = dev_dax;
+ 
++	rc = devm_add_action_or_reset(dev, fsdev_clear_pgmap_state, pgmap);
 +	if (rc)
 +		return rc;
 +
  	addr = devm_memremap_pages(dev, pgmap);
  	if (IS_ERR(addr))
  		return PTR_ERR(addr);
-@@ -351,15 +388,20 @@ static int fsdev_dax_probe(struct dev_dax *dev_dax)
  
+-	/* Drop fsdev's pgmap->ops/owner on unbind so no stale ops survive. */
+-	rc = devm_add_action_or_reset(dev, fsdev_clear_pgmap_ops, pgmap);
+-	if (rc)
+-		return rc;
+-
  	/*
  	 * Clear any stale compound folio state left over from a previous
 -	 * driver (e.g., device_dax with vmemmap_shift). Also register this
@@ -379,10 +430,10 @@ index c35a7a2..8063fae 100644
   * dax_set_ops - set the dax_operations for a dax_device
   * @dax_dev: the dax_device to configure
 diff --git a/fs/dax.c b/fs/dax.c
-index 9d161d7..0876bf1 100644
+index 9d161d7..1d32a1e 100644
 --- a/fs/dax.c
 +++ b/fs/dax.c
-@@ -7,16 +7,22 @@
+@@ -7,16 +7,23 @@
   */
  
  #include <linux/atomic.h>
@@ -399,13 +450,14 @@ index 9d161d7..0876bf1 100644
  #include <linux/mm.h>
  #include <linux/mutex.h>
 +#include <linux/overflow.h>
++#include <linux/rcupdate.h>
  #include <linux/sched.h>
  #include <linux/sched/signal.h>
 +#include <linux/slab.h>
  #include <linux/uio.h>
  #include <linux/vmstat.h>
  #include <linux/sizes.h>
-@@ -377,6 +383,31 @@ static void dax_folio_make_shared(struct folio *folio)
+@@ -377,6 +384,60 @@ static void dax_folio_make_shared(struct folio *folio)
  	folio->share = 1;
  }
  
@@ -417,6 +469,10 @@ index 9d161d7..0876bf1 100644
 +} ____cacheline_aligned_in_smp;
 +
 +static struct dax_folio_lock dax_folio_state_locks[DAX_FOLIO_LOCKS];
++
++static DEFINE_MUTEX(dax_fsdev_evict_mutex);
++static unsigned int dax_fsdev_evict_users;
++static bool dax_fsdev_evicting;
 +
 +static int __init init_dax_folio_locks(void)
 +{
@@ -434,10 +490,35 @@ index 9d161d7..0876bf1 100644
 +						DAX_FOLIO_LOCK_BITS)].lock;
 +}
 +
++/*
++ * Enable PMD-bucket spinlock serialization for AS_FSDEV_DAX faults and
++ * disassociations before an fsdev eviction inspects live folios.  While no
++ * fsdev eviction is active, normal AS_FSDEV_DAX faults only take a local
++ * rcu_read_lock() and observe dax_fsdev_evicting == false without touching
++ * dax_folio_state_locks[].
++ */
++static void dax_fsdev_evict_enter(void)
++{
++	mutex_lock(&dax_fsdev_evict_mutex);
++	if (++dax_fsdev_evict_users == 1) {
++		WRITE_ONCE(dax_fsdev_evicting, true);
++		synchronize_rcu();
++	}
++	mutex_unlock(&dax_fsdev_evict_mutex);
++}
++
++static void dax_fsdev_evict_exit(void)
++{
++	mutex_lock(&dax_fsdev_evict_mutex);
++	if (--dax_fsdev_evict_users == 0)
++		WRITE_ONCE(dax_fsdev_evicting, false);
++	mutex_unlock(&dax_fsdev_evict_mutex);
++}
++
  /**
   * dax_folio_reset_order - Reset a compound DAX folio to order-0 pages
   * @folio: The folio to reset
-@@ -414,8 +445,9 @@ int dax_folio_reset_order(struct folio *folio)
+@@ -414,8 +475,9 @@ int dax_folio_reset_order(struct folio *folio)
  	}
  
  	folio_reset_order(folio);
@@ -448,11 +529,12 @@ index 9d161d7..0876bf1 100644
  		struct page *page = folio_page(folio, i);
  		struct folio *f = (struct folio *)page;
  
-@@ -478,11 +510,18 @@ static void dax_associate_entry(void *entry, struct address_space *mapping,
+@@ -478,11 +540,23 @@ static void dax_associate_entry(void *entry, struct address_space *mapping,
  				unsigned long address, bool shared)
  {
  	unsigned long size = dax_entry_size(entry), index;
 +	spinlock_t *lock = NULL;
++	bool in_rcu = false;
  	struct folio *folio;
  
  	if (dax_is_zero_entry(entry) || dax_is_empty_entry(entry))
@@ -460,26 +542,33 @@ index 9d161d7..0876bf1 100644
  
 +	if (unlikely(mapping_fsdev_dax(mapping))) {
 +		lockdep_assert_held(&mapping->i_pages.xa_lock);
-+		lock = dax_folio_lock_for_pfn(dax_to_pfn(entry));
-+		spin_lock(lock);
++		rcu_read_lock();
++		in_rcu = true;
++		if (unlikely(READ_ONCE(dax_fsdev_evicting))) {
++			lock = dax_folio_lock_for_pfn(dax_to_pfn(entry));
++			spin_lock(lock);
++		}
 +	}
 +
  	folio = dax_to_folio(entry);
  	index = linear_page_index(vma, address & ~(size - 1));
  	if (shared && (folio->mapping || dax_folio_is_shared(folio))) {
-@@ -499,18 +538,31 @@ static void dax_associate_entry(void *entry, struct address_space *mapping,
+@@ -499,18 +573,40 @@ static void dax_associate_entry(void *entry, struct address_space *mapping,
  		folio->mapping = mapping;
  		folio->index = index;
  	}
 +
 +	if (lock)
 +		spin_unlock(lock);
++	if (in_rcu)
++		rcu_read_unlock();
  }
  
  static void dax_disassociate_entry(void *entry, struct address_space *mapping,
  				bool trunc)
  {
 +	spinlock_t *lock = NULL;
++	bool in_rcu = false;
  	struct folio *folio;
  
  	if (dax_is_zero_entry(entry) || dax_is_empty_entry(entry))
@@ -487,8 +576,12 @@ index 9d161d7..0876bf1 100644
  
 +	if (unlikely(mapping_fsdev_dax(mapping))) {
 +		lockdep_assert_held(&mapping->i_pages.xa_lock);
-+		lock = dax_folio_lock_for_pfn(dax_to_pfn(entry));
-+		spin_lock(lock);
++		rcu_read_lock();
++		in_rcu = true;
++		if (unlikely(READ_ONCE(dax_fsdev_evicting))) {
++			lock = dax_folio_lock_for_pfn(dax_to_pfn(entry));
++			spin_lock(lock);
++		}
 +	}
 +
  	folio = dax_to_folio(entry);
@@ -496,44 +589,61 @@ index 9d161d7..0876bf1 100644
 +
 +	if (lock)
 +		spin_unlock(lock);
++	if (in_rcu)
++		rcu_read_unlock();
  }
  
  static struct page *dax_busy_page(void *entry)
-@@ -1016,6 +1068,463 @@ void dax_break_layout_final(struct inode *inode)
+@@ -995,6 +1091,845 @@ int dax_break_layout(struct inode *inode, loff_t start, loff_t end,
  }
- EXPORT_SYMBOL_GPL(dax_break_layout_final);
+ EXPORT_SYMBOL_GPL(dax_break_layout);
  
 +#define DAX_PGMAP_CACHE_INLINE	4
-+#define DAX_PGMAP_REJ_RANGES	4
 +#define DAX_PGMAP_PUT_BATCH	8
 +
++/*
++ * Cached PFN interval [start, end] (inclusive).
++ * @pgmap != NULL: live validated PGMAP_FSDEV_DAX pagemap (ref held in
++ *                 cache->pgmaps[] or cache->overflow).
++ * @pgmap == NULL: rejected/dead range (rebound to non-fsdev, probing,
++ *                 altmap prefix, or dead subsection).
++ */
 +struct dax_pfn_range {
 +	unsigned long start;
 +	unsigned long end;
-+};
-+
-+struct dax_pgmap_entry {
 +	struct dev_pagemap *pgmap;
-+	unsigned long start;
-+	unsigned long end;
 +};
 +
 +struct dax_pgmap_cache {
-+	struct dax_pgmap_entry inline_entries[DAX_PGMAP_CACHE_INLINE];
-+	struct dax_pgmap_entry *entries;
-+	struct dax_pgmap_entry overflow;
-+	struct dax_pgmap_entry last;
-+	struct dax_pfn_range rejected[DAX_PGMAP_REJ_RANGES];
-+	unsigned int nr_rejected;
-+	unsigned int rej_next;
-+	unsigned int nr;
-+	unsigned int cap;
++	struct dax_pfn_range inline_ranges[DAX_PGMAP_CACHE_INLINE];
++	struct dax_pfn_range *ranges;
++	unsigned int nr_ranges;
++	unsigned int cap_ranges;
++
++	struct dev_pagemap *inline_pgmaps[DAX_PGMAP_CACHE_INLINE];
++	struct dev_pagemap **pgmaps;
++	unsigned int nr_pgmaps;
++	unsigned int cap_pgmaps;
++
++	struct dax_pfn_range last;
++	bool last_valid;
++
++	struct dax_pfn_range overflow;
 +	bool grow_failed;
 +};
 +
 +struct dax_pgmap_put_batch {
 +	struct dev_pagemap *entries[DAX_PGMAP_PUT_BATCH];
 +	unsigned int nr;
++};
++
++struct dax_evict_defer {
++	struct dev_pagemap *rej_pgmap;
++	unsigned long rej_pfn;
++	bool rej_is_fsdev;
++	unsigned long dead_start;
++	unsigned long dead_end;
++	bool has_dead;
 +};
 +
 +static void dax_pgmap_put_batch_drain(struct dax_pgmap_put_batch *batch)
@@ -547,13 +657,16 @@ index 9d161d7..0876bf1 100644
 +
 +static void dax_pgmap_cache_init(struct dax_pgmap_cache *cache)
 +{
-+	cache->entries = cache->inline_entries;
++	cache->ranges = cache->inline_ranges;
++	cache->nr_ranges = 0;
++	cache->cap_ranges = DAX_PGMAP_CACHE_INLINE;
++
++	cache->pgmaps = cache->inline_pgmaps;
++	cache->nr_pgmaps = 0;
++	cache->cap_pgmaps = DAX_PGMAP_CACHE_INLINE;
++
++	cache->last_valid = false;
 +	cache->overflow.pgmap = NULL;
-+	cache->last.pgmap = NULL;
-+	cache->nr_rejected = 0;
-+	cache->rej_next = 0;
-+	cache->nr = 0;
-+	cache->cap = DAX_PGMAP_CACHE_INLINE;
 +	cache->grow_failed = false;
 +}
 +
@@ -565,68 +678,52 @@ index 9d161d7..0876bf1 100644
 +		put_dev_pagemap(cache->overflow.pgmap);
 +		cache->overflow.pgmap = NULL;
 +	}
-+	for (i = 0; i < cache->nr; i++)
-+		put_dev_pagemap(cache->entries[i].pgmap);
-+	if (cache->entries != cache->inline_entries)
-+		kfree(cache->entries);
-+	cache->entries = cache->inline_entries;
-+	cache->last.pgmap = NULL;
-+	cache->nr = 0;
-+	cache->cap = DAX_PGMAP_CACHE_INLINE;
++	for (i = 0; i < cache->nr_pgmaps; i++)
++		put_dev_pagemap(cache->pgmaps[i]);
++	if (cache->pgmaps != cache->inline_pgmaps)
++		kfree(cache->pgmaps);
++	if (cache->ranges != cache->inline_ranges)
++		kfree(cache->ranges);
++	cache->pgmaps = cache->inline_pgmaps;
++	cache->ranges = cache->inline_ranges;
++	cache->last_valid = false;
++	cache->nr_pgmaps = 0;
++	cache->cap_pgmaps = DAX_PGMAP_CACHE_INLINE;
++	cache->nr_ranges = 0;
++	cache->cap_ranges = DAX_PGMAP_CACHE_INLINE;
++}
++
++static bool dax_pgmap_data_range(struct dev_pagemap *pgmap, int idx,
++				 unsigned long *start_pfn,
++				 unsigned long *end_pfn)
++{
++	unsigned long start = PHYS_PFN(pgmap->ranges[idx].start);
++	unsigned long end = PHYS_PFN(pgmap->ranges[idx].end);
++
++	if (!idx) {
++		struct vmem_altmap *altmap = pgmap_altmap(pgmap);
++
++		if (altmap)
++			start += vmem_altmap_offset(altmap);
++	}
++	if (start > end)
++		return false;
++	*start_pfn = start;
++	*end_pfn = end;
++	return true;
 +}
 +
 +static bool dax_pgmap_pfn_range(struct dev_pagemap *pgmap, unsigned long pfn,
 +				unsigned long *start_pfn,
 +				unsigned long *end_pfn)
 +{
-+	struct vmem_altmap *altmap = pgmap_altmap(pgmap);
 +	int i;
 +
 +	for (i = 0; i < pgmap->nr_range; i++) {
-+		unsigned long start = PHYS_PFN(pgmap->ranges[i].start);
-+		unsigned long end = PHYS_PFN(pgmap->ranges[i].end);
++		unsigned long start, end;
 +
-+		if (pfn < start || pfn > end)
++		if (!dax_pgmap_data_range(pgmap, i, &start, &end))
 +			continue;
-+		if (!i && altmap) {
-+			unsigned long first = start + vmem_altmap_offset(altmap);
-+
-+			if (pfn < first)
-+				return false;
-+			start = first;
-+		}
-+		*start_pfn = start;
-+		*end_pfn = end;
-+		return true;
-+	}
-+	return false;
-+}
-+
-+static bool dax_pgmap_rejected_range(struct dev_pagemap *pgmap,
-+				     unsigned long pfn, bool is_fsdev,
-+				     unsigned long *start_pfn,
-+				     unsigned long *end_pfn)
-+{
-+	int i, nr_range = READ_ONCE(pgmap->nr_range);
-+
-+	if (is_fsdev) {
-+		struct vmem_altmap *altmap = pgmap_altmap(pgmap);
-+		unsigned long start = PHYS_PFN(pgmap->range.start);
-+
-+		if (!nr_range || !altmap)
-+			return false;
-+		if (pfn >= start && pfn < start + vmem_altmap_offset(altmap)) {
-+			*start_pfn = start;
-+			*end_pfn = start + vmem_altmap_offset(altmap) - 1;
-+			return true;
-+		}
-+		return false;
-+	}
-+
-+	for (i = 0; i < nr_range; i++) {
-+		unsigned long start = PHYS_PFN(pgmap->ranges[i].start);
-+		unsigned long end = PHYS_PFN(pgmap->ranges[i].end);
-+
 +		if (pfn >= start && pfn <= end) {
 +			*start_pfn = start;
 +			*end_pfn = end;
@@ -636,166 +733,487 @@ index 9d161d7..0876bf1 100644
 +	return false;
 +}
 +
-+static void dax_pgmap_cache_add_rejected(struct dax_pgmap_cache *cache,
-+					 unsigned long start,
-+					 unsigned long end)
++static bool dax_pgmap_altmap_range(struct dev_pagemap *pgmap,
++				   unsigned long pfn,
++				   unsigned long *start_pfn,
++				   unsigned long *end_pfn)
 +{
-+	unsigned int slot;
++	struct vmem_altmap *altmap = pgmap_altmap(pgmap);
++	unsigned long start = PHYS_PFN(pgmap->range.start);
 +
-+	if (cache->nr_rejected < DAX_PGMAP_REJ_RANGES)
-+		slot = cache->nr_rejected++;
-+	else
-+		slot = cache->rej_next++ & (DAX_PGMAP_REJ_RANGES - 1);
-+
-+	cache->rejected[slot].start = start;
-+	cache->rejected[slot].end = end;
-+}
-+
-+static bool dax_pgmap_cache_is_rejected(const struct dax_pgmap_cache *cache,
-+					unsigned long pfn)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < cache->nr_rejected; i++) {
-+		if (pfn >= cache->rejected[i].start &&
-+		    pfn <= cache->rejected[i].end)
-+			return true;
++	if (!pgmap->nr_range || !altmap)
++		return false;
++	if (pfn >= start && pfn < start + vmem_altmap_offset(altmap)) {
++		*start_pfn = start;
++		*end_pfn = start + vmem_altmap_offset(altmap) - 1;
++		return true;
 +	}
 +	return false;
 +}
 +
-+static int dax_pgmap_cache_grow(struct dax_pgmap_cache *cache)
++/*
++ * Insert [@start, @end] -> @pgmap into the sorted, disjoint range array,
++ * merging adjacent/overlapping NULL (rejected/dead) intervals.  Returns false
++ * only when inserting a new non-merged interval would exceed cap_ranges.
++ */
++static bool dax_pgmap_cache_insert_range(struct dax_pgmap_cache *cache,
++					 unsigned long start,
++					 unsigned long end,
++					 struct dev_pagemap *pgmap)
 +{
-+	struct dax_pgmap_entry *entries;
-+	unsigned int new_cap;
++	unsigned int lo = 0, hi = cache->nr_ranges;
++	unsigned int pos, del_end;
 +
-+	if (cache->nr < cache->cap)
-+		return 0;
++	if (start > end)
++		return true;
 +
-+	if (check_mul_overflow(cache->cap, 2U, &new_cap))
-+		return -ENOMEM;
++	while (lo < hi) {
++		unsigned int mid = lo + (hi - lo) / 2;
++		unsigned long r_end = cache->ranges[mid].end;
 +
-+	if (cache->entries == cache->inline_entries) {
-+		entries = kmalloc_array(new_cap, sizeof(*entries), GFP_KERNEL);
-+		if (!entries)
-+			return -ENOMEM;
-+		memcpy(entries, cache->inline_entries,
-+		       cache->nr * sizeof(*entries));
-+	} else {
-+		entries = krealloc_array(cache->entries, new_cap,
-+					 sizeof(*entries), GFP_KERNEL);
-+		if (!entries)
-+			return -ENOMEM;
++		if (r_end < start &&
++		    (pgmap || r_end == ULONG_MAX || r_end + 1 < start))
++			lo = mid + 1;
++		else
++			hi = mid;
++	}
++	pos = lo;
++	del_end = pos;
++
++	while (del_end < cache->nr_ranges) {
++		struct dax_pfn_range *r = &cache->ranges[del_end];
++
++		if (r->start > end &&
++		    (pgmap || end == ULONG_MAX || r->start > end + 1))
++			break;
++
++		if (r->pgmap) {
++			if (r->end < start) {
++				pos = ++del_end;
++				continue;
++			}
++			if (r->start > end)
++				break;
++			WARN_ON_ONCE(1);
++			return true;
++		}
++
++		if (!pgmap) {
++			start = min(start, r->start);
++			end = max(end, r->end);
++			del_end++;
++			continue;
++		}
++		if (r->start < start) {
++			if (r->end >= end)
++				return true;
++			start = r->end + 1;
++			pos = ++del_end;
++			continue;
++		}
++		if (r->end > end) {
++			if (!r->start)
++				return true;
++			end = r->start - 1;
++			break;
++		}
++		del_end++;
 +	}
 +
-+	cache->entries = entries;
-+	cache->cap = new_cap;
++	if (start > end)
++		return true;
++
++	if (del_end == pos) {
++		if (cache->nr_ranges == cache->cap_ranges)
++			return false;
++		memmove(&cache->ranges[pos + 1], &cache->ranges[pos],
++			(cache->nr_ranges - pos) * sizeof(*cache->ranges));
++		cache->nr_ranges++;
++	} else if (del_end > pos + 1) {
++		memmove(&cache->ranges[pos + 1], &cache->ranges[del_end],
++			(cache->nr_ranges - del_end) * sizeof(*cache->ranges));
++		cache->nr_ranges -= del_end - (pos + 1);
++	}
++
++	cache->ranges[pos] = (struct dax_pfn_range) {
++		.start = start,
++		.end = end,
++		.pgmap = pgmap,
++	};
++	cache->last = cache->ranges[pos];
++	cache->last_valid = true;
++	return true;
++}
++
++static int dax_pgmap_cache_grow_ranges(struct dax_pgmap_cache *cache,
++				       unsigned int needed)
++{
++	struct dax_pfn_range *ranges;
++	unsigned int new_cap = cache->cap_ranges;
++
++	if (needed <= cache->cap_ranges - cache->nr_ranges)
++		return 0;
++	if (cache->grow_failed || needed > UINT_MAX - cache->nr_ranges)
++		return -ENOMEM;
++
++	while (new_cap - cache->nr_ranges < needed) {
++		if (check_mul_overflow(new_cap, 2U, &new_cap)) {
++			cache->grow_failed = true;
++			return -ENOMEM;
++		}
++	}
++
++	if (cache->ranges == cache->inline_ranges) {
++		ranges = kmalloc_array(new_cap, sizeof(*ranges), GFP_KERNEL);
++		if (!ranges) {
++			cache->grow_failed = true;
++			return -ENOMEM;
++		}
++		memcpy(ranges, cache->inline_ranges,
++		       cache->nr_ranges * sizeof(*ranges));
++	} else {
++		ranges = krealloc_array(cache->ranges, new_cap,
++					sizeof(*ranges), GFP_KERNEL);
++		if (!ranges) {
++			cache->grow_failed = true;
++			return -ENOMEM;
++		}
++	}
++
++	cache->ranges = ranges;
++	cache->cap_ranges = new_cap;
 +	return 0;
 +}
 +
-+static void dax_pgmap_cache_add(struct dax_pgmap_cache *cache,
-+				const struct dax_pgmap_entry *entry)
++static int dax_pgmap_cache_grow_pgmaps(struct dax_pgmap_cache *cache)
 +{
-+	if (!cache->grow_failed && !dax_pgmap_cache_grow(cache)) {
-+		cache->entries[cache->nr++] = *entry;
-+		cache->last = *entry;
++	struct dev_pagemap **pgmaps;
++	unsigned int new_cap;
++
++	if (cache->nr_pgmaps < cache->cap_pgmaps)
++		return 0;
++	if (cache->grow_failed ||
++	    check_mul_overflow(cache->cap_pgmaps, 2U, &new_cap)) {
++		cache->grow_failed = true;
++		return -ENOMEM;
++	}
++
++	if (cache->pgmaps == cache->inline_pgmaps) {
++		pgmaps = kmalloc_array(new_cap, sizeof(*pgmaps), GFP_KERNEL);
++		if (!pgmaps) {
++			cache->grow_failed = true;
++			return -ENOMEM;
++		}
++		memcpy(pgmaps, cache->inline_pgmaps,
++		       cache->nr_pgmaps * sizeof(*pgmaps));
++	} else {
++		pgmaps = krealloc_array(cache->pgmaps, new_cap,
++					sizeof(*pgmaps), GFP_KERNEL);
++		if (!pgmaps) {
++			cache->grow_failed = true;
++			return -ENOMEM;
++		}
++	}
++
++	cache->pgmaps = pgmaps;
++	cache->cap_pgmaps = new_cap;
++	return 0;
++}
++
++static void dax_pgmap_cache_insert_live_ranges(struct dax_pgmap_cache *cache,
++					       struct dev_pagemap *pgmap,
++					       unsigned long pfn)
++{
++	struct dax_pfn_range matched = {};
++	bool have_matched = false;
++	int i;
++
++	for (i = 0; i < pgmap->nr_range; i++) {
++		unsigned long start, end;
++
++		if (!dax_pgmap_data_range(pgmap, i, &start, &end))
++			continue;
++		if (dax_pgmap_cache_insert_range(cache, start, end, pgmap) &&
++		    cache->last_valid && cache->last.pgmap == pgmap &&
++		    pfn >= cache->last.start && pfn <= cache->last.end) {
++			matched = cache->last;
++			have_matched = true;
++		}
++	}
++	if (have_matched) {
++		cache->last = matched;
++		cache->last_valid = true;
++	}
++}
++
++static void dax_pgmap_cache_add_live(struct dax_pgmap_cache *cache,
++				     struct dev_pagemap *pgmap,
++				     unsigned long pfn)
++{
++	unsigned long start, end;
++
++	if (pgmap->nr_range > 0 &&
++	    !dax_pgmap_cache_grow_pgmaps(cache) &&
++	    !dax_pgmap_cache_grow_ranges(cache,
++					 (unsigned int)pgmap->nr_range)) {
++		cache->pgmaps[cache->nr_pgmaps++] = pgmap;
++		dax_pgmap_cache_insert_live_ranges(cache, pgmap, pfn);
 +		return;
 +	}
 +
 +	/*
-+	 * Under OOM with >DAX_PGMAP_CACHE_INLINE distinct fsdev_dax devices,
-+	 * stop retrying allocation and keep @entry in the single overflow slot
-+	 * so the current entry (and any busy wait on it) retains its pagemap
-+	 * reference cleanly.
++	 * Under OOM, latch grow_failed and retain @pgmap in the single
++	 * overflow slot so the current entry (and any busy wait on it) keeps
++	 * its pagemap reference cleanly.
 +	 */
-+	cache->grow_failed = true;
 +	if (cache->overflow.pgmap) {
-+		if (cache->last.pgmap == cache->overflow.pgmap)
-+			cache->last.pgmap = NULL;
++		if (cache->last_valid &&
++		    cache->last.pgmap == cache->overflow.pgmap)
++			cache->last_valid = false;
 +		put_dev_pagemap(cache->overflow.pgmap);
 +	}
-+	cache->overflow = *entry;
-+	cache->last = *entry;
++	if (!dax_pgmap_pfn_range(pgmap, pfn, &start, &end)) {
++		start = pfn;
++		end = pfn;
++	}
++	cache->overflow = (struct dax_pfn_range) {
++		.start = start,
++		.end = end,
++		.pgmap = pgmap,
++	};
++	cache->last = cache->overflow;
++	cache->last_valid = true;
 +}
 +
-+static struct dev_pagemap *
-+dax_pgmap_cache_find(struct dax_pgmap_cache *cache, unsigned long pfn)
++static void dax_pgmap_cache_add_rejected_range(struct dax_pgmap_cache *cache,
++					       unsigned long start,
++					       unsigned long end)
++{
++	if (dax_pgmap_cache_insert_range(cache, start, end, NULL))
++		return;
++	if (!dax_pgmap_cache_grow_ranges(cache, 1)) {
++		dax_pgmap_cache_insert_range(cache, start, end, NULL);
++		return;
++	}
++	cache->last = (struct dax_pfn_range) {
++		.start = start,
++		.end = end,
++		.pgmap = NULL,
++	};
++	cache->last_valid = true;
++}
++
++static void dax_pgmap_cache_add_rejected_pgmap(struct dax_pgmap_cache *cache,
++					       struct dev_pagemap *pgmap,
++					       unsigned long pfn,
++					       bool is_fsdev)
 +{
 +	unsigned long start, end;
-+	unsigned int i;
++	int i, nr_range;
 +
-+	if (cache->last.pgmap &&
-+	    pfn >= cache->last.start && pfn <= cache->last.end)
-+		return cache->last.pgmap;
++	if (is_fsdev) {
++		if (dax_pgmap_altmap_range(pgmap, pfn, &start, &end))
++			dax_pgmap_cache_add_rejected_range(cache, start, end);
++		return;
++	}
 +
-+	if (cache->overflow.pgmap) {
-+		if (pfn >= cache->overflow.start &&
-+		    pfn <= cache->overflow.end) {
-+			cache->last = cache->overflow;
-+			return cache->overflow.pgmap;
++	nr_range = READ_ONCE(pgmap->nr_range);
++	if (nr_range <= 0)
++		return;
++
++	if (!dax_pgmap_cache_grow_ranges(cache, (unsigned int)nr_range)) {
++		for (i = 0; i < nr_range; i++) {
++			start = PHYS_PFN(pgmap->ranges[i].start);
++			end = PHYS_PFN(pgmap->ranges[i].end);
++			dax_pgmap_cache_insert_range(cache, start, end, NULL);
 +		}
-+		if (cache->overflow.pgmap->nr_range > 1 &&
-+		    dax_pgmap_pfn_range(cache->overflow.pgmap, pfn,
-+					&start, &end)) {
-+			cache->overflow.start = start;
-+			cache->overflow.end = end;
-+			cache->last = cache->overflow;
-+			return cache->overflow.pgmap;
++		return;
++	}
++
++	for (i = 0; i < nr_range; i++) {
++		start = PHYS_PFN(pgmap->ranges[i].start);
++		end = PHYS_PFN(pgmap->ranges[i].end);
++		if (pfn >= start && pfn <= end) {
++			cache->last = (struct dax_pfn_range) {
++				.start = start,
++				.end = end,
++				.pgmap = NULL,
++			};
++			cache->last_valid = true;
++			return;
++		}
++	}
++}
++
++static bool dax_pgmap_cache_lookup(struct dax_pgmap_cache *cache,
++				   unsigned long pfn,
++				   struct dev_pagemap **out_pgmap)
++{
++	unsigned int lo = 0, hi = cache->nr_ranges;
++
++	if (cache->last_valid &&
++	    pfn >= cache->last.start && pfn <= cache->last.end) {
++		*out_pgmap = cache->last.pgmap;
++		return true;
++	}
++
++	if (cache->overflow.pgmap &&
++	    pfn >= cache->overflow.start && pfn <= cache->overflow.end) {
++		cache->last = cache->overflow;
++		cache->last_valid = true;
++		*out_pgmap = cache->overflow.pgmap;
++		return true;
++	}
++
++	while (lo < hi) {
++		unsigned int mid = lo + (hi - lo) / 2;
++		const struct dax_pfn_range *r = &cache->ranges[mid];
++
++		if (pfn < r->start) {
++			hi = mid;
++		} else if (pfn > r->end) {
++			lo = mid + 1;
++		} else {
++			cache->last = *r;
++			cache->last_valid = true;
++			*out_pgmap = r->pgmap;
++			return true;
 +		}
 +	}
 +
-+	for (i = 0; i < cache->nr; i++) {
-+		struct dax_pgmap_entry *e = &cache->entries[i];
++	return false;
++}
 +
-+		if (pfn >= e->start && pfn <= e->end) {
-+			cache->last = *e;
-+			return e->pgmap;
++static void dax_evict_record_rejected(struct dax_pgmap_cache *cache,
++				      struct dax_pgmap_put_batch *put_batch,
++				      struct dax_evict_defer *defer,
++				      struct dev_pagemap *pgmap,
++				      unsigned long pfn, bool is_fsdev)
++{
++	unsigned long start, end;
++	int i, nr_range;
++
++	if (is_fsdev) {
++		if (!dax_pgmap_altmap_range(pgmap, pfn, &start, &end)) {
++			put_batch->entries[put_batch->nr++] = pgmap;
++			return;
 +		}
-+		if (e->pgmap->nr_range > 1 &&
-+		    dax_pgmap_pfn_range(e->pgmap, pfn, &start, &end)) {
-+			e->start = start;
-+			e->end = end;
-+			cache->last = *e;
-+			return e->pgmap;
++		if (dax_pgmap_cache_insert_range(cache, start, end, NULL)) {
++			put_batch->entries[put_batch->nr++] = pgmap;
++			return;
++		}
++		if (!cache->grow_failed) {
++			defer->rej_pgmap = pgmap;
++			defer->rej_pfn = pfn;
++			defer->rej_is_fsdev = true;
++			return;
++		}
++		cache->last = (struct dax_pfn_range) {
++			.start = start,
++			.end = end,
++			.pgmap = NULL,
++		};
++		cache->last_valid = true;
++		put_batch->entries[put_batch->nr++] = pgmap;
++		return;
++	}
++
++	nr_range = READ_ONCE(pgmap->nr_range);
++	if (nr_range <= 0) {
++		put_batch->entries[put_batch->nr++] = pgmap;
++		return;
++	}
++
++	if ((unsigned int)nr_range <= cache->cap_ranges - cache->nr_ranges) {
++		for (i = 0; i < nr_range; i++) {
++			start = PHYS_PFN(pgmap->ranges[i].start);
++			end = PHYS_PFN(pgmap->ranges[i].end);
++			dax_pgmap_cache_insert_range(cache, start, end, NULL);
++		}
++		put_batch->entries[put_batch->nr++] = pgmap;
++		return;
++	}
++
++	if (nr_range == 1) {
++		start = PHYS_PFN(pgmap->ranges[0].start);
++		end = PHYS_PFN(pgmap->ranges[0].end);
++		if (dax_pgmap_cache_insert_range(cache, start, end, NULL)) {
++			put_batch->entries[put_batch->nr++] = pgmap;
++			return;
 +		}
 +	}
 +
-+	return NULL;
++	if (!cache->grow_failed) {
++		defer->rej_pgmap = pgmap;
++		defer->rej_pfn = pfn;
++		defer->rej_is_fsdev = false;
++		return;
++	}
++
++	for (i = 0; i < nr_range; i++) {
++		start = PHYS_PFN(pgmap->ranges[i].start);
++		end = PHYS_PFN(pgmap->ranges[i].end);
++		if (pfn >= start && pfn <= end) {
++			cache->last = (struct dax_pfn_range) {
++				.start = start,
++				.end = end,
++				.pgmap = NULL,
++			};
++			cache->last_valid = true;
++			break;
++		}
++	}
++	put_batch->entries[put_batch->nr++] = pgmap;
 +}
 +
 +enum dax_fsdev_evict_status {
 +	DAX_FSDEV_EVICT_DONE,
 +	DAX_FSDEV_EVICT_BUSY,
 +	DAX_FSDEV_EVICT_CACHE_FULL,
++	DAX_FSDEV_EVICT_NEED_SYNC,
 +};
 +
 +static enum dax_fsdev_evict_status
 +dax_evict_fsdev_entry(struct address_space *mapping,
 +		      struct dax_pgmap_cache *cache,
-+		      struct dax_pgmap_put_batch *put_batch, void *entry,
-+		      struct page **busy_page,
-+		      struct dax_pgmap_entry *pending_entry)
++		      struct dax_pgmap_put_batch *put_batch,
++		      struct dax_evict_defer *defer, void *entry,
++		      bool evict_entered, struct page **busy_page,
++		      struct dev_pagemap **pending_pgmap,
++		      unsigned long *pending_pfn)
 +{
 +	unsigned long pfn = dax_to_pfn(entry);
 +	spinlock_t *lock = dax_folio_lock_for_pfn(pfn);
 +	struct dev_pagemap *pgmap;
 +	struct folio *folio;
 +
-+	pgmap = dax_pgmap_cache_find(cache, pfn);
-+	if (!pgmap) {
++	if (dax_pgmap_cache_lookup(cache, pfn, &pgmap)) {
++		if (!pgmap)
++			return DAX_FSDEV_EVICT_DONE;
++	} else {
 +		unsigned long start, end;
 +		bool is_fsdev;
-+
-+		if (dax_pgmap_cache_is_rejected(cache, pfn))
-+			return DAX_FSDEV_EVICT_DONE;
 +
 +		pgmap = get_dev_pagemap(pfn);
 +		if (!pgmap) {
 +#ifdef PAGES_PER_SUBSECTION
 +			start = SUBSECTION_ALIGN_DOWN(pfn);
-+			dax_pgmap_cache_add_rejected(cache, start,
-+						     start +
-+						     PAGES_PER_SUBSECTION - 1);
++			end = start + PAGES_PER_SUBSECTION - 1;
++			if (!dax_pgmap_cache_insert_range(cache, start, end,
++							  NULL)) {
++				if (!cache->grow_failed) {
++					defer->dead_start = start;
++					defer->dead_end = end;
++					defer->has_dead = true;
++				} else {
++					cache->last = (struct dax_pfn_range) {
++						.start = start,
++						.end = end,
++						.pgmap = NULL,
++					};
++					cache->last_valid = true;
++				}
++			}
 +#endif
 +			return DAX_FSDEV_EVICT_DONE;
 +		}
@@ -808,25 +1226,45 @@ index 9d161d7..0876bf1 100644
 +		is_fsdev = (smp_load_acquire(&pgmap->flags) & PGMAP_FSDEV_DAX) &&
 +			   READ_ONCE(pgmap->type) == MEMORY_DEVICE_FS_DAX;
 +		if (!is_fsdev || !dax_pgmap_pfn_range(pgmap, pfn, &start, &end)) {
-+			if (dax_pgmap_rejected_range(pgmap, pfn, is_fsdev,
-+						     &start, &end))
-+				dax_pgmap_cache_add_rejected(cache, start, end);
-+			put_batch->entries[put_batch->nr++] = pgmap;
++			dax_evict_record_rejected(cache, put_batch, defer,
++						  pgmap, pfn, is_fsdev);
 +			return DAX_FSDEV_EVICT_DONE;
 +		}
-+		if (cache->nr == cache->cap) {
-+			pending_entry->pgmap = pgmap;
-+			pending_entry->start = start;
-+			pending_entry->end = end;
-+			return DAX_FSDEV_EVICT_CACHE_FULL;
++		if (cache->nr_pgmaps < cache->cap_pgmaps &&
++		    (unsigned int)pgmap->nr_range <=
++		    cache->cap_ranges - cache->nr_ranges) {
++			cache->pgmaps[cache->nr_pgmaps++] = pgmap;
++			dax_pgmap_cache_insert_live_ranges(cache, pgmap, pfn);
++		} else {
++			if (!cache->grow_failed) {
++				*pending_pgmap = pgmap;
++				*pending_pfn = pfn;
++				return DAX_FSDEV_EVICT_CACHE_FULL;
++			}
++			/*
++			 * Under OOM, handle the entry directly via @overflow
++			 * without restarting the XArray walk, deferring any
++			 * displaced overflow pgmap ref to @put_batch.
++			 */
++			if (cache->overflow.pgmap) {
++				if (cache->last_valid &&
++				    cache->last.pgmap == cache->overflow.pgmap)
++					cache->last_valid = false;
++				put_batch->entries[put_batch->nr++] =
++					cache->overflow.pgmap;
++			}
++			cache->overflow = (struct dax_pfn_range) {
++				.start = start,
++				.end = end,
++				.pgmap = pgmap,
++			};
++			cache->last = cache->overflow;
++			cache->last_valid = true;
 +		}
-+		cache->entries[cache->nr] = (struct dax_pgmap_entry) {
-+			.pgmap = pgmap,
-+			.start = start,
-+			.end = end,
-+		};
-+		cache->last = cache->entries[cache->nr++];
 +	}
++
++	if (!evict_entered)
++		return DAX_FSDEV_EVICT_NEED_SYNC;
 +
 +	/*
 +	 * Serialize against concurrent fsdev_dax folio state updates on the
@@ -847,8 +1285,25 @@ index 9d161d7..0876bf1 100644
 +	return *busy_page ? DAX_FSDEV_EVICT_BUSY : DAX_FSDEV_EVICT_DONE;
 +}
 +
++static void dax_evict_drain_defer(struct dax_pgmap_cache *cache,
++				  struct dax_evict_defer *defer)
++{
++	if (defer->rej_pgmap) {
++		dax_pgmap_cache_add_rejected_pgmap(cache, defer->rej_pgmap,
++						   defer->rej_pfn,
++						   defer->rej_is_fsdev);
++		put_dev_pagemap(defer->rej_pgmap);
++		defer->rej_pgmap = NULL;
++	}
++	if (defer->has_dead) {
++		dax_pgmap_cache_add_rejected_range(cache, defer->dead_start,
++						   defer->dead_end);
++		defer->has_dead = false;
++	}
++}
++
 +/*
-+ * Remove all DAX entries from a FUSE extent-map inode, waiting for pinned
++ * Remove all DAX entries from an AS_FSDEV_DAX inode, waiting for pinned
 + * pages to become idle.
 + *
 + * An fsdev DAX device may have been torn down before the inode is evicted,
@@ -858,23 +1313,27 @@ index 9d161d7..0876bf1 100644
 + * initialized, or belongs to another owner after a rebind are removed
 + * without touching the page.
 + */
-+void dax_break_layout_final_fsdev(struct inode *inode)
++static void dax_break_layout_final_fsdev(struct inode *inode)
 +{
 +	struct address_space *mapping = inode->i_mapping;
 +	struct dax_pgmap_put_batch put_batch = {};
 +	struct dax_pgmap_cache cache;
++	bool evict_entered = false;
 +	pgoff_t index = 0;
 +
-+	if (!dax_mapping(mapping))
++	unmap_mapping_pages(mapping, 0, 0, 0);
++	if (mapping_empty(mapping))
 +		return;
 +
 +	dax_pgmap_cache_init(&cache);
-+	unmap_mapping_pages(mapping, 0, 0, 0);
 +
 +	for (;;) {
 +		XA_STATE(xas, &mapping->i_pages, index);
-+		struct dax_pgmap_entry pending_entry = {};
++		struct dev_pagemap *pending_pgmap = NULL;
++		struct dax_evict_defer defer = {};
++		unsigned long pending_pfn = 0;
 +		struct page *busy_page = NULL;
++		bool need_sync = false;
 +		pgoff_t retry_index = 0;
 +		unsigned int scanned = 0;
 +		void *entry;
@@ -907,10 +1366,14 @@ index 9d161d7..0876bf1 100644
 +
 +				status = dax_evict_fsdev_entry(mapping, &cache,
 +							       &put_batch,
-+							       entry,
++							       &defer, entry,
++							       evict_entered,
 +							       &busy_page,
-+							       &pending_entry);
++							       &pending_pgmap,
++							       &pending_pfn);
 +				if (status != DAX_FSDEV_EVICT_DONE) {
++					if (status == DAX_FSDEV_EVICT_NEED_SYNC)
++						need_sync = true;
 +					retry_index = xas.xa_index;
 +					put_unlocked_entry(&xas, entry,
 +							   WAKE_NEXT);
@@ -923,12 +1386,14 @@ index 9d161d7..0876bf1 100644
 +			put_unlocked_entry(&xas, entry, WAKE_ALL);
 +
 +			scanned++;
-+			if (put_batch.nr == DAX_PGMAP_PUT_BATCH ||
++			if (defer.rej_pgmap || defer.has_dead ||
++			    put_batch.nr == DAX_PGMAP_PUT_BATCH ||
 +			    !(scanned % XA_CHECK_SCHED)) {
 +				xas_pause(&xas);
 +				xas_unlock_irq(&xas);
 +				if (put_batch.nr)
 +					dax_pgmap_put_batch_drain(&put_batch);
++				dax_evict_drain_defer(&cache, &defer);
 +				if (!(scanned % XA_CHECK_SCHED))
 +					cond_resched();
 +				xas_lock_irq(&xas);
@@ -938,8 +1403,19 @@ index 9d161d7..0876bf1 100644
 +		if (put_batch.nr)
 +			dax_pgmap_put_batch_drain(&put_batch);
 +
-+		if (pending_entry.pgmap) {
-+			dax_pgmap_cache_add(&cache, &pending_entry);
++		if (pending_pgmap) {
++			dax_pgmap_cache_add_live(&cache, pending_pgmap,
++						 pending_pfn);
++			if (!evict_entered) {
++				dax_fsdev_evict_enter();
++				evict_entered = true;
++			}
++			index = retry_index;
++			continue;
++		}
++		if (need_sync) {
++			dax_fsdev_evict_enter();
++			evict_entered = true;
 +			index = retry_index;
 +			continue;
 +		}
@@ -957,13 +1433,26 @@ index 9d161d7..0876bf1 100644
 +	}
 +
 +	dax_pgmap_cache_release(&cache);
++	if (evict_entered)
++		dax_fsdev_evict_exit();
 +}
-+EXPORT_SYMBOL_GPL(dax_break_layout_final_fsdev);
 +
- /*
-  * Invalidate DAX entry if it is clean.
-  */
-@@ -1097,6 +1606,11 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
+ void dax_break_layout_final(struct inode *inode)
+ {
+ 	struct page *page;
+@@ -1002,6 +1937,11 @@ void dax_break_layout_final(struct inode *inode)
+ 	if (!dax_mapping(inode->i_mapping))
+ 		return;
+ 
++	if (unlikely(mapping_fsdev_dax(inode->i_mapping))) {
++		dax_break_layout_final_fsdev(inode);
++		return;
++	}
++
+ 	do {
+ 		page = dax_layout_busy_page_range(inode->i_mapping, 0,
+ 						LLONG_MAX);
+@@ -1097,6 +2037,11 @@ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
  	if (shared || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
  		void *old;
  
@@ -1002,25 +1491,10 @@ index 0c55440..25749a1 100644
  		return fuse_EIO("dax error");
  	}
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index b93a43a..9fb35aa 100644
+index b93a43a..5e348ae 100644
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -146,8 +146,12 @@ static void fuse_evict_inode(struct inode *inode)
- 	/* Will write inode on close/munmap and in all other dirtiers */
- 	WARN_ON(inode_state_read_once(inode) & I_DIRTY_INODE);
- 
--	if (IS_DAX(inode))
--		dax_break_layout_final(inode);
-+	if (IS_DAX(inode)) {
-+		if (FUSE_IS_VDAX(inode))
-+			dax_break_layout_final(inode);
-+		else
-+			dax_break_layout_final_fsdev(inode);
-+	}
- 
- 	truncate_inode_pages_final(&inode->i_data);
- 	clear_inode(inode);
-@@ -481,6 +485,7 @@ static void fuse_init_inode(struct inode *inode, struct fuse_attr *attr,
+@@ -481,6 +481,7 @@ static void fuse_init_inode(struct inode *inode, struct fuse_attr *attr,
  		    (attr->flags & FUSE_ATTR_DAX)) {
  			inode->i_flags |= S_DAX;
  			inode->i_data.a_ops = &fuse_dax_aops;
@@ -1029,7 +1503,7 @@ index b93a43a..9fb35aa 100644
  	} else if (S_ISDIR(inode->i_mode))
  		fuse_init_dir(inode);
 diff --git a/include/linux/dax.h b/include/linux/dax.h
-index 2e0797e..0370fc3 100644
+index 2e0797e..e8ffdde 100644
 --- a/include/linux/dax.h
 +++ b/include/linux/dax.h
 @@ -58,6 +58,8 @@ bool dax_synchronous(struct dax_device *dax_dev);
@@ -1057,25 +1531,6 @@ index 2e0797e..0370fc3 100644
  static inline bool daxdev_mapping_supported(const struct vm_area_desc *desc,
  					    const struct inode *inode,
  					    struct dax_device *dax_dev)
-@@ -151,6 +162,7 @@ int fs_dax_get(struct dax_device *dax_dev, void *holder,
- int dax_writeback_mapping_range(struct address_space *mapping,
- 		struct dax_device *dax_dev, struct writeback_control *wbc);
- int dax_folio_reset_order(struct folio *folio);
-+void dax_break_layout_final_fsdev(struct inode *inode);
- 
- dax_entry_t dax_lock_folio(struct folio *folio);
- void dax_unlock_folio(struct folio *folio, dax_entry_t cookie);
-@@ -174,6 +186,10 @@ static inline int dax_writeback_mapping_range(struct address_space *mapping,
- 	return -EOPNOTSUPP;
- }
- 
-+static inline void dax_break_layout_final_fsdev(struct inode *inode)
-+{
-+}
-+
- static inline dax_entry_t dax_lock_folio(struct folio *folio)
- {
- 	if (IS_DAX(folio->mapping->host))
 diff --git a/include/linux/memremap.h b/include/linux/memremap.h
 index e3c2ccf..f671ced 100644
 --- a/include/linux/memremap.h
