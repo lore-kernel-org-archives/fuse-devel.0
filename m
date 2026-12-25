@@ -1,65 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798193617;
-	b=U71TPUwpg5TW85sbRw8e9+AJ8Zz8yMfXjFcOtcqR+60lA4IlggGs3ndbbi/szN/EIEoS
-	 beRB04BSYyxbiJ4QOjhYcPsxKqO69O1+gNQ3Sp836Kx2VSUv9ENxY2aGzj8Y8AmRXddY5
-	 M9p8NwHKyHns2jJ4ObQ6S4V9K3e1S6ylIy4DF02MlB3avl8NUrMsBLkjUWE19vFK4II6/
-	 Vn9obsiiwLEQPOHeAntnU8V4p/n5rpnw6250xWxk0oCy9ul0ldNjlN56zZ6quIFr0eibM
-	 zfpH1uv2lDR9A5Ks5namveHV+ZVMo6LSLveiu+75IV3JpwYfxNaDzKNBmLgxe2fc6Tw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798193617;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=5ST3PDtaOFEJm5dZEsWnPmPeYiu4KxvLgj2259rMo08=;
-	b=T/L3hd6V90HyECz2zSSiv9J8rr85ySLmUAt88tggPHMMN7ojD2DApMza1aolU34DTtw3
-	 TfvretV6UsXHD2lzX9EAnYPBXoLR2Fl1Vqb6/doehS8Lofei+fwaDyCWmQ8x6TFcchGuV
-	 u03iHKTIPFqFcpkZ27VCxcN3/fslkVo/5ZjBIviTjkgBGTOGLiui/5t2T9KDww0x33QX6
-	 M4rWc7gs42jptX7mWKdF7ZAJoRe74S/IuDfOk2YERN4W7V8qSnqraQyCxUzclOmfCtJqD
-	 7nAh9mhQO2LlMeONnVU/VENNB8F8wwcxmulvTD+tlGU+ailX0b6FHDwv4WwR7Rp5bxw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=DJfYIoyD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798197310;
+	b=UQcDg/Mr6eaLsfUwG3oXX2gNT77TzADnVYoQkzgeiAoTDG15dFhsqFQU3/IImPeB4SM/
+	 DmpR24zzXA3R5j2C1DPrw2/DHP+pT2Qb6vrN0+4a/Pjh9bsWY6REjDKEvIvjWc34FI+oa
+	 KceU+hgHteXReaWroywH795cTsLMaJswfsVnYw8thkWQzw8kXC+JTyOrGhPuNrryOcJ/8
+	 wmJHLIr4rGwLnkKFhpm32SUr8CaMyJwr+VLAZCe3ooBpz2gq2LiWQP81gQqB+fnVzedvB
+	 UGkibVNNg+GwW/5TKkzEQlvWCoQsOv0i/Sns+F/n9iMhaMvMNSrPSFRUvlt8bhay1FA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798197310;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2vMFlgvg+zh5FWjRmY5ZMRB4TL7DUJ+cOLbacP5dbrk=;
+	b=F+o2hzb7cy3S6it5V+UsoLAVOrnRUlv4ZSQh26zNz1ipQe/CKJxPTVxCqCZRdIK/9V7p
+	 EuOHZg2fUz7hpr+4VMEFoUhjow5Vd8qXDNQV7oRJYvm6xe6kc6XgyojO/Ve27E72M82gT
+	 WkRkSdp+g4UgC10ZoBBqcfgLgL0Na7IlGV5rTH3Itb3Y8fwiU6l+MRJ7CyJ7UroECYpzr
+	 kzgk2CRzOQ26361YUc2o4o88AsFiFGViz+iAc8zWyEbKAgN6sHFHYMy3eVPd183hnWs5Z
+	 +ersR3Ei8M3UL/FExGHzoy6WW4SryhqeTXuXUEM5cpmFl3aFvMz2FxlVNeOVlbaHs9A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48462606A31A
-	for <fuse-devel@lists.linux.dev>; Fri, 25 Dec 2026 10:13:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48462606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=DJfYIoyD
-ARC-Seal: i=1; a=rsa-sha256; t=1798193608; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=VOB0r1DC7g0/UgtyDK4KOhJ+JINPD83TcFzZdhh15PYkvlu58oVi4sWpIsYgix/wIFIatIZkE1EYzs4S+pfemqGv+YsgtK1sHSRjldsSNwX7PS9jeMBhlAcaEttzSmlRfDZSgFrdWl0nlmWbNi2DlxCr3v9bIaCHKNdW8Cpbjmk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798193608; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=5ST3PDtaOFEJm5dZEsWnPmPeYiu4KxvLgj2259rMo08=; 
-	b=dYgcpJS9s6jtKww8jnUlY0bd6XWRjeEAM6DwrvMRM2T/11tWIzjW3fUVO/SjkaipfHZPJ1RRDW/zywAR7hJLotGOkTerFHLChizVNlsSqvO0TsTSlpvVoZwmcR1WdNMNG94XQANDn8KjahIQHD7NNw/ocGv+9LGdAvb0d/0kQAw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=DJfYIoyD/1UTjUE1pWpoaORLwwfMHPAMm4iDBb/YLf3fxDQUcoFfjtfWOYSxqn8fQlPRxAbesOKOzwkThuOJykER/PoAPo5fTW7rjHRO4Mj9m9pEUkauDJX5ylgR4+0esqNc96zCsHn0+CRro1xFHlmPnmA4N13/16sXfiKMqNY=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=5ST3PDtaOFEJm5dZEsWnPmPeYiu4KxvLgj2259rMo08=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17981936049131007.10356337853;
-	Fri, 25 Dec 2026 02:13:24 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Miklos Szeredi <miklos@szeredi.hu>
-Cc: Jeff Layton <jlayton@kernel.org>,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH 2/2] selftests/fuse: test unlocking of OFD locks on close
-Date: Fri, 25 Dec 2026 02:13:18 -0800
-Message-ID: <20261225101318.36967-3-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261225101318.36967-1-laveeshb@laveeshbansal.com>
-References: <20261225101318.36967-1-laveeshb@laveeshbansal.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46171606A31F;
+	Fri, 25 Dec 2026 11:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46171606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:aeaab5f2-21b0-408b-9443-5f5cebbb9efc,IP:0,U
+	RL:70,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:70
+X-CID-META: VersionHash:7db8b62,CLOUDID:c4fdbeb869314c36e7d01fa58919e9e5,BulkI
+	D:nil,BulkQuantity:0,SF:80|81|82|83|102|136|865|898,TC:nil,Content:0|15|50
+	|99,EDM:-3|-100,IP:nil,URL:11|14|99|82|1,File:nil,RT:nil,Bulk:nil,QS:nil,B
+	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_UPP,TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
+X-User: liwang@kylinos.cn
+Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <liwang@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 1207494373; Fri, 25 Dec 2026 19:15:03 +0800
+Message-ID: <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
+Date: Fri, 25 Dec 2026 19:14:59 +0800
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -69,243 +62,116 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] virtiofs: wait for pending release requests on
+ submount unmount
+To: samridh@modal.com, Miklos Szeredi <miklos@szeredi.hu>,
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>
+Cc: =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>,
+ fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+References: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
+Content-Language: en-GB
+From: Li Wang <liwang@kylinos.cn>
+In-Reply-To: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Add a test that checks that an OFD lock held by the server is
-dropped on the last close of a file and on munmap() but not
-while a reference remains.
+Hi Samridh,
 
-Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
----
- .../selftests/filesystems/fuse/.gitignore     |   1 +
- .../selftests/filesystems/fuse/Makefile       |   2 +
- .../filesystems/fuse/fuse_ofd_lock_test.c     | 188 ++++++++++++++++++
- 3 files changed, 191 insertions(+)
- create mode 100644 tools/testing/selftests/filesystems/fuse/fuse_ofd_lock_test.c
+On 22/12/2026 10:33, Samridh via B4 Relay wrote:
+> From: Samridh <samridh@modal.com>
+> 
+> iput() called from fuse_release_end() can Oops if the super block has
+> already been destroyed. Only the last mount of a connection waits for
+> its requests before shutdown, so release requests on virtiofs are
+> synchronous at close.
+> 
+> Readahead holds its own reference to the fuse_file, though. If the file
+> is closed while readahead is in flight, fuse_readpages_end() drops the
+> last reference and an asynchronous release is sent. Nothing waits for
+> it when a submount is unmounted. The READ reply can also arrive after
+> the unmount and fault.
+> 
+> Count the release requests holding an inode of each fuse_mount and make
+> the unmount of any mount but the last wait for them. Only connections
+> with auto_submounts can have such a mount, so only they keep the count.
+> 
+> I wrote this patch with help from an AI coding assistant (Claude Code),
+> then reviewed and tested it.
+> 
+> Fixes: bf109c64040f ("fuse: implement crossmounts")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Samridh <samridh@modal.com>
+> ---
+> Changes in v2:
+> - Count only on auto_submounts connections, so other FUSE mounts do
+>   not touch the counter (Sashiko).
+> - Link to v1: https://patch.msgid.link/20261218-samridh-virtiofs-submount-release-v1-1-ae2e196b38a3@modal.com
+> ---
+>  fs/fuse/file.c   | 15 +++++++++++++++
+>  fs/fuse/fuse_i.h |  3 +++
+>  fs/fuse/inode.c  |  9 +++++++++
+>  3 files changed, 27 insertions(+)
+> 
+> diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+> index f20982e2aa37..2917744a1efe 100644
+> --- a/fs/fuse/file.c
+> +++ b/fs/fuse/file.c
+> @@ -94,12 +94,23 @@ static struct fuse_file *fuse_file_get(struct fuse_file *ff)
+>  	return ff;
+>  }
+>  
+> +/* Only a submount of an auto_submounts connection waits for these */
+> +static struct fuse_mount *fuse_release_mount(struct inode *inode)
+> +{
+> +	if (!inode || !get_fuse_conn(inode)->auto_submounts)
+> +		return NULL;
+> +	return get_fuse_mount(inode);
+> +}
+> +
+>  static void fuse_release_end(struct fuse_args *args, int error)
+>  {
+>  	struct fuse_release_args *ra = container_of(args, typeof(*ra), args);
+> +	struct fuse_mount *fm = fuse_release_mount(ra->inode);
+>  
+>  	iput(ra->inode);
+>  	kfree(ra);
+> +	if (fm && atomic_dec_and_test(&fm->num_release))
+> +		wake_up_var(&fm->num_release);
 
-diff --git a/tools/testing/selftests/filesystems/fuse/.gitignore b/tools/testing/selftests/filesystems/fuse/.gitignore
-index 0fe64246100b5..a6ea1dfd06794 100644
---- a/tools/testing/selftests/filesystems/fuse/.gitignore
-+++ b/tools/testing/selftests/filesystems/fuse/.gitignore
-@@ -9,3 +9,4 @@ fuse_acl_cache_test
- fuse_symlink_cache_test
- fuse_readdir_cache_test
- fuse_readdir_long_name_test
-+fuse_ofd_lock_test
-diff --git a/tools/testing/selftests/filesystems/fuse/Makefile b/tools/testing/selftests/filesystems/fuse/Makefile
-index 66690a32e24c1..f7b5a372f4f90 100644
---- a/tools/testing/selftests/filesystems/fuse/Makefile
-+++ b/tools/testing/selftests/filesystems/fuse/Makefile
-@@ -10,6 +10,7 @@ TEST_GEN_PROGS += fuse_acl_cache_test
- TEST_GEN_PROGS += fuse_symlink_cache_test
- TEST_GEN_PROGS += fuse_readdir_cache_test
- TEST_GEN_PROGS += fuse_readdir_long_name_test
-+TEST_GEN_PROGS += fuse_ofd_lock_test
- TEST_GEN_FILES := fuse_mnt
- 
- include ../../lib.mk
-@@ -38,5 +39,6 @@ $(OUTPUT)/fuse_acl_cache_test: fuse_common.c fuse_acl_cache_test.c
- $(OUTPUT)/fuse_symlink_cache_test: fuse_common.c fuse_symlink_cache_test.c
- $(OUTPUT)/fuse_readdir_cache_test: fuse_common.c fuse_readdir_cache_test.c
- $(OUTPUT)/fuse_readdir_long_name_test: fuse_common.c fuse_readdir_long_name_test.c
-+$(OUTPUT)/fuse_ofd_lock_test: fuse_common.c fuse_ofd_lock_test.c
- 
- EXTRA_CLEAN := fuse_common.o
-diff --git a/tools/testing/selftests/filesystems/fuse/fuse_ofd_lock_test.c b/tools/testing/selftests/filesystems/fuse/fuse_ofd_lock_test.c
-new file mode 100644
-index 0000000000000..a3a09f3b8eb7f
---- /dev/null
-+++ b/tools/testing/selftests/filesystems/fuse/fuse_ofd_lock_test.c
-@@ -0,0 +1,188 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Check that an OFD lock held by a FUSE server is dropped on the last close
-+ * of the file, and not before.
-+ */
-+
-+#include <fcntl.h>
-+#include <stdbool.h>
-+#include <sys/mman.h>
-+
-+#include "kselftest_harness.h"
-+
-+#include "fuse_common.h"
-+
-+#define FILE_INO	2
-+#define FILE_NAME	"file"
-+
-+/* The server's only lock: a write lock on the whole file. */
-+static bool locked;
-+static uint64_t lock_owner;
-+
-+static void fill_stat(fuse_ino_t ino, struct stat *st)
-+{
-+	st->st_ino = ino;
-+	st->st_mode = ino == FUSE_ROOT_ID ? S_IFDIR | 0755 : S_IFREG | 0644;
-+	st->st_nlink = 1;
-+}
-+
-+static void fs_lookup(fuse_req_t req, fuse_ino_t parent, const char *name)
-+{
-+	struct fuse_entry_param e = { .ino = FILE_INO };
-+
-+	if (parent != FUSE_ROOT_ID || strcmp(name, FILE_NAME)) {
-+		fuse_reply_err(req, ENOENT);
-+		return;
-+	}
-+	fill_stat(e.ino, &e.attr);
-+	fuse_reply_entry(req, &e);
-+}
-+
-+static void fs_getattr(fuse_req_t req, fuse_ino_t ino,
-+		       struct fuse_file_info *fi)
-+{
-+	struct stat st = {};
-+
-+	fill_stat(ino, &st);
-+	fuse_reply_attr(req, &st, 0);
-+}
-+
-+static void fs_open(fuse_req_t req, fuse_ino_t ino, struct fuse_file_info *fi)
-+{
-+	fuse_reply_open(req, fi);
-+}
-+
-+static void fs_getlk(fuse_req_t req, fuse_ino_t ino, struct fuse_file_info *fi,
-+		     struct flock *lock)
-+{
-+	if (!locked || lock_owner == fi->lock_owner)
-+		lock->l_type = F_UNLCK;
-+	fuse_reply_lock(req, lock);
-+}
-+
-+static void fs_setlk(fuse_req_t req, fuse_ino_t ino, struct fuse_file_info *fi,
-+		     struct flock *lock, int sleep)
-+{
-+	bool other = locked && lock_owner != fi->lock_owner;
-+
-+	if (lock->l_type == F_UNLCK) {
-+		if (!other)
-+			locked = false;
-+		fuse_reply_err(req, 0);
-+		return;
-+	}
-+	if (!other) {
-+		locked = true;
-+		lock_owner = fi->lock_owner;
-+	}
-+	fuse_reply_err(req, other ? EAGAIN : 0);
-+}
-+
-+static const struct fuse_lowlevel_ops fs_ops = {
-+	.lookup		= fs_lookup,
-+	.getattr	= fs_getattr,
-+	.open		= fs_open,
-+	.getlk		= fs_getlk,
-+	.setlk		= fs_setlk,
-+};
-+
-+static int ofd_lock(int fd, short type)
-+{
-+	struct flock fl = { .l_type = type, .l_whence = SEEK_SET };
-+
-+	return fcntl(fd, F_OFD_SETLK, &fl) ? errno : 0;
-+}
-+
-+/* Try to lock through another open of the file. */
-+static int try_lock(int fd)
-+{
-+	int err = ofd_lock(fd, F_WRLCK);
-+
-+	if (!err)
-+		ofd_lock(fd, F_UNLCK);
-+	return err;
-+}
-+
-+/* The unlock after munmap() is not waited for, so give it some time. */
-+static int wait_lock(int fd)
-+{
-+	int err, i;
-+
-+	for (i = 0; i < 100; i++) {
-+		err = try_lock(fd);
-+		if (err != EAGAIN)
-+			break;
-+		usleep(10000);
-+	}
-+	return err;
-+}
-+
-+FIXTURE(ofd_lock)
-+{
-+	struct fuse_common_ctx ctx;
-+	int fd;
-+	int other;
-+};
-+
-+FIXTURE_SETUP(ofd_lock)
-+{
-+	char path[MOUNTPOINT_SZ + sizeof(FILE_NAME)];
-+	char err[MAX_ERR_MSG];
-+
-+	if (fs_setup(&fs_ops, &self->ctx, err))
-+		SKIP(return, "%s", err);
-+
-+	snprintf(path, sizeof(path), "%s/%s", self->ctx.mountpoint, FILE_NAME);
-+	self->fd = open(path, O_RDWR);
-+	self->other = open(path, O_RDWR);
-+}
-+
-+FIXTURE_TEARDOWN(ofd_lock)
-+{
-+	close(self->other);
-+	fs_teardown(&self->ctx);
-+}
-+
-+/* Not in the setup: a failure there skips the teardown. */
-+static void take_lock(struct __test_metadata *_metadata,
-+		      FIXTURE_DATA(ofd_lock) *self)
-+{
-+	EXPECT_GE(self->fd, 0);
-+	EXPECT_GE(self->other, 0);
-+	EXPECT_EQ(ofd_lock(self->fd, F_WRLCK), 0);
-+	EXPECT_EQ(try_lock(self->other), EAGAIN);
-+}
-+
-+TEST_F(ofd_lock, released_by_close)
-+{
-+	take_lock(_metadata, self);
-+	close(self->fd);
-+	EXPECT_EQ(try_lock(self->other), 0);
-+}
-+
-+TEST_F(ofd_lock, held_until_last_close)
-+{
-+	int fd;
-+
-+	take_lock(_metadata, self);
-+	fd = dup(self->fd);
-+	close(self->fd);
-+	EXPECT_EQ(try_lock(self->other), EAGAIN);
-+	close(fd);
-+	EXPECT_EQ(try_lock(self->other), 0);
-+}
-+
-+TEST_F(ofd_lock, released_by_munmap)
-+{
-+	void *map;
-+
-+	take_lock(_metadata, self);
-+	map = mmap(NULL, getpagesize(), PROT_READ, MAP_SHARED, self->fd, 0);
-+	EXPECT_NE(map, MAP_FAILED);
-+	close(self->fd);
-+	EXPECT_EQ(try_lock(self->other), EAGAIN);
-+	munmap(map, getpagesize());
-+	EXPECT_EQ(wait_lock(self->other), 0);
-+}
-+
-+TEST_HARNESS_MAIN
--- 
-2.43.0
+The wakeup action is only required when a release waiter truly exists, 
+as mentioned further down.
 
+>  }
+>  
+>  static void fuse_file_put(struct fuse_file *ff, bool sync)
+> @@ -318,6 +329,7 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
+>  {
+>  	struct fuse_conn *fc = ff->fm->fc;
+>  	struct fuse_release_args *ra = &ff->args->release_args;
+> +	struct fuse_mount *fm;
+>  
+>  	if (fuse_is_passthrough(ff))
+>  		fuse_passthrough_release(ff, fi ? fuse_inode_backing(fi) : NULL);
+> @@ -356,6 +368,9 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
+>  	 * synchronous, so we are fine with not doing igrab() here.
+>  	 */
+>  	ra->inode = sync ? NULL : igrab(&fi->inode);
+> +	fm = fuse_release_mount(ra->inode);
+> +	if (fm)
+> +		atomic_inc(&fm->num_release);
+
+If readahead or writeback still holds ff, RELEASE is deferred past
+close. Count that case so a non-last submount unmount can wait. 
+A normal close with ff->count == 1 sends RELEASE here should not
+be counted. Otherwise, every virtiofs file close will unconditionally 
+goes through this atomic variable increment and decrement flow.
+
+For virtiofs, asynchronous completion paths such as readahead and writeback 
+should also be modified to call fuse_file_put synchronously.
+
+Thanks,
+Li Wang
