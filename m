@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798197310;
-	b=UQcDg/Mr6eaLsfUwG3oXX2gNT77TzADnVYoQkzgeiAoTDG15dFhsqFQU3/IImPeB4SM/
-	 DmpR24zzXA3R5j2C1DPrw2/DHP+pT2Qb6vrN0+4a/Pjh9bsWY6REjDKEvIvjWc34FI+oa
-	 KceU+hgHteXReaWroywH795cTsLMaJswfsVnYw8thkWQzw8kXC+JTyOrGhPuNrryOcJ/8
-	 wmJHLIr4rGwLnkKFhpm32SUr8CaMyJwr+VLAZCe3ooBpz2gq2LiWQP81gQqB+fnVzedvB
-	 UGkibVNNg+GwW/5TKkzEQlvWCoQsOv0i/Sns+F/n9iMhaMvMNSrPSFRUvlt8bhay1FA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798197310;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2vMFlgvg+zh5FWjRmY5ZMRB4TL7DUJ+cOLbacP5dbrk=;
-	b=F+o2hzb7cy3S6it5V+UsoLAVOrnRUlv4ZSQh26zNz1ipQe/CKJxPTVxCqCZRdIK/9V7p
-	 EuOHZg2fUz7hpr+4VMEFoUhjow5Vd8qXDNQV7oRJYvm6xe6kc6XgyojO/Ve27E72M82gT
-	 WkRkSdp+g4UgC10ZoBBqcfgLgL0Na7IlGV5rTH3Itb3Y8fwiU6l+MRJ7CyJ7UroECYpzr
-	 kzgk2CRzOQ26361YUc2o4o88AsFiFGViz+iAc8zWyEbKAgN6sHFHYMy3eVPd183hnWs5Z
-	 +ersR3Ei8M3UL/FExGHzoy6WW4SryhqeTXuXUEM5cpmFl3aFvMz2FxlVNeOVlbaHs9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798241154;
+	b=B5ZnCSkvIt1tsem2FzGePwveDfSbj9Sh8t27buzwQSNZJjmEY2EG1n8FNbgvFM51LVpn
+	 c2X+SRF1oFTEvuXjv1LUPBZqHUsmIP4YbrJpZzYkyYWDLbMJtmvMsWTzH6o4EiEv8oruE
+	 tCtFbKQOcFyeQ3WMX9g4b4Z/vw1+OoEBac6d1X4bH/UVatRekIdsdnGXCu0fljreYLTfk
+	 eLWFL86Tqv9H1dYkY30ySo4xreHMeFTvCyJP9kTyeMPRYiXizA3icXy/7VMwD144CQmcs
+	 O5Q8Ccj/AJElHEK9VGHwQBwTB6GNhdXNfVkrX176Hmgc0nDkywLnG6pfzjXSb+khpBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798241154;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
+	b=fiUYMuTWp7O6MKy003MqlQVPvzPe+huN6bBCJGJxBVwvz5UNXQqVOV7xMA9ZD0lwFLAs
+	 kCdDcp3yMkHP53EcttCoIbiIt5n0DMzP6m4XHT3q8b6Wo4qGxLkEeO/e8l/CV7IAufPiY
+	 ZSaFVwl5MQKUaVEsWMNA2eqmW31fmOD/BCgjPUTbwUQaoJsHy1JVsTAOH4NQuQYHIhl4R
+	 i8PQ/Tmks+PRWEwJ28mUWcRQ5xBZ8Kh4sleK6wonPluXEpnz2qEhb6JU+eqj23ceEqsOo
+	 7c00jzPwqviEZrwx1HtS7l7DIDY1RnDn6zHjXgBBfgwyRjWRhh6my6ik8m7GxCFk2Iw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=modal.com;
+	spf=pass smtp.mailfrom=modal.com;
+	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b="axBJ/c1S";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46171606A31F;
-	Fri, 25 Dec 2026 11:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46171606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:aeaab5f2-21b0-408b-9443-5f5cebbb9efc,IP:0,U
-	RL:70,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:70
-X-CID-META: VersionHash:7db8b62,CLOUDID:c4fdbeb869314c36e7d01fa58919e9e5,BulkI
-	D:nil,BulkQuantity:0,SF:80|81|82|83|102|136|865|898,TC:nil,Content:0|15|50
-	|99,EDM:-3|-100,IP:nil,URL:11|14|99|82|1,File:nil,RT:nil,Bulk:nil,QS:nil,B
-	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_UPP,TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
-X-User: liwang@kylinos.cn
-Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 1207494373; Fri, 25 Dec 2026 19:15:03 +0800
-Message-ID: <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
-Date: Fri, 25 Dec 2026 19:14:59 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF38606A320
+	for <fuse-devel@lists.linux.dev>; Fri, 25 Dec 2026 23:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF38606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=axBJ/c1S
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b9217a01f6so27742777b3.0
+        for <fuse-devel@lists.linux.dev>; Fri, 25 Dec 2026 15:25:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798241153; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qNtW5yJ3bwwz1RSQv0IHlV8a6boNltd4l92ZkpF5IYjKl4UaY8lD9KXIVwGLGAZjRA
+         hir0KpP0sFb3od1gOfwZtr2g5WlmNTIctfAvnj+FFfMCIqf8+Bc31XBWH0QLzllBehK9
+         p5CAjnJ/iDX6KK3jbxVWxpJPisiCJOLsPHdIePS3KKT0be7go0R9a3c6vVo+ParhngID
+         dAx61KyYQK2R8TWAzeNQGn6hMqGBNsqZR+BJTi1i1X5m5H7PzNUCLJLqUWJsK2YBNwKL
+         HbsEPxYG5PJBfNSTJ2q6vbOmgNkfdiLGx2gTCz1GubBGl5TMOOV3/4uLUWm6zk2ylVoI
+         kJUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
+        fh=lEkT+mtNk2QJLtC5zSZT1X92Tel2+6xrtt2AUWYNAvs=;
+        b=eFVfBiOfgrGMxcpM7LJtKDaHuo0O9fJSx/r5qYbfQ+W+E4dWweSNJvhuL0/UlsLXee
+         KzMhxH/bBZmqfFLdGN7DZZOvZL72Xq3oNY2OxQxRtLQ8JaVw+T2zTBTs5VgBd0jpv+Vv
+         QOwphixON1uf12Gs8E+B5j6S+wNsZu5YmRsNIpx4lVsa7MwILKnYWjxM3H15BkzR1jhv
+         wBfpBROQM3CkZisRk65l6s+hkNBiKuDwMLe1wGodWj64cXWAneiK/u1zT0TbzocIQ4nm
+         +ws7zbRWDzaHznkYvZLPbeD5ezEXVC9DqKjWi9jTwvDQDULl0l1GOdjzc1M+pG7jivp6
+         WJLA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=modal.com; s=google; t=1798241153; x=1798845953; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
+        b=axBJ/c1S0IOtFYRzTZ9nVE7oB/afbVvIfsgkdWDKUoXaRqFB9X1delJM6ouILN30O9
+         KuQRmuFbWO2iLtuPlwZqhRiv3EwDKcy8QpmDaHzema3zr6+s8mHFJnEQBD83U3WUFfLB
+         np9pBXiQq/Vl0x75xQTCf/ld0eJxJYSijueXVpwVeS6a78OtI9YLH+sgIJ7BAks9v49i
+         4TuJbuupZahGareVcDPZlgdLtM7VFhH2ehgfau1fwbiCJxRc4BfHpAwqTy6sAgY/IM1V
+         GzL0veSYIOUaDn2ui42H47i6k/AkYFzDzrNx2L+g+w84OZsAmYlbwf3YH4pGyt5WCjey
+         ZMxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798241153; x=1798845953;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
+        b=Tb44rzkdXuB0TLwOT5FEI2lkWhoI7q2VZ+NiPYq7N9U/ZpwGnIWAvceQo9Ovh1Sqjn
+         JvfKTLywjyVnnAnmYiuyt7VoxJdnFM8+7KzntiALg6h/H0M8uJBskn4JHwmJ9hxkg6Ic
+         Kc5TMGb3DSoI7wHzSmYn6qFtAEnGzAuIr1rpvCJOPSOs8AV06mQWBapl1ZUmOTcNOJGp
+         mWuLp0dPrtcNs6jl1ChYkI0AYPe+t+AdRjgAd/IMFt5xwVJMeJSr4H59XqHpyCSjhs7U
+         YJ0KF/aT6qwufxA4coAVSUdaTieYJMfKvDNY1CyTRoXdRtbIrXi79uffwMF++kAge/I6
+         vi4g==
+X-Forwarded-Encrypted: i=1; AL+hErG8ENm77LHjnYdY+k+o8zAUOsT3FupHDNH77G8BEa3mFEUBvTGEqQ3NRXFU1KG2uRoe98AieObogdun@lists.linux.dev
+X-Gm-Message-State: AB4q+uFOagG8AzhicJa3F0Edz2sDdCwDtR6fWFSqa7ZWyZxET64kny/t
+	Gnj0yUl/k8wgiiHzNfsQaW3Xw7aTCNKgYFNXCf6wL5MpSrAaiAEslIQWqKIcp6VgTn1EJmcEt9l
+	2D77RXTb6RM/ZhqcF+Pny+zn+ceS2k9rCztX06Ge9fw==
+X-Gm-Gg: AZFdTZcwQSRYZbECOERtTZ294YM5+v5OlvXHj+CQ8AX8iSvjfFt89Br4GcGWZSbAI3l
+	nAdAg/NAgVGR3iWSYiL99qnBKxqASyt3buIbaIpfNscQf28EH7TC47K2U0DSRd22XqRQy1bFsTn
+	4J9AcEujg6E6WIuCNyvw8QHkTHoTQRRGUnmRiU9yjz7aG+oZb82g2YfcB82kEclZIs7YscRyVbN
+	bHseo1/RVVMkSTGxENhNNT2hcDnmWT/3ahX1zGIGixv5mWEutrMKNf+9Jlwi9nJuYB5ncoQKSNN
+	c1b1TQhmADwCkxN6LWnp8qu7qeiBHY1HSEvwdzmUUHEF44gl4mVaHjdKm6zt8YqNC+aKfi9yCXQ
+	k1SC3ksLsvMeW6XV3dqBONr5LMH3Km00S3uzA6l0c3smm2EAFDanwpBDM5I74FDxU2O/AaTVkGu
+	jd7wV0k+TBhmoz0pI=
+X-Received: by 2002:a05:690c:9988:b0:8b9:318f:b095 with SMTP id
+ 00721157ae682-8b9318fb4e0mr29125827b3.57.1798241153366; Fri, 25 Dec 2026
+ 15:25:53 -0800 (PST)
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -62,116 +104,36 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
+References: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
+ <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
+In-Reply-To: <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
+From: Fnu Samridh <samridh@modal.com>
+Date: Fri, 25 Dec 2026 18:25:42 -0500
+X-Gm-Features: Aa3M54p40hM6w2OyTGUdkRtdUWkIHrILDon8ru8BcZFvLQ7NKxPH87hgwvDoHJc
+Message-ID: <CAKyepcTKRAOWxtzyyo22DqTXFEdGCZ_AzT5-0U79caSVxMcegg@mail.gmail.com>
 Subject: Re: [PATCH v2] virtiofs: wait for pending release requests on
  submount unmount
-To: samridh@modal.com, Miklos Szeredi <miklos@szeredi.hu>,
- German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-Cc: =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
- Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>,
- fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
-Content-Language: en-GB
-From: Li Wang <liwang@kylinos.cn>
-In-Reply-To: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+To: Li Wang <liwang@kylinos.cn>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, German Maglione <gmaglione@redhat.com>, 
+	Vivek Goyal <vgoyal@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
+	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>, fuse-devel@lists.linux.dev, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Samridh,
+> A normal close with ff->count == 1 sends RELEASE here should not
+> be counted.
 
-On 22/12/2026 10:33, Samridh via B4 Relay wrote:
-> From: Samridh <samridh@modal.com>
-> 
-> iput() called from fuse_release_end() can Oops if the super block has
-> already been destroyed. Only the last mount of a connection waits for
-> its requests before shutdown, so release requests on virtiofs are
-> synchronous at close.
-> 
-> Readahead holds its own reference to the fuse_file, though. If the file
-> is closed while readahead is in flight, fuse_readpages_end() drops the
-> last reference and an asynchronous release is sent. Nothing waits for
-> it when a submount is unmounted. The READ reply can also arrive after
-> the unmount and fault.
-> 
-> Count the release requests holding an inode of each fuse_mount and make
-> the unmount of any mount but the last wait for them. Only connections
-> with auto_submounts can have such a mount, so only they keep the count.
-> 
-> I wrote this patch with help from an AI coding assistant (Claude Code),
-> then reviewed and tested it.
-> 
-> Fixes: bf109c64040f ("fuse: implement crossmounts")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Samridh <samridh@modal.com>
-> ---
-> Changes in v2:
-> - Count only on auto_submounts connections, so other FUSE mounts do
->   not touch the counter (Sashiko).
-> - Link to v1: https://patch.msgid.link/20261218-samridh-virtiofs-submount-release-v1-1-ae2e196b38a3@modal.com
-> ---
->  fs/fuse/file.c   | 15 +++++++++++++++
->  fs/fuse/fuse_i.h |  3 +++
->  fs/fuse/inode.c  |  9 +++++++++
->  3 files changed, 27 insertions(+)
-> 
-> diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-> index f20982e2aa37..2917744a1efe 100644
-> --- a/fs/fuse/file.c
-> +++ b/fs/fuse/file.c
-> @@ -94,12 +94,23 @@ static struct fuse_file *fuse_file_get(struct fuse_file *ff)
->  	return ff;
->  }
->  
-> +/* Only a submount of an auto_submounts connection waits for these */
-> +static struct fuse_mount *fuse_release_mount(struct inode *inode)
-> +{
-> +	if (!inode || !get_fuse_conn(inode)->auto_submounts)
-> +		return NULL;
-> +	return get_fuse_mount(inode);
-> +}
-> +
->  static void fuse_release_end(struct fuse_args *args, int error)
->  {
->  	struct fuse_release_args *ra = container_of(args, typeof(*ra), args);
-> +	struct fuse_mount *fm = fuse_release_mount(ra->inode);
->  
->  	iput(ra->inode);
->  	kfree(ra);
-> +	if (fm && atomic_dec_and_test(&fm->num_release))
-> +		wake_up_var(&fm->num_release);
+Ah right, I missed that. Will change it in v3.
 
-The wakeup action is only required when a release waiter truly exists, 
-as mentioned further down.
+> For virtiofs, asynchronous completion paths such as readahead and writeback
+> should also be modified to call fuse_file_put synchronously.
 
->  }
->  
->  static void fuse_file_put(struct fuse_file *ff, bool sync)
-> @@ -318,6 +329,7 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
->  {
->  	struct fuse_conn *fc = ff->fm->fc;
->  	struct fuse_release_args *ra = &ff->args->release_args;
-> +	struct fuse_mount *fm;
->  
->  	if (fuse_is_passthrough(ff))
->  		fuse_passthrough_release(ff, fi ? fuse_inode_backing(fi) : NULL);
-> @@ -356,6 +368,9 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
->  	 * synchronous, so we are fine with not doing igrab() here.
->  	 */
->  	ra->inode = sync ? NULL : igrab(&fi->inode);
-> +	fm = fuse_release_mount(ra->inode);
-> +	if (fm)
-> +		atomic_inc(&fm->num_release);
+I tried this but got a deadlock. The RELEASE is sent from
+virtio_fs_requests_done_work() and then waits for a reply that needs the
+same work to run. Setting may_block for those requests fixes it for me.
+Is that what you mean? If so I'll add it to v3 as a second patch.
 
-If readahead or writeback still holds ff, RELEASE is deferred past
-close. Count that case so a non-last submount unmount can wait. 
-A normal close with ff->count == 1 sends RELEASE here should not
-be counted. Otherwise, every virtiofs file close will unconditionally 
-goes through this atomic variable increment and decrement flow.
-
-For virtiofs, asynchronous completion paths such as readahead and writeback 
-should also be modified to call fuse_file_put synchronously.
-
-Thanks,
-Li Wang
+Thanks for the review
+Samridh
