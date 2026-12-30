@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641193;
-	b=phAPztmoNIcPgpLcRLgbu7sYVnFBLMWwoqDj1taUvlZizTowaGluAwimQZL9Oy4W//Vc
-	 R7qOT+ZKkFtSASjFKbNYdIL3638NlH6Kc35owpa1GzwhyFZkXyYKWOSZVQ/GQCwsQoQVp
-	 XY/FCVLdclesymztns++YpFKD5DqiHTjaFVHk32LMrx6HJ+emfl9XuL6FEtCMWWwlZq2H
-	 6HInU//qodkuqlzYcxGH/euL4MiljPSQZaiat7P3ZbzbfWlyDoeW+1awaATaIoGrcztje
-	 cOakKNsxav1IITqQPmW6NLZm1LZFajXHtxf5RmvQT5RLlR3/93ruIQ4buyvToBbpGzg==
+	t=1798641662;
+	b=WyU+r7B4voRuiDMpiF8Sw3LB9ElbhCdlgbY+D1nDmngbizWOHvPm0yqlJmcJrMfIxkMT
+	 6IPAfOHz0ANnBVYujaY2yLKoG5ylpuOgyDNxmwIUoQ8gUOnqjVNmF6y5Pt9MZD0ntF5IC
+	 XlivSkw6HNcPIPXn0DyFU1gOVV2RE8aYHfDrU1abz1/bK1n6VuYPuZmF6xcBKP6PJoU1W
+	 NgnRXR/BNEMd/7x5QahOBjLfOtRPS50RrQEyVsj+6SErQRoBst3kc+qOLTCPATDpzl6g2
+	 YZEFvJX1BPWn7wA7lgU50EKHt5b5mHWWH1kXlMGar28gh7IfTer5nRjv9ZYRUp2zsKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641662;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=2G+FUmae82ojS46duYWNegSXFPzN7AKKb1ttsKu7TLo=;
-	b=1zoB1hUzH8E0yUXoDUB0slEKRtyJYKp5PyJamrWPrw9DDLpT/dqbeU2uhOWiln1fy1y9
-	 QcJw2ZT+7QnVRpHOh4vNdfm1lwPZHorNndWzTP5ZyMoTz0IyR8yjds8LJYyu1k/XRjZ8B
-	 4K7Jcsw3RIsPB7njaXurF3zWhgR1BmJZbUeSS9cxRIG0mkU9OzrfXZw5KyLs0SZzX0afp
-	 3/9iw84Bx0rbNUyigrY7e06/c//yj//Aqkar1CZL21i/1gqY7aQ+CZbSvbGqBZ34Vw8z/
-	 3eMdYEdylw5D+WGt8zQKwvvQ7yVHBpkQAX1G5H1F0ojJbRrlEkai0yZInfFTCXl9oHg==
+	bh=/1K+fS6bWHZxCWlX2vt8tLXJ7S8BRrC/JR835iPZlxo=;
+	b=GCT8NXV6/tuOtpnVB7+yUgrZ6c/ZuJ2v2nC6H6T9uP5RFxf4AjsG68kqjCspe2wqFXg6
+	 31j5/2ShbBIkX56SY6MRPL1se78ZUg0RB+bftt0IMuFR234Wbxb6zYGH/lOlENk99UdSN
+	 c7KffRKftIyaZi5Mf/WtR0QwciJKx15TouOT1Uqcc5s+yqlWfo+r9pLRgsArNIq1ihcoA
+	 TOVzkH2y81p/MLXrR+KmnYOvl7536vBCsSoi8cVMl/KYK4+OaGhY2MKwkx7GQQx18YU6h
+	 NtOd+PVBEhVTQ7pK72gMDno3wIyjNS3s5luuTQgT/EIGUPShcJVLC5TbHc4dAsUcicw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qILv6epU;
-	arc=none smtp.remote-ip=44.246.1.125
-Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=hhGF1l8d;
+	arc=none smtp.remote-ip=52.42.203.116
+Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A97B606A31F
-	for <fuse-devel@lists.linux.dev>; Wed, 30 Dec 2026 14:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A97B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20CDE606A683
+	for <fuse-devel@lists.linux.dev>; Wed, 30 Dec 2026 14:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20CDE606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qILv6epU
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=hhGF1l8d
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798641193; x=1830177193;
+  t=1798641660; x=1830177660;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=2G+FUmae82ojS46duYWNegSXFPzN7AKKb1ttsKu7TLo=;
-  b=qILv6epU6zKM/qCV+wKgFZnqNbtZ8zxFn8VyrZYEiII5ld6HT7lEI+Nr
-   nZCVgILyZyeKubU+la1jbukmgzxvcCbqPAXpeKnOGN09ewDGQHUAB2lvM
-   aNXgdOWvZ1LKJw40oeyMAZHJJbyuIGMH8WiEJQgHdU+XZvI1rh54yRBk1
-   g2arC96B2uR4vVxp/VgwJW11s+KRegrpvKvZtkzQuZnLFhnBJfYgR040e
-   iiIwDjdDy45ko9WB7YVkt6eIYcmbw1iYB6ZVfQxeLe/gjjAeB06+WzPCp
-   UAWgmcKR47u6j2H1fRML5dVWGWYu1nsVSwZDxIMSh3ZOCAQTmoaHzxudw
-   A==;
-X-CSE-ConnectionGUID: ssD5R49mRWib6Y1PT4jl+w==
-X-CSE-MsgGUID: u/sbg7K1SnOYuGNL3PT/nA==
+  bh=/1K+fS6bWHZxCWlX2vt8tLXJ7S8BRrC/JR835iPZlxo=;
+  b=hhGF1l8doCFI6p7UiDZT3C9vomT7rRCVvirZU1QiKEgcbPqRg/ZlL8bM
+   8vEQKI6MEIm0p+VbzytMjKtkoGjMU6YJh16jfQ9mH5gpDiR5uVey5eX6N
+   1T3Di8avMlPvLaGwLaVSzVEc2qQa8+EhD//Ll+MZSkYhoY6rYD5oEgYGN
+   ULZ+TURufRWpkER0cwJJR9qwN+WKqKPcuCPDob9xmoRDoaoACDxRQ++TY
+   Vk+UZJ/ZFSBDpWEVH0EynHkCWBUX0fe38LFIwD+920E74MRngSQ/kHqR1
+   PaydJBZOZeMnOfcmcEAtipNlmCJQRPYQx7O/iwez1AAjtefIGyASRvecq
+   Q==;
+X-CSE-ConnectionGUID: Uaq+6SYcTcGQnj4dbYqVLw==
+X-CSE-MsgGUID: JSFl5BzbQISlf71DkGIzyQ==
 X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
-   d="scan'208";a="38458056"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 14:33:12 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:6290]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.5.24:2525] with esmtp (Farcaster)
- id d239711f-0b0b-4f26-a5be-50645ce0968c; Wed, 30 Dec 2026 14:33:12 +0000 (UTC)
-X-Farcaster-Flow-ID: d239711f-0b0b-4f26-a5be-50645ce0968c
+   d="scan'208";a="38488662"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 14:40:59 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:23693]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.171:2525] with esmtp (Farcaster)
+ id 28394ea1-56e4-44d1-904c-bee93420f500; Wed, 30 Dec 2026 14:40:59 +0000 (UTC)
+X-Farcaster-Flow-ID: 28394ea1-56e4-44d1-904c-bee93420f500
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 14:33:12 +0000
+ Wed, 30 Dec 2026 14:40:59 +0000
 Received: from 7cf34ddbb23f.amazon.com (10.1.213.26) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 14:33:10 +0000
+ Wed, 30 Dec 2026 14:40:57 +0000
 From: Daniel Rubinstein <drrubins@amazon.com>
-To: Bernd Schubert <bernd@bsbernd.com>, Miklos Szeredi <miklos@szeredi.hu>
-CC: <fuse-devel@lists.linux.dev>, <linux-fsdevel@vger.kernel.org>, Jimmy Zuber
-	<jamz@amazon.com>, Joanne Koong <joannelkoong@gmail.com>
-Subject: Re: [RFC PATCH] fuse: take i_rwsem in buffered reads to exclude truncate
-Date: Wed, 30 Dec 2026 09:33:01 -0500
-Message-ID: <20261230143301.57482-1-drrubins@amazon.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+CC: <fuse-devel@lists.linux.dev>, <linux-fsdevel@vger.kernel.org>, "Bernd
+ Schubert" <bernd@bsbernd.com>, Jimmy Zuber <jamz@amazon.com>, Joanne Koong
+	<joannelkoong@gmail.com>, <stable@vger.kernel.org>
+Subject: [PATCH v2] fuse: take fi->truncate_sem in cached reads to exclude truncate
+Date: Wed, 30 Dec 2026 09:40:45 -0500
+Message-ID: <20261230144045.58733-1-drrubins@amazon.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <65af647a-3689-4d60-aedf-775b1e96e699@bsbernd.com>
-References: <65af647a-3689-4d60-aedf-775b1e96e699@bsbernd.com>
+In-Reply-To: <20261223161858.38661-1-drrubins@amazon.com>
+References: <20261223161858.38661-1-drrubins@amazon.com>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -86,37 +87,247 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Thanks for the review and the pointers on description style.
+A read() racing with a truncate that shrinks the file can return zeroes
+past the new end of the file. Example with a file of 8192 bytes, where
+i_size is the kernel's cached size of the file:
 
-On 12/25/26, Bernd Schubert wrote:
-> It could actually retry the read once for FUSE_I_SIZE_UNSTABLE or
-> read end > i_size?
+CPU0                                CPU1
+ftruncate(6000)
+  set FUSE_I_SIZE_UNSTABLE
+  send FUSE_SETATTR
+    server shortens the file
+                                    read(0, 8192)
+                                      FUSE_READ returns 6000 bytes
+                                      zero-fill 6000-8191
+                                      FUSE_I_SIZE_UNSTABLE is set:
+                                        i_size stays 8192
+                                      return 8192 bytes
+  i_size = 6000
 
-I tried that and still got zeroes, because the retry can run before
-the truncating thread handles the FUSE_SETATTR reply and sets i_size.
+An open with O_TRUNC has the same race if FUSE_OPEN truncates the file
+(FUSE_ATOMIC_O_TRUNC):
 
-> Feeding the problem to AI, it suggested a truncate semaphore
-> in struct fuse_inode, with some deadlock handling needed.
-> [...]
-> What do you think?
+CPU0                                CPU1
+                                    read(0, 8192)
+                                      send FUSE_READ
+stat()
+  update fi->attr_version
+open(O_TRUNC)
+  send FUSE_OPEN
+    server truncates the file
+                                      FUSE_READ returns 0 bytes
+                                      zero-fill 0-8191
+                                      fi->attr_version is newer:
+                                        i_size stays 8192
+                                      return 8192 bytes
+  i_size = 0
 
-I think the truncate semaphore approach works best. It fixes the race
-without making reads wait for writes or fsync, so concurrent reads
-and writes on the same file don't become slower.
+Introduce fi->truncate_sem, a per-inode read/write lock (rw_semaphore).
+A truncate or an open that truncates holds it exclusively until i_size
+and the page cache are updated. Buffered reads, including splice() from
+the page cache, hold it shared, so these reads no longer see the
+shortened file with the old i_size.
 
-> I think where the patch could introduce a perf regressions is
-> O_SYNC/O_DSYNC, and reads in parallel to writes.
+Fixes: 06a7c3c27814 ("fuse: hotfix truncate_pagecache() issue")
+Fixes: 6ff958edbf39 ("fuse: add atomic open+truncate support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Rubinstein <drrubins@amazon.com>
+---
 
-Yes, the original approach had this problem. In my tests with the
-truncate semaphore approach, reads running alongside writes,
-including O_SYNC and O_DSYNC writes, were about as fast as without
-the patch.
+Notes:
+    v2:
+    - Take a separate per-inode rw_semaphore, fi->truncate_sem, instead of
+      i_rwsem, as Bernd suggested. Cached reads no longer wait on i_rwsem
+      for writes and fsync.
+    - Reword the commit message, as Bernd suggested.
+    
+    Tested on User Mode Linux: without this patch, read(), splice() and
+    O_DIRECT reads racing a shrinking truncate can return bytes past the
+    new end of the file; with it they don't. Lockdep reports nothing with
+    this patch.
 
-> /* A read racing with open(, O_TRUNC) could return zeroes past EOF */
+ fs/fuse/dir.c    |  9 ++++++++-
+ fs/fuse/file.c   | 51 ++++++++++++++++++++++++++++++++++++++++++------
+ fs/fuse/fuse_i.h |  7 +++++++
+ 3 files changed, 60 insertions(+), 7 deletions(-)
 
-That's clearer, v2 uses it.
+diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
+index 020d30068..fada04d98 100644
+--- a/fs/fuse/dir.c
++++ b/fs/fuse/dir.c
+@@ -2494,6 +2494,8 @@ int fuse_do_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		if (WARN_ON(!S_ISREG(inode->i_mode)))
+ 			return -EIO;
+ 		is_truncate = true;
++		/* A read racing with truncate could return zeroes past EOF */
++		down_write(&fi->truncate_sem);
+ 	}
+ 
+ 	if (FUSE_IS_VDAX(inode) && is_truncate) {
+@@ -2504,7 +2506,8 @@ int fuse_do_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 			goto unlock;
+ 	} else if (FUSE_IS_EXTMAP_DAX(inode) && is_truncate) {
+ 		/* No truncate for DAX yet */
+-		return -EINVAL;
++		err = -EINVAL;
++		goto unlock;
+ 	}
+ 
+ 	if (attr->ia_valid & ATTR_OPEN) {
+@@ -2639,6 +2642,8 @@ int fuse_do_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ out:
+ 	if (fault_blocked)
+ 		filemap_invalidate_unlock(mapping);
++	if (is_truncate)
++		up_write(&fi->truncate_sem);
+ 
+ 	return 0;
+ 
+@@ -2651,6 +2656,8 @@ int fuse_do_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ unlock:
+ 	if (fault_blocked)
+ 		filemap_invalidate_unlock(mapping);
++	if (is_truncate)
++		up_write(&fi->truncate_sem);
+ 	return err;
+ }
+ 
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index f20982e2a..f9e865d9b 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -276,6 +276,10 @@ static int fuse_open(struct inode *inode, struct file *file)
+ 	if (is_wb_truncate || vdax_truncate)
+ 		inode_lock(inode);
+ 
++	/* A read racing with open(O_TRUNC) could return zeroes past EOF */
++	if (is_truncate)
++		down_write(&fi->truncate_sem);
++
+ 	if (vdax_truncate) {
+ 		filemap_invalidate_lock(inode->i_mapping);
+ 		err = fuse_vdax_break_layouts(inode, 0, -1);
+@@ -307,6 +311,8 @@ static int fuse_open(struct inode *inode, struct file *file)
+ out_unlock:
+ 	if (vdax_truncate)
+ 		filemap_invalidate_unlock(inode->i_mapping);
++	if (is_truncate)
++		up_write(&fi->truncate_sem);
+ 	if (is_wb_truncate || vdax_truncate)
+ 		inode_unlock(inode);
+ 
+@@ -1181,6 +1187,8 @@ static ssize_t fuse_cache_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ {
+ 	struct inode *inode = iocb->ki_filp->f_mapping->host;
+ 	struct fuse_conn *fc = get_fuse_conn(inode);
++	struct fuse_inode *fi = get_fuse_inode(inode);
++	ssize_t res;
+ 
+ 	/*
+ 	 * In auto invalidate mode, always update attributes on read.
+@@ -1195,7 +1203,17 @@ static ssize_t fuse_cache_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 			return err;
+ 	}
+ 
+-	return generic_file_read_iter(iocb, to);
++	/* A read racing with truncate could return zeroes past EOF */
++	if (iocb->ki_flags & IOCB_NOWAIT) {
++		if (!down_read_trylock(&fi->truncate_sem))
++			return -EAGAIN;
++	} else if (down_read_killable(&fi->truncate_sem)) {
++		return -EINTR;
++	}
++	res = generic_file_read_iter(iocb, to);
++	up_read(&fi->truncate_sem);
++
++	return res;
+ }
+ 
+ static void fuse_write_args_fill(struct fuse_io_args *ia, struct fuse_file *ff,
+@@ -1756,11 +1774,23 @@ ssize_t fuse_do_direct_io(struct fuse_io_priv *io, struct iov_iter *iter,
+ 		}
+ 	}
+ 	if (!cuse && filemap_range_has_writeback(mapping, pos, (pos + count - 1))) {
+-		if (!write)
++		if (write) {
++			fuse_sync_writes(inode);
++		} else if (fopen_direct_io) {
+ 			inode_lock(inode);
+-		fuse_sync_writes(inode);
+-		if (!write)
++			fuse_sync_writes(inode);
+ 			inode_unlock(inode);
++		} else {
++			/*
++			 * Reached from fuse_cache_read_iter() with
++			 * fi->truncate_sem held.  fuse_sync_writes() needs
++			 * i_rwsem, which a truncate holds while waiting for
++			 * fi->truncate_sem, so wait only for writeback of
++			 * this read's range instead.
++			 */
++			filemap_fdatawait_range_keep_errors(mapping, pos,
++							    pos + count - 1);
++		}
+ 	}
+ 
+ 	if (fopen_direct_io && write) {
+@@ -1943,6 +1973,8 @@ static ssize_t fuse_splice_read(struct file *in, loff_t *ppos,
+ 				unsigned int flags)
+ {
+ 	struct fuse_file *ff = in->private_data;
++	struct fuse_inode *fi = get_fuse_inode(file_inode(in));
++	ssize_t res;
+ 
+ 	/* FOPEN_DIRECT_IO overrides FOPEN_PASSTHROUGH */
+ 
+@@ -1950,8 +1982,14 @@ static ssize_t fuse_splice_read(struct file *in, loff_t *ppos,
+ 		return copy_splice_read(in, ppos, pipe, len, flags);
+ 	else if (fuse_is_passthrough(ff))
+ 		return fuse_passthrough_splice_read(in, ppos, pipe, len, flags);
+-	else
+-		return filemap_splice_read(in, ppos, pipe, len, flags);
++
++	/* A read racing with truncate could return zeroes past EOF */
++	if (down_read_killable(&fi->truncate_sem))
++		return -EINTR;
++	res = filemap_splice_read(in, ppos, pipe, len, flags);
++	up_read(&fi->truncate_sem);
++
++	return res;
+ }
+ 
+ static ssize_t fuse_splice_write(struct pipe_inode_info *pipe, struct file *out,
+@@ -3272,6 +3310,7 @@ void fuse_init_file_inode(struct inode *inode, unsigned int flags)
+ 	fi->iocachectr = 0;
+ 	init_waitqueue_head(&fi->page_waitq);
+ 	init_waitqueue_head(&fi->direct_io_waitq);
++	init_rwsem(&fi->truncate_sem);
+ 
+ 	if (IS_ENABLED(CONFIG_FUSE_VDAX))
+ 		fuse_vdax_inode_init(inode, flags);
+diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+index f741c31ea..5168b8a67 100644
+--- a/fs/fuse/fuse_i.h
++++ b/fs/fuse/fuse_i.h
+@@ -193,6 +193,13 @@ struct fuse_inode {
+ 
+ 			/** @direct_io_waitq: waitq for direct-io completion */
+ 			wait_queue_head_t direct_io_waitq;
++
++			/**
++			 * @truncate_sem: Read/write semaphore held exclusively
++			 * by a truncate until i_size and the page cache are
++			 * updated, and shared by cached reads
++			 */
++			struct rw_semaphore truncate_sem;
+ 		};
+ 
+ 		/** @rdc: readdir cache (directory only) */
 
-Daniel
+base-commit: 485cabb01826ac645a668ca4b652a527142bd063
+-- 
+2.47.3
+
