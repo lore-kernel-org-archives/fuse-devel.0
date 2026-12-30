@@ -1,50 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.75.121.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798615712;
-	b=bCCHIPC/l7DHkc+sTkD9iOdlfKfoOASWrIFkiTknj+YxRXgzUf0q28/oM5SMDK8rPScw
-	 BGNV7ZJjdx+DGm48caeVcMy1Uqt/ssWwdqMUuNER0JM2he6xbVeRUnVMKwyqDGLeJBqaY
-	 zMYqVEZIZ74L+nXJySYw84HYJbLtNJ8xiPoPxWDrEJeDYqbixhtDmZgI4cTk4LDY51lK9
-	 EYB1O+OyD6U99qmjSzwyPStVR5kM4ukElCi0tFaU/q1aKYZ1/QPOHNGm5M6BdNkoJPC6Y
-	 j96SuYVmRgse+QV4PaucVXM5lBbf6kjJutRBKY2OYXyzsWp3Is54Qx057NC6UBtP81A==
+	t=1798641193;
+	b=phAPztmoNIcPgpLcRLgbu7sYVnFBLMWwoqDj1taUvlZizTowaGluAwimQZL9Oy4W//Vc
+	 R7qOT+ZKkFtSASjFKbNYdIL3638NlH6Kc35owpa1GzwhyFZkXyYKWOSZVQ/GQCwsQoQVp
+	 XY/FCVLdclesymztns++YpFKD5DqiHTjaFVHk32LMrx6HJ+emfl9XuL6FEtCMWWwlZq2H
+	 6HInU//qodkuqlzYcxGH/euL4MiljPSQZaiat7P3ZbzbfWlyDoeW+1awaATaIoGrcztje
+	 cOakKNsxav1IITqQPmW6NLZm1LZFajXHtxf5RmvQT5RLlR3/93ruIQ4buyvToBbpGzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798615712;
-	h=DMARC-Filter:Message-ID:DKIM-Signature:Date:MIME-Version:Subject:To:
-	 Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rosieuXHEi/1LEo6dC5F/1miCR8hgiuOTM0mEEo3uhY=;
-	b=4z2Pg0zBOU+e/V3JBVzmiRWFua+D1AbRs3fk5+rn0uapF2XbD0hhGfj0TBxuNmf7vAwB
-	 IyKf+qNcpcDEG9h5cRqBh8O2IBBCaOo20Oc6hYF+8dJa8SQ8wp+Dwbyp/20/kffMeW/Tx
-	 mBSAflIOrvdrGMXt+YZbxTW8BuzeO6xfpzx+ctUNtKjMuQy4f6gn5bva6VuqhNG9AtZOE
-	 A+sJB81zz2nMscRRJxTjr8yiH66Fk6yPF58d/7exAWRmClNGyxIeTqBvLc/RgkTWQ6nMG
-	 Dy7iuIyJXTXXt0eYxVIqXmf9sYPrCyUjypNSlkZmcpWXQyvP5oEo1jQafO/xrQq976g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641193;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=2G+FUmae82ojS46duYWNegSXFPzN7AKKb1ttsKu7TLo=;
+	b=1zoB1hUzH8E0yUXoDUB0slEKRtyJYKp5PyJamrWPrw9DDLpT/dqbeU2uhOWiln1fy1y9
+	 QcJw2ZT+7QnVRpHOh4vNdfm1lwPZHorNndWzTP5ZyMoTz0IyR8yjds8LJYyu1k/XRjZ8B
+	 4K7Jcsw3RIsPB7njaXurF3zWhgR1BmJZbUeSS9cxRIG0mkU9OzrfXZw5KyLs0SZzX0afp
+	 3/9iw84Bx0rbNUyigrY7e06/c//yj//Aqkar1CZL21i/1gqY7aQ+CZbSvbGqBZ34Vw8z/
+	 3eMdYEdylw5D+WGt8zQKwvvQ7yVHBpkQAX1G5H1F0ojJbRrlEkai0yZInfFTCXl9oHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fmap.me;
-	spf=pass smtp.mailfrom=fmap.me;
-	dkim=pass header.d=fmap.me header.i=@fmap.me header.a=rsa-sha256 header.s=mail header.b=jj6xV6xJ;
-	arc=none smtp.remote-ip=51.75.121.85
-Received: from fmap.me (fmap.me [51.75.121.85])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qILv6epU;
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D3D606A335
-	for <fuse-devel@lists.linux.dev>; Wed, 30 Dec 2026 07:28:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D3D606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fmap.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fmap.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A97B606A31F
+	for <fuse-devel@lists.linux.dev>; Wed, 30 Dec 2026 14:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A97B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fmap.me header.i=@fmap.me header.a=rsa-sha256 header.s=mail header.b=jj6xV6xJ
-Message-ID: <d6f6618c-42e6-4976-8366-2ce111166cf1@fmap.me>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fmap.me; s=mail;
-	t=1798615703;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rosieuXHEi/1LEo6dC5F/1miCR8hgiuOTM0mEEo3uhY=;
-	b=jj6xV6xJExfNvpHdz0HWMmi3DZX3AGzf+1BStT6ENq3qMQCasM+vJP0EpGZxu2+tvVYiLT
-	WhgU7SmMTbs+1pQtbntSYE65j/Askao3P20YVDqE6rnxcHDh8jzyrBp9r2CLKKaz+iEbZr
-	H4o4cwAZV4gYmg/vmkLM7Vkn3grMuag=
-Date: Wed, 30 Dec 2026 14:28:18 +0700
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qILv6epU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798641193; x=1830177193;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=2G+FUmae82ojS46duYWNegSXFPzN7AKKb1ttsKu7TLo=;
+  b=qILv6epU6zKM/qCV+wKgFZnqNbtZ8zxFn8VyrZYEiII5ld6HT7lEI+Nr
+   nZCVgILyZyeKubU+la1jbukmgzxvcCbqPAXpeKnOGN09ewDGQHUAB2lvM
+   aNXgdOWvZ1LKJw40oeyMAZHJJbyuIGMH8WiEJQgHdU+XZvI1rh54yRBk1
+   g2arC96B2uR4vVxp/VgwJW11s+KRegrpvKvZtkzQuZnLFhnBJfYgR040e
+   iiIwDjdDy45ko9WB7YVkt6eIYcmbw1iYB6ZVfQxeLe/gjjAeB06+WzPCp
+   UAWgmcKR47u6j2H1fRML5dVWGWYu1nsVSwZDxIMSh3ZOCAQTmoaHzxudw
+   A==;
+X-CSE-ConnectionGUID: ssD5R49mRWib6Y1PT4jl+w==
+X-CSE-MsgGUID: u/sbg7K1SnOYuGNL3PT/nA==
+X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
+   d="scan'208";a="38458056"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 14:33:12 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:6290]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.5.24:2525] with esmtp (Farcaster)
+ id d239711f-0b0b-4f26-a5be-50645ce0968c; Wed, 30 Dec 2026 14:33:12 +0000 (UTC)
+X-Farcaster-Flow-ID: d239711f-0b0b-4f26-a5be-50645ce0968c
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Wed, 30 Dec 2026 14:33:12 +0000
+Received: from 7cf34ddbb23f.amazon.com (10.1.213.26) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Wed, 30 Dec 2026 14:33:10 +0000
+From: Daniel Rubinstein <drrubins@amazon.com>
+To: Bernd Schubert <bernd@bsbernd.com>, Miklos Szeredi <miklos@szeredi.hu>
+CC: <fuse-devel@lists.linux.dev>, <linux-fsdevel@vger.kernel.org>, Jimmy Zuber
+	<jamz@amazon.com>, Joanne Koong <joannelkoong@gmail.com>
+Subject: Re: [RFC PATCH] fuse: take i_rwsem in buffered reads to exclude truncate
+Date: Wed, 30 Dec 2026 09:33:01 -0500
+Message-ID: <20261230143301.57482-1-drrubins@amazon.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <65af647a-3689-4d60-aedf-775b1e96e699@bsbernd.com>
+References: <65af647a-3689-4d60-aedf-775b1e96e699@bsbernd.com>
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -54,26 +84,39 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [fuse-devel] Debugging a stale kernel cache during file growth
-To: dorian hoevelmannn <dori.hoevel@gmail.com>, miklos@szeredi.hu,
- willy@infradead.org
-Cc: fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- linux-mm@kvack.org, amir73il@gmail.com, shawnq1@163.com
-References: <CANNEG3VfEAuGDUk=pqWjLKSGfieTr-WV+G6L48F4FsZ_B7-B9g@mail.gmail.com>
-Content-Language: en-US
-From: Nikolay Amiantov <ab@fmap.me>
-In-Reply-To: <CANNEG3VfEAuGDUk=pqWjLKSGfieTr-WV+G6L48F4FsZ_B7-B9g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 12/27/26 01:26, dorian hoevelmannn wrote:
-> The change in fs/fuse is close to Nikolay's patch from April.
+Thanks for the review and the pointers on description style.
 
-For what it's worth, my quick update. We can indeed also reproduce this 
-issue with mmap→fstat (https://github.com/abbradar/fuse_growtest). I 
-have an LLM-generated fix for that, but I didn't yet wrap my head around 
-it — I need more time to build an understanding of how the kernel page 
-cache works. I'm all for pushing partial fixes that at least cover `read`s.
+On 12/25/26, Bernd Schubert wrote:
+> It could actually retry the read once for FUSE_I_SIZE_UNSTABLE or
+> read end > i_size?
 
-Nikolay.
+I tried that and still got zeroes, because the retry can run before
+the truncating thread handles the FUSE_SETATTR reply and sets i_size.
 
+> Feeding the problem to AI, it suggested a truncate semaphore
+> in struct fuse_inode, with some deadlock handling needed.
+> [...]
+> What do you think?
+
+I think the truncate semaphore approach works best. It fixes the race
+without making reads wait for writes or fsync, so concurrent reads
+and writes on the same file don't become slower.
+
+> I think where the patch could introduce a perf regressions is
+> O_SYNC/O_DSYNC, and reads in parallel to writes.
+
+Yes, the original approach had this problem. In my tests with the
+truncate semaphore approach, reads running alongside writes,
+including O_SYNC and O_DSYNC writes, were about as fast as without
+the patch.
+
+> /* A read racing with open(, O_TRUNC) could return zeroes past EOF */
+
+That's clearer, v2 uses it.
+
+Daniel
