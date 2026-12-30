@@ -1,84 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549796;
-	b=qPYSn0kU/aHd2EctsQ6KEylptN8CiGDH8/5zgX8A3cSKHjgtje78iN5hifa5i/t1Z9Cf
-	 Idsq2kiKuqq/nfpVnOr79ckLkyxn1hSXsyluppxKFsyfvfeP4/Ew7hIOShz6RiKl4EKA9
-	 BPEjBa6jRSQ081EYmtBkwBpNiffI9SqY6hdYGe/neG7lWLwuyRL5o6LHqPRjskhn2tbq6
-	 j6CUcvdXUssuZoLDDcQSqQTdJ+2OKdACWjEb6UfhwYOeng2KyzRvYIU2UZrRq/kRobL56
-	 j8P45Vn1BCdKD16KTREUGnxhlagbmWTd8P5Rz+3wpH5rloxh9jIZCm6srxmcwBxM5GA==
+	t=1798597313;
+	b=zkU4LUxz0d8gkifCm4fu57ZFg8e/aG6T5XBOXrfiJAxH0vmd/xNxEfmdX0lfwKcJpowI
+	 44nKLcJsGvV96pJ+Afh3CpAOf+c7BMQTVKEvMT+5X9LiGO68oDBgr1aVzw5jLKWD5mW+Z
+	 PwsdHBgJag3j8wRmivkJatpuHHxy7gVIq4A6v+E2rs3Ej4Zh0IJa3G+DWREz5jzQFm3ee
+	 VZzTa50up9wH7RbFBTzT1ZHAOt9Qz0tVKqHeKofqAUfsygzHzO/liYmWtqIefSlqtqlLa
+	 awOSXN3A83pU2fV+uWSsRO2KeLDJWma4HKHQRA6lDcTIzQkVYH8fpBHbbLaqpaBNZRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549796;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798597313;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tnvgmcDjER3P4IaGwfQBZzG8KDhvB5knsY2bxxW3xoI=;
-	b=xXOPpDS78/WyvfXGNji4PrAVzEhVXW2nPUCQhP46PC17s0L5BgcU/V9HKvxcPNN3QwBQ
-	 qkmUh4DTeirbw6irh5IiusyQX1ThT3/F0cFI3D/xzIF9wkCP9NBb9Hta1s2N65zFIpcJF
-	 6JB5j77FcqlE1ECMho45YGGvf0tOYayoGOl4ie0oouj+xII5eeiU3R6Ix7Np26v9BsCVy
-	 OAxNUdhVsyTIz1BV67G0o2bSO+SoHCWgJO8zcEa+UHnQ8LtnE2Sj9LkLEvGUecFgUASXu
-	 USjaFkubX2F/JLZTqHKBDz+QsiuSQO8HWNj7WI+5opSWZeToFEZF12kPsJW68zrmAHw==
+	bh=iFAOxyDXgWkn9xSyRPrlThpBJoIlQOTQgIWZc6DAo1k=;
+	b=2w6vhtp4tPj6jcgIFc2UKzs2161l4PvDv0vPwQk+xry0hjc6QzIMkyTWP9kq1byQjV0J
+	 weFN3q1Z90wd/4VEE8eEJV/oxzCAFVP42xEkObcBE2Aqh7dJRgNKGV/HI/+WV57ccz0Hb
+	 Ox92tBIcnnexvaWMJttdG2bNlBaRAROmDX/3DYWzuLxx2ItIATKR2jaZeZpuJO9WZbzON
+	 iCVqKighxqePWMDodaUjjXllNThdz5rD7ndBRoO2QMb9HLDXczIwPG4uv2o2rRdHt44pL
+	 D6A8VQZFxeveyvLpBekNh8FdgH2AF0AIiPiHhMiimgIJvGyhRsJyJEJXK72cFccn3Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdmK8yBG;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6C5606A330;
-	Tue, 29 Dec 2026 13:09:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A6C5606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 1e217b24038911f29a56ed5b684f684d-20261229
-X-CTIC-Tags:
-	HR_CC_CHARSET, HR_CC_CHARSET_NUM, HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME
-	HR_CC_NO_NAME, HR_CHARSET, HR_CHARSET_NUM, HR_CTE_8B, HR_CTT_MISS
-	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_SJ_LANG
-	HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE, HR_SJ_PHRASE_LEN
-	HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME, IP_TRUSTED
-	SRC_TRUSTED, SA_TRUSTED, SA_EXISTED, SN_EXISTED, SPF_NOPASS
-	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS
-	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:65736c84-5204-4c32-bc26-110dc1e78cb3,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:65736c84-5204-4c32-bc26-110dc1e78cb3,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:64afac1c06ba3f7071560090d0e16590,BulkI
-	D:261229210948BNB9Z2X6,BulkQuantity:0,SF:17|19|38|66|78|102|127|136|153|86
-	5|898,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2|1,URL:0,File:nil,RT:nil,
-	Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BR
-	R:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_IBB
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 1e217b24038911f29a56ed5b684f684d-20261229
-X-User: liwang@kylinos.cn
-Received: from computer.. [(116.128.244.169)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1426875383; Tue, 29 Dec 2026 21:09:45 +0800
-From: Li Wang <liwang@kylinos.cn>
-To: Miklos Szeredi <miklos@szeredi.hu>,
-	German Maglione <gmaglione@redhat.com>,
-	Vivek Goyal <vgoyal@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA3E606A335
+	for <fuse-devel@lists.linux.dev>; Wed, 30 Dec 2026 02:21:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA3E606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdmK8yBG
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so4519737a91.3
+        for <fuse-devel@lists.linux.dev>; Tue, 29 Dec 2026 18:21:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798597312; x=1799202112; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iFAOxyDXgWkn9xSyRPrlThpBJoIlQOTQgIWZc6DAo1k=;
+        b=VdmK8yBGt9kmbRTAfU6E8tfpYMA3peArM0xUu+JkRXKYaby+Bbq1pmo68dg+GBbwOh
+         BkGlr/Fj5EAyl9rpc6B92gELOJR1+vTMh2FRwGSEQ98TS7rShMihvBbVIrA5dFlcPKUK
+         RmGagOYgIAUWNuQr8Rv5sh3mOCgUeSPLcObFp3blhGrzk/G3NYetNi1nY3mykA3Vmeh5
+         aPcG/N0inBuewaChgNSDUJPLB/UksL18IAtxtd97f1jwOaPG8Bf8qi/wdmIdn/jyoP7B
+         RatJBuLBwGrtD1gHSjojV2rKbU92spgtuyV6gI5f/Hq4mVWolZIWw5HPlmDWi7btTJtK
+         ENlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798597312; x=1799202112;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iFAOxyDXgWkn9xSyRPrlThpBJoIlQOTQgIWZc6DAo1k=;
+        b=dtfx+chDU2wenoiUa/nSYUtR0Yn01rIuFFuzWpn9tEdzvVcMjNk29FDRIue/raGtl9
+         M9MepOeb9kvXfMPwGLrHmfzSliO4BphORvvoOZIA0groyxQfnfCue13IzXCkC57cfQaR
+         Rme76yuZYtsZUYMKaKG8d1+kNoxSmqfR5kPnbOXG/Rm9BwC/mSUVi91XTx2GWVaooolT
+         TcD0i0w/oJI4GGtcKBTp0oOJgNU8mx8Nw+71cwhjXuYl52eNCPZRJIdAp6V/EaDoqboM
+         9lebR4P+grYoeoFbpWGVOefDbO+oTyCLIquqPRCBY/epXTC30v+Dm9QMT/1fRmzfBlW4
+         ZrDg==
+X-Forwarded-Encrypted: i=1; AL+hErG6b6iIp1wrm809tgnq9DaVprsAJyFIMvMlVGNSB407+Jx/o1kEe3mpPW0z4A+vl9Ikzo393PuPOUx3@lists.linux.dev
+X-Gm-Message-State: AB4q+uEHokwER2uPVPbJS1JEUWXcclXDBIYQyyl/3GhUlVhnajMDE1MD
+	Aq9RgBtJ4krUYs2vDubUQPzTIL3pQBnInU8lrLqWmKKp5lwgEiYAxBCt
+X-Gm-Gg: AZFdTZezEbjLAcgX8OjJWPZs3h+gB4lTMF0oP/OL0ZRR+aiQy92C7bMfpA56GA0Ulnc
+	tg3fXZFzCFF1qMVKVHveRENfH2MWmGgRMzqqJakeyG6nuz9FcgVX7cctdl6KqtWOSsFpEK9Rs52
+	xZqODNfcrYP2iD6lQqYkBhDIqLv+81QHiPHaAe/nn4z6hqRaVULxomYOmaZ4NAr3GSvv34renzC
+	Ueo8iTm/PVEbqRwh1y7RhQKAC66Fj+mKk979GA8M1YhYIyj4Vo5X1PuQljYcVtXrKUKqW8FnHyo
+	hJE5z+Ycbuvx2N47jjn2xq0XOMYXnLeBs3AgKGl2PqRagFVujyfibwAnZQcPDzueAcr1tqaRfEc
+	iqixV0n7eiP71Uo5YKHjHITIkeaYovb+0a7sYoiviaabOWEP/jyopMQei075JbwFGljPQTI2Yzm
+	0oXNUdwPey9gk1bfhYKb8b/3h5efGqMuvQCr2a1yqBGY694a88dNJj//Ryavn5MIE1oOKp55rjS
+	sHzNQiNa1kP63W9CPXDJKHjZMXwB76QrgUfBasrLBxk+q9B2L5um0xIjtM8+X8VvU6LEhrhza7M
+	egL/JtZLf07pvZd3p3pazqgOHeK/kilW2omBM+82mbTEKxIGYC+/GeWy
+X-Received: by 2002:a17:90b:4d0b:b0:3b8:adaf:db13 with SMTP id 98e67ed59e1d1-3bbbb6b5841mr19551555a91.30.1798597312513;
+        Tue, 29 Dec 2026 18:21:52 -0800 (PST)
+Received: from han ([114.202.204.10])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm52145822a91.8.2026.12.29.18.21.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 18:21:52 -0800 (PST)
+From: Heesoo Han <crowndaisy76@gmail.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: Joanne Koong <joannelkoong@gmail.com>,
 	fuse-devel@lists.linux.dev,
-	virtualization@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org,
-	virtio-fs@lists.linux.dev,
-	Li Wang <liwang@kylinos.cn>
-Subject: [PATCH] virtiofs: Do not verify response for no-reply requests
-Date: Tue, 29 Dec 2026 21:09:18 +0800
-Message-Id: <20261229130918.60906-1-liwang@kylinos.cn>
-X-Mailer: git-send-email 2.34.1
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] fuse: split large folios into per-page pipe buffers in fuse_ref_folio()
+Date: Wed, 30 Dec 2026 11:21:47 +0900
+Message-ID: <20261230022147.1259-1-crowndaisy76@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -90,49 +98,137 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-FUSE requests that do not set FR_ISREPLY never map fuse_out_header or
-reply payload into the virtqueue in virtio_fs_enqueue_req().  For example,
-the FORGET requests sent by fuse_force_forget() complete with a used
-length of 0, and req->out.h.len is initialized to 0.
+Commit 394244b24fdd ("fuse: support copying large folios") converted
+fuse_ref_page() into fuse_ref_folio() by placing &folio->page into a
+single struct pipe_buffer with folio-relative offset and count.  Since
+commit b46e09667411 ("fuse: enable large folios") enabled large folios
+for FUSE mappings (when CONFIG_TRANSPARENT_HUGEPAGE=y), offset can be
+>= PAGE_SIZE and count can exceed PAGE_SIZE when splicing FUSE_WRITE or
+FUSE_NOTIFY_REPLY requests from /dev/fuse.
 
-virtio_fs_requests_done_work() currently runs virtio_fs_verify_response()
-on every completed request, so these no-reply FORGET requests trigger
-"virtio-fs: response too short (0)" and are marked -EIO.
+This violates the struct pipe_buffer single-page invariant (compare
+splice_folio_into_pipe() in mm/filemap.c):
 
-Skip virtio_fs_verify_response() when FR_ISREPLY is not set.
+1. On CONFIG_HIGHMEM or CONFIG_DEBUG_KMAP_LOCAL_FORCE_MAP kernels, pipe
+   buffer consumers that map buf->page with kmap_local_page() -
+   including FUSE's own fuse_copy_do() during fuse_dev_splice_write()
+   and drivers/char/virtio_console.c:pipe_to_sg() - map only a single
+   page and access out of bounds beyond the kmap mapping.
+2. On all architectures, referencing a multi-page folio in a single
+   pipe_buffer slot packs up to folio_size(folio) bytes per slot,
+   bypassing pipe->max_usage * PAGE_SIZE capacity limits and
+   pipe-user-pages accounting (for example, splicing four 128 KiB
+   FUSE_WRITE requests queues 524,608 bytes into a 256 KiB pipe).
 
-Fixes: 68b69fa0edb2 ("virtiofs: add FUSE protocol validation")
-Signed-off-by: Li Wang <liwang@kylinos.cn>
+Split [offset, offset + count) into per-page pipe_buffer entries using
+folio_page(folio, page_idx) with offset < PAGE_SIZE and
+offset + len <= PAGE_SIZE, checking pipe->max_usage against the total
+subpage count and acquiring one checked folio reference per pipe buffer.
+
+Fixes: 394244b24fdd ("fuse: support copying large folios")
+Cc: stable@vger.kernel.org
+Signed-off-by: Heesoo Han <crowndaisy76@gmail.com>
 ---
-Reproduction: in a virtiofs mount, create a directory with a few hundred 
-files, then write 2 to /proc/sys/vm/drop_caches so the dentries are gone. 
-After that, run concurrent stat() and readdir() on that directory: LOOKUP 
-and READDIRPLUS overlap, d_alloc_trylock() fails with -EWOULDBLOCK, and 
-fuse_force_forget() sends a no-reply FUSE_FORGET. dmesg then shows 
-virtio-fs: response too short (0).
+Testing:
+- Base tree: torvalds/linux ec4bfec84a86.
+- Compiled cleanly with W=1 on x86_64 (CONFIG_FUSE_FS=y,
+  CONFIG_TRANSPARENT_HUGEPAGE=y, CONFIG_KASAN=y, CONFIG_UBSAN=y,
+  CONFIG_PROVE_LOCKING=y).
+- scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks
+  (excluding UNKNOWN_COMMIT_ID on shallow clone).
+- A/B test with a 512 KiB buffered write (FUSE_WRITEBACK_CACHE,
+  max_write=128 KiB, CONFIG_TRANSPARENT_HUGEPAGE=y) spliced from
+  /dev/fuse into a 256 KiB (64-buffer) pipe without draining between
+  splices:
+  - Unpatched ec4bfec84a86: 4 writes queued, FIONREAD=524608 > pipe
+    capacity 262144 (each 128 KiB large folio occupied one pipe_buffer).
+  - With this patch: bounded at FIONREAD=131152 <= 262144, all 4 writes
+    (524,288 bytes) completed with 0 byte mismatches.
+  (Test program available privately to maintainers upon request.)
+- Ran tools/testing/selftests/filesystems/fuse/ raw /dev/fuse selftests
+  (atomic_open_test, invalidate_reval_test, unlink_reval_test,
+  revive_removed_dir_test, write_extend_eof_test,
+  writeback_short_write_test, test_syncfs: 83/83 subtests passed;
+  fusectl_test skipped due to absent libfuse3/fuse_mnt) in QEMU/KVM
+  with CONFIG_TRANSPARENT_HUGEPAGE=y and zero KASAN/UBSAN/lockdep
+  warnings.
+- Not tested: dynamic crash reproduction on 32-bit CONFIG_HIGHMEM or
+  CONFIG_DEBUG_KMAP_LOCAL_FORCE_MAP, and libfuse3-dependent selftests.
 
- fs/fuse/virtio_fs.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Disclosure (Documentation/process/generated-content.rst):
+- Initial code audit of fs/fuse/, patch drafting, and test harness
+  drafting were assisted by an LLM coding assistant (Antigravity/Gemini);
+  all analysis, diffs, and test results were manually reviewed and
+  verified by the author.
 
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index d247a02cdca9..253bc1206dbc 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -885,9 +885,11 @@ static void virtio_fs_requests_done_work(struct work_struct *work)
- 		virtqueue_disable_cb(vq);
+ fs/fuse/dev.c | 39 ++++++++++++++++++++++++++++-----------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
+
+diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
+index e6a9aab17..5c8169bc1 100644
+--- a/fs/fuse/dev.c
++++ b/fs/fuse/dev.c
+@@ -1110,30 +1110,47 @@ static int fuse_copy_do(struct fuse_copy_state *cs, void **val, unsigned *size)
+ static int fuse_ref_folio(struct fuse_copy_state *cs, struct folio *folio,
+ 			  unsigned offset, unsigned count)
+ {
+-	struct pipe_buffer *buf;
++	unsigned int page_idx = offset / PAGE_SIZE;
++	unsigned int page_off = offset % PAGE_SIZE;
++	unsigned int nr_pages = DIV_ROUND_UP(page_off + count, PAGE_SIZE);
++	unsigned int i;
+ 	int err;
  
- 		while ((req = virtqueue_get_buf(vq, &len)) != NULL) {
--			if (!virtio_fs_verify_response(req, len)) {
--				req->out.h.error = -EIO;
--				req->out.h.len = sizeof(struct fuse_out_header);
-+			if (test_bit(FR_ISREPLY, &req->flags)) {
-+				if (!virtio_fs_verify_response(req, len)) {
-+					req->out.h.error = -EIO;
-+					req->out.h.len = sizeof(struct fuse_out_header);
-+				}
- 			}
- 			spin_lock(&fpq->lock);
- 			list_move_tail(&req->list, &reqs);
+-	if (cs->nr_segs >= cs->pipe->max_usage)
++	if (cs->nr_segs >= cs->pipe->max_usage ||
++	    nr_pages > cs->pipe->max_usage - cs->nr_segs)
+ 		return -EIO;
+ 
+-	if (!folio_get_checked(folio))
+-		return -EFAULT;
++	for (i = 0; i < nr_pages; i++) {
++		if (!folio_get_checked(folio)) {
++			while (i--)
++				folio_put(folio);
++			return -EFAULT;
++		}
++	}
+ 
+ 	err = unlock_request(cs->req);
+ 	if (err) {
+-		folio_put(folio);
++		while (nr_pages--)
++			folio_put(folio);
+ 		return err;
+ 	}
+ 
+ 	fuse_copy_finish(cs);
+ 
+-	buf = cs->pipebufs;
+-	buf->page = &folio->page;
+-	buf->offset = offset;
+-	buf->len = count;
++	while (count) {
++		struct pipe_buffer *buf = cs->pipebufs;
++		unsigned int part = min_t(unsigned int, PAGE_SIZE - page_off,
++					  count);
++
++		buf->page = folio_page(folio, page_idx++);
++		buf->offset = page_off;
++		buf->len = part;
+ 
+-	cs->pipebufs++;
+-	cs->nr_segs++;
++		cs->pipebufs++;
++		cs->nr_segs++;
++		page_off = 0;
++		count -= part;
++	}
+ 	cs->len = 0;
+ 
+ 	return lock_request(cs->req);
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-2.34.1
+2.53.0
 
