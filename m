@@ -1,83 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728077;
-	b=Fufs8YN8UIJYr6RuPL8+rhWyg0kkHxmKa5yw3CGsVyEoaSGCxZWxgyBuyeDqCJWguPfu
-	 npKuyGSM2aRhkdoysDCI4f7yzMA/4b1liEKd0+gHYFqznAuAdIQhWv44W+h98owLcRAt9
-	 U4n27frb5dQpYZNOJpV5mJlaj5AMFSHvmamX4MtSvU0xyRKvJIPNYZc8MInxBGIigvONI
-	 AzMBmN7cAItNkkEzrYyNMrKeUWGGE4RVLLuv22TGUks4pe7/H/TJIywS8iOiIF7sUUCYy
-	 /5c55V0Envwd4Fe6il9oPRB+sdg4ggUDfZvwNu6DI+Jy+zwEmiGQg7I8FX+oeM/o5dw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728077;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Content-Type:MIME-Version:From:To:Subject:Date;
-	bh=YQAWN1Fvk/T9rkoiLQenoDqYNctMmBoq8l/4fQWdbuw=;
-	b=ieTjGVQCLUZxw3McyuXwOG6jrvuA4/lzgrmH07a432kER/7ZpgCdgNZ4tIZvE0C16qR+
-	 FQIut4yQt/p4RbXcA2Zmf7g5ZasCFSAVlBgCCAWKYw2EImXrbtEjlyVZuvFD+PGZv3Qff
-	 y/MWAVCceqoCqqqQ7Nyhvl1wTQRKOb6RB3YRhBEQDQvMjXc9hR6q1Mh68SSJYDtbhiZFB
-	 WqGtrBTKud89oZAVvANPH6XZOomJIHfQklRmht4sgbQp1OZnsGgxnVmBROfI3aQsy6feC
-	 pzNBkKqchHE9TpF/pv+EqKo0hW3FqDlt4emqYu/8Mm/ID2lgKIQxPyz1mVgwsFJchKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=diPuddpX;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798835242;
+	b=oaxIK386nZ/lfyy+cWCcoudnSXQ8qigHqKSsIQ/WEHV5rdjUNC2FZMpm3LfiTp2LFcP3
+	 Kwo7LR6EhiXOaxvdyiwB1H8MlGB+ryHlTrXpa2VcRVGnTUdkn0otYuAi3cU2TfBeY2Wim
+	 dMsUP5lZkVoPSCSXuxkqwwfKXi8prDMOx1R2aOnoLXkkDkMiyNt5uC7RMTSa2iOtTiPtk
+	 4c3mLMCl7xgorzS4FE++VqmT5qGbOT6koDM2ltqyyxlGPK4PbDD/J9am9XefydTONxojy
+	 treyAOCIHl/p2PN8EXkNF5otgCAp+y8PfNZPtocBdnixU/5pEgWZsnga451GMp01uEQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835242;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IAdVV8WJGTB9snzJmGbCgheYebPv8EY5xAV9o85ikKI=;
+	b=doWEJhsB4dg9Mm0nRwxQvV39J0OHL8HLmyGISl8JUfEHQmysPdxIqolRBRlu1O6K/hqo
+	 3qrv8ukyqij+rDbzd1wpk4GLVWW5JKqMhGyjQKx1GmHznlEgOyzwdl9bNe/t4AIYU+TCZ
+	 voFo7uXLbAH8JKDep0gEh38gB3+oSLmYPlg8qf2mMN0SNgtO/Hh3c9yNsqTDO//jUU2iN
+	 ZLuxPSCAr/5B8iMQhk1KLdHoKDGVbUSar0UNWq2wiwhyc9oxBpYzaT+JkD5NhWUc1jEd4
+	 2qJNljPMghDu4eSrQv8+R9JyMRlSGFPrZje0fdpsHHxqOfsf1d77UX6iRlgfUXseRIg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCtZeWjO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F26606A31F;
+	Fri,  1 Jan 2027 20:27:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCtZeWjO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798835241;
+	b=MlowyGk3DmnL4UtDx//OwyW0SLTxFFIUJYnOObsarn8/On0ODCxLHOir0b4Xv5g03LJZ
+	 jSyKSX3Uig1iTM9l6vD3Ric7ZegRsAWr4FQNSZuJtasPop9rXyV1URGlixTawV4GeZ/UJ
+	 /+GCGt64+AaYluDIzSZ3VOSKuMVlqeMIfJDd7YzHj8mHNqX2sWwCg9FpeP+F3/aDQpKM0
+	 nrm2XN8NdRk47Hf72idrgqkM7mOxXrN3kvHabCI3nnFmG/LipXELoyfHr07/w9PqS8g2F
+	 oqC76y+jkcsEBEvddJ2n0wXzp2MO1TZufhYWbdUb3LTwMoBIsvDBAGB18d46IbejBww==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798835241;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IAdVV8WJGTB9snzJmGbCgheYebPv8EY5xAV9o85ikKI=;
+	b=FwbEb+g3L8fVdTTnNlSA+brQmahMyDZPYX+tZpgkTwCIoOuOaxh3j+X9bPJf2Xl0TrgW
+	 gGjx5D/0ZApxed30C6mWLfkOqle4YGTt+fpLWjRlPvQznZkd2oYphIkXkx7U48tTxezbG
+	 Cxqv+tTy/D5PtfOY10ht0x9h1X2cpvNaXd84CIyFg/1D1mQ/K/A8a2V4BcRkqsCpCtzjt
+	 lw1KTiTy8LNxflH4AM4/aX6Y628y0xrpNcU7mi0TJT/BDwMJlvYwojcorXu1ftnQiM2m9
+	 A3SiFKtsKSy9NvCVqJaiuYqUQmTK0zTrv4ayjNGPwC/WBCH3ZBw1gCjWwbHt3z7psQA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC92606A31F
-	for <fuse-devel@lists.linux.dev>; Thu, 31 Dec 2026 14:41:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BC92606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=diPuddpX
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so3709383b3a.2
-        for <fuse-devel@lists.linux.dev>; Thu, 31 Dec 2026 06:41:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798728076; x=1799332876; darn=lists.linux.dev;
-        h=date:subject:to:from:mime-version:content-type:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=YQAWN1Fvk/T9rkoiLQenoDqYNctMmBoq8l/4fQWdbuw=;
-        b=diPuddpX5t94ZKpNoeRFR3buVsN+VfUC9Ll5XlFOlIqOVhjFwQEVpWq5mCz1+tkB96
-         8yGtIAvpMTkLzOt/qx3IXgwRrh8AuukThg55/gMetaacIr4YFTlaU5mxrmCntihJYxxF
-         LlfI6vKgLAYcOkywY5Y3LCNPCSb7NcwLDe9mi+ebxJajfwJzU/ZqUmsvKSv2UySTvIb7
-         fpK/eVb5k2PkK0+oWKgxXofkb71JJksFLH5fA9j9MhX+iEJdU1OO0+pI5kksNqxAKUNT
-         cammrWW4kbpae2nooioVTOb7wKiPL8WbnrY1hihn66EN5tWFk95eSi1sd7as/ZH1zkJ5
-         lqqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798728076; x=1799332876;
-        h=date:subject:to:from:mime-version:content-type:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YQAWN1Fvk/T9rkoiLQenoDqYNctMmBoq8l/4fQWdbuw=;
-        b=ZYc+ZAj/t4RX9xarvDVzqHJxsQYNRWIn5ej2zcMJfpDzfR3T3o7UCScavOhqursLdv
-         u1LflbgZep9oUf8D9/ogO2ie6W9WCmv0Dv1+yzj34eVzxVbpyZKt8c1/NG+bo+mBjSgE
-         FtIIAhP7oWaFKHTjKaVNnCm06RunIjkg1osOdDZChFtQ8D3u1Bo8ZFxId9gTiXDYjj1d
-         K0jT08vhBV8BhZtzrq/94IzgJkpqmvg0NgIW88xgeOtSn8M2rsGUFCxi81ri/VUBrK0q
-         glxINEgijdLphQQFZQ3UOzFA1otPbt1rmITOHs7JUMhiHXZd3vB81T+jC5t52+8PK6nL
-         OOJw==
-X-Forwarded-Encrypted: i=1; AL+hErGYgNSnSHcxchRvA4ZQHHZ4Cw9Q6g479zsLplHbn4Z2eOyl0NQeoDbqePCnNMiwLganI9gAkPBHCKBp@lists.linux.dev
-X-Gm-Message-State: AB4q+uGvUlEthZ+y25wsiznuJvrJU9ySHsbohnFAo2DQ5qHR87lS8Ltz
-	R1dikK/rZvH8jf+dZYEKq3vcPsi1eXMGZCflq8BYv1zIwXmScgu+r6To
-X-Gm-Gg: AZFdTZdzRlegEqyFsA/h/87zXTGe162mNJ425Z1tmK5TWkzTzx4J4/hNyWqY8r1sDFZ
-	H5XLi4a9NoKRvzjcelL+Qao42NZ6k5wfX7dkL8QtRJip+YW05TzovPZsemaEzxEX/OX+ATvOidn
-	vQfxvQozsdkNvba6l/W6nruiZh6lJg1BsN8Jx5kotY1aNxUcf8PP+vbuqo5zIakCncJ/f4w/WKA
-	n0mUZY3tXom2blhnE83S2oHJaM3muYTbv85xhpto4i3MKmWBELbZq8CZHzbcLw3Lu/7+n5wuw4a
-	qzXCETbXbvGpKN7E3v2d73SKEmil5tgjz6eZD0lboUwcA+bBb6nbxUpWBL3F7xTdeRSe/96Sayj
-	/jsd5IHCFoSD+/HzxBqQn1UKbvS52VTncb1NqdEAitmDYqBBJymzpRsLIa4P7GpHEGIM7fj4unz
-	mhjdzSFtTx8vu8XgRdJQrWJfeyqtfzNennnMU6gS48wex1hLB2YcjfsOyUFuVeDMq50nWoL641D
-	Y7//Y5mACKo3458zDvAn0fs58qWDEMcPkWmLV4vyckQw/ORF5UHTr92VHszjErjaUVzoDcdNVtb
-	i/k4KS2t3dvUESfySugV6+vjpP0X6tMb/p7cd9kYN7IPYNI1o73Gry1B+SVk
-X-Received: by 2002:a05:6a00:2e13:b0:874:705d:f63d with SMTP id d2e1a72fcca58-8f274d70f53mr21788897b3a.31.1798728075867;
-        Thu, 31 Dec 2026 06:41:15 -0800 (PST)
-Received: from [127.0.1.1] ([2409:8a00:2450:73b0:a6ba:70ff:fec4:ab5d])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b282sm26419918b3a.11.2026.12.31.06.41.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:41:15 -0800 (PST)
-Message-ID: <6b36698b.8fa97ec7.cad60.d558@mx.google.com>
-Content-Type: multipart/mixed; boundary="===============0050333137440387600=="
+	by smtp.kernel.org (Postfix) with ESMTPS id 149B91F000C4;
+	Fri,  1 Jan 2027 20:27:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798835241;
+	bh=IAdVV8WJGTB9snzJmGbCgheYebPv8EY5xAV9o85ikKI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TCtZeWjOr2DdQY1rx0njHRzkq8vfrwnH8TH12y3k4LuhSaDcBiPLJa4jjxHsK4aSE
+	 PA62vg8pO3d0li7B08hISLTD3XCyDp+GoI66qvxgx4sCwHEY1EvyDma6eIqxBsdDy9
+	 JMo5RUi0H/nX6L0asHsN7ikn4QuZ3PAP7R0iqVP4lPQpzQFWmo1z9bOAQorQvoBitZ
+	 EL5eZ1fw015oDULM9seigRWMazJl5ptnuXtl7KZg6tZdXYWm/ivNioCkTjNGBgGnjP
+	 JlTQ30zk9VOlzhQy2kXHysdLTQt2fTayYpZr7K+Wk8FUE/FAPahts0QR6oUytDb4Tf
+	 tJ4fM/aL5cE7g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6AACE551C5;
+	Fri,  1 Jan 2027 20:27:20 +0000 (UTC)
+From: Cristian via B4 Relay <devnull+cristian.albert.protonmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 20:27:04 +0000
+Subject: [PATCH] selftests/fuse: skip tests requiring unavailable libfuse3
 X-Mailing-List: fuse-devel@lists.linux.dev
 List-Id: <fuse-devel.lists.linux.dev>
 List-Post: <mailto:fuse-devel@lists.linux.dev>
@@ -87,215 +82,159 @@ List-Unsubscribe: <mailto:fuse-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:fuse-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: dontbalabala@gmail.com
-To: Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] fuse: let a dying caller take back a killable request already
- sent
-Date: Thu, 31 Dec 2026 22:41:09 +0800
-
---===============0050333137440387600==
 Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+Message-Id: <20270101-lab-fuse-proton-v1-1-9460031e93d9@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avErBtQwYSuEi2sxhoIFa0IxLsnL
+ d/i/wKZElOGsSuQ6OHMwTfIvoP1sH4n5K0ZlFBGSCHxtAu6OxPGFK7gUSurrTLOCDdAq2Iix+9
+ /nOZaPz1EdfdhAAAA
+X-Change-ID: 20270101-lab-fuse-proton-52a5a27f70f6
+To: Miklos Szeredi <miklos@szeredi.hu>, Shuah Khan <shuah@kernel.org>, 
+ Amir Goldstein <amir73il@gmail.com>, Luis Henriques <luis@igalia.com>
+Cc: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org, kernel test robot <lkp@intel.com>, 
+ Cristian <cristian.albert@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798835238; l=5000;
+ i=cristian.albert@protonmail.com; s=20270101; h=from:subject:message-id;
+ bh=/hrKZCHSUY8fdvKSvnjUxldo8lnqMyuAK8PsZTKGpU4=;
+ b=RbcdlST5geFfCDzXWVpSMAkUn1e6s3KIrZX+CFDG2rLya4HJXDGO3bnOYquiTh2Na1e7y+MZO
+ GpoEM4Oz0i1Aaqcm+5Um0aWkLvQBhrWc5f8OPPdyRfw8aURSQKlg6Yv
+X-Developer-Key: i=cristian.albert@protonmail.com; a=ed25519;
+ pk=RduYVGN0F18pntNlNbagePmLvugqbTQKX4m0OtHz0wY=
+X-Endpoint-Received: by B4 Relay for
+ cristian.albert@protonmail.com/20270101 with auth_id=2087
+X-Original-From: Cristian <cristian.albert@protonmail.com>
+Reply-To: cristian.albert@protonmail.com
+Content-Transfer-Encoding: 7bit
 
-RnJvbTogTWluZ2h1aS5RaSA8ZG9udGJhbGFiYWxhQGdtYWlsLmNvbT4KU3ViamVjdDogW1BBVENI
-XSBmdXNlOiBsZXQgYSBkeWluZyBjYWxsZXIgdGFrZSBiYWNrIGEga2lsbGFibGUgcmVxdWVzdCBh
-bHJlYWR5CiBzZW50CgpXaGVuIHRoZSBjYWxsZXIgb2YgYSBGVVNFIHJlcXVlc3QgZ2V0cyBhIGZh
-dGFsIHNpZ25hbCwgYW5kIHRoZSByZXF1ZXN0CmhhcyBhbHJlYWR5IGJlZW4gaGFuZGVkIHRvIHRo
-ZSBzZXJ2ZXIsIHJlcXVlc3Rfd2FpdF9hbnN3ZXIoKSBxdWV1ZXMgYQpGVVNFX0lOVEVSUlVQVCBh
-bmQgdGhlbiB3YWl0cyBmb3IgdGhlIHJlcGx5IHVuaW50ZXJydXB0aWJseSAoIkVpdGhlcgpyZXF1
-ZXN0IGlzIGFscmVhZHkgaW4gdXNlcnNwYWNlLCBvciBpdCB3YXMgZm9yY2VkLiAgV2FpdCBpdCBv
-dXQuIikuCgpUaGF0IHdhaXQgYXNzdW1lcyB0aGF0IHNvbWVib2R5IHdpbGwgZXZlbnR1YWxseSBy
-ZXBseS4gIElmIHRoZSBzZXJ2ZXIKcHJvY2VzcyBoYXMgZGllZCB3aGlsZSBpdHMgL2Rldi9mdXNl
-IGZpbGUgaXMgc3RpbGwgb3BlbiBlbHNld2hlcmUgLS0KY2hpbGRyZW4gaW5oZXJpdCB0aGUgZGVz
-Y3JpcHRvciwgYW5kIHRoZSBkeWluZyBwcm9jZXNzIG1heSBob2xkIGl0Cml0c2VsZiAtLSBmdXNl
-X2Rldl9yZWxlYXNlKCkgaXMgbmV2ZXIgY2FsbGVkIGFuZCB0aGUgY29ubmVjdGlvbiBpcyBub3QK
-YWJvcnRlZCwgc28gbm9ib2R5IGRvZXMuICBUaGUgY2FsbGVyIHRoZW4gc2xlZXBzIGluIEQgc3Rh
-dGUgZm9yZXZlcjoKU0lHS0lMTCBkb2VzIG5vdCBoZWxwLCBhbmQgYSB0aHJlYWQgZ3JvdXAgdGhh
-dCBpcyBkdW1waW5nIGNvcmUgd2hpbGUKb25lIG9mIGl0cyB0aHJlYWRzIGlzIGluIHRoYXQgd2Fp
-dCBuZXZlciBleGl0cy4gIEZyb20gdjcuNC1yYzcsIHRoZQpyZXByb2R1Y2VyJ3MgdGhyZWFkIGdy
-b3VwIGR1cmluZyBhIGNvcmVkdW1wIChkbWVzZywgdGltZSBzdGFtcHMsCnVucmVsYXRlZCBmcmFt
-ZXMgYW5kIHJlZ2lzdGVycyBkcm9wcGVkKToKCiAgdGFzazpyZXBybyAgICAgICAgICAgc3RhdGU6
-RCBzdGFjazoyNjA3MiBwaWQ6NjYgICAgdGdpZDo2NiAgICBwcGlkOjYzICAgICB0YXNrX2ZsYWdz
-OjB4NDAwNzAwIGZsYWdzOjB4MDAwODAwMDIKICBDYWxsIFRyYWNlOgogICA8VEFTSz4KICAgc2No
-ZWR1bGUrMHg2Ni8weDE2MAogICB2ZnNfY29yZWR1bXArMHg4MmMvMHg5NDAKICAgZ2V0X3NpZ25h
-bCsweDEwZGUvMHgxMWEwCiAgIC4uLgogIHRhc2s6cmVwcm8gICAgICAgICAgIHN0YXRlOkQgc3Rh
-Y2s6MjczMzYgcGlkOjY5ICAgIHRnaWQ6NjYgICAgcHBpZDo2MyAgICAgdGFza19mbGFnczoweDQ0
-MDA0MCBmbGFnczoweDAwMDgwODAyCiAgQ2FsbCBUcmFjZToKICAgPFRBU0s+CiAgIHNjaGVkdWxl
-KzB4NjYvMHgxNjAKICAgcmVxdWVzdF93YWl0X2Fuc3dlcisweDM0YS8weDQ4MAogICBmdXNlX2No
-YW5fc2VuZCsweDIwZS8weDNlMAogICBmdXNlX3NlbmRfcmVhZHBhZ2VzKzB4MmQzLzB4MzMwCiAg
-IGZ1c2VfcmVhZGFoZWFkKzB4MWRlLzB4MWYwCiAgIHJlYWRfcGFnZXMrMHgxMTYvMHg2MzAKICAg
-cGFnZV9jYWNoZV9yYV9vcmRlcisweDNjNS8weDZiMAogICBmaWxlbWFwX2ZhdWx0KzB4YjMyLzB4
-MTNiMAogICAuLi4KICAgYXNtX2V4Y19wYWdlX2ZhdWx0KzB4MjYvMHgzMAogIFJJUDogMDAzMzow
-eDQwMTc0YQoKVGhyZWFkIDY5IGlzIHBhZ2UtZmF1bHRpbmcgb24gYSBmaWxlIG9mIHRoYXQgZmls
-ZXN5c3RlbSAocmVhZGFoZWFkCnNlbmRzIHRoZSBGVVNFX1JFQUQpOyB0aGUgZ3JvdXAgbGVhZGVy
-IDY2IGlzIGluIHZmc19jb3JlZHVtcCgpIHdhaXRpbmcKZm9yIGl0LCBzbyB0aGUgdGhyZWFkIGdy
-b3VwIG5ldmVyIGV4aXRzLgoKQSBwbGFpbiBkYXRhIHJlYWQgKEZVU0VfUkVBRCkgYW5kIGEgY2xv
-c2UgKEZVU0VfRkxVU0gpIGhvbGQgbm8gVkZTIHN0YXRlCnRoYXQgaGFzIHRvIHN1cnZpdmUgdW50
-aWwgdGhlIHJlcGx5IGFycml2ZXMsIHNvIGEgZHlpbmcgY2FsbGVyIGRvZXMgbm90CmhhdmUgdG8g
-d2FpdCBmb3IgdGhlbS4gIEFkZCBhIGtpbGxhYmxlIGZsYWcgdG8gc3RydWN0IGZ1c2VfYXJncywg
-c2V0IGl0CmZvciB0aGVzZSB0d28gcmVxdWVzdHMsIGFuZCBsZXQgc3VjaCBhIGNhbGxlciAtLSBm
-YXRhbCBzaWduYWwgcGVuZGluZywKb3IgU0lHTkFMX0dST1VQX0VYSVQgc2V0IC0tIHRha2UgdGhl
-IHJlcXVlc3QgYmFjayBpbnN0ZWFkOiByZW1vdmUgaXQKZnJvbSB0aGUgcHJvY2Vzc2luZyBxdWV1
-ZSwgZmluaXNoIGl0IHdpdGggLUVJTlRSLCBhbmQgZHJvcCB0aGUgcmVmZXJlbmNlCnRoYXQgZnVz
-ZV9kZXZfZG9fcmVhZCgpIHRvb2sgZm9yIHRoZSBwcm9jZXNzaW5nIHF1ZXVlLiAgQSBsYXRlIHJl
-cGx5CmZyb20gdGhlIHNlcnZlciB0aGVuIGZhaWxzIHdpdGggLUVOT0VOVCwgZXhhY3RseSBhcyBp
-dCBkb2VzIGFmdGVyIGFuCmFib3J0ZWQgY29ubmVjdGlvbi4gIFRoZSBmbGFnIGlzIGNoZWNrZWQg
-b25jZSBiZWZvcmUgdGhlIGZpcnN0IHdhaXQgYW5kCm9uY2UgYWdhaW4gYWZ0ZXIgdGhlIGtpbGxh
-YmxlIHdhaXQsIHNvIGEgZmF0YWwgc2lnbmFsIHRoYXQgYXJyaXZlcyB3aGlsZQp0aGUgY2FsbGVy
-IGlzIGFscmVhZHkgd2FpdGluZyBpcyBzZWVuIGFzIHdlbGwuCgpSZXByb2R1Y2VyICh2Ny40LXJj
-Nzsgb25lIHByb2Nlc3Mgd2l0aCB0d28gdGhyZWFkczsgcnVuIGFzIHJvb3QsIGFuZCBhcwphbiB1
-bnByaXZpbGVnZWQgdXNlciBpZCBpbiBhIHVzZXIgbmFtZXNwYWNlKToKCiAgLSB0aGUgc2VydmVy
-IHRocmVhZCBtb3VudHMgdGhlIGZpbGVzeXN0ZW0sIGFuc3dlcnMgdGhlIGxvb2t1cHMgYW5kCiAg
-ICB0aGUgb3BlbiwgcmVhZHMgdGhlIEZVU0VfUkVBRCByZXF1ZXN0IGZyb20gL2Rldi9mdXNlIGFu
-ZCBuZXZlcgogICAgcmVwbGllcwogIC0gdGhlIGNsaWVudCB0aHJlYWQgdG91Y2hlcyBhIHBhZ2Ug
-b2YgYSBmaWxlIG9mIHRoZSBtb3VudDogaXRzIHBhZ2UKICAgIGZhdWx0IGVuZHMgaW4gcmVxdWVz
-dF93YWl0X2Fuc3dlcigpIHdhaXRpbmcgZm9yIHRoYXQgcmVwbHkKICAtIFNJR0tJTEwgdG8gdGhl
-IHByb2Nlc3M6IHRoZSBjbGllbnQgdGhyZWFkIHN0YXlzIGluIEQgc3RhdGUsIGEKICAgIHNlY29u
-ZCBTSUdLSUxMIGNoYW5nZXMgbm90aGluZwogIC0gdmFyaWFudDogdGhlIHByb2Nlc3MgcmFpc2Vz
-IFNJR1NFR1Ygd2l0aCBjb3JlX3BhdHRlcm49Y29yZTogdGhlCiAgICB0aHJlYWQgZ3JvdXAgZHVt
-cHMgY29yZSAodG8gYSBkaWZmZXJlbnQgZmlsZXN5c3RlbSkgYW5kIHN0YXlzIGluCiAgICB2ZnNf
-Y29yZWR1bXAoKSBmb3JldmVyLCBhcyBhYm92ZQogIC0gdmFyaWFudDogdGhlIGNsaWVudCB0aHJl
-YWQgY2xvc2VzIGFuIG9wZW4gZmlsZSBpbnN0ZWFkICh0aGUKICAgIHJlcXVlc3QgaW4gZmxpZ2h0
-IGlzIEZVU0VfRkxVU0gpLCBzYW1lIG91dGNvbWUKCldpdGhvdXQgdGhlIHBhdGNoIHRoZSBwcm9j
-ZXNzIGlzIHN0aWxsIHRoZXJlIGFmdGVyIDE4IHMgaW4gZXZlcnkKdmFyaWFudDsgd2l0aCBpdCB0
-aGUgcHJvY2VzcyBpcyBnb25lIDAuMSBzIChTSUdTRUdWLCBTSUdLSUxMKSwgMS4wIHMgYW5kCjIu
-MSBzICh0aGUgdHdvIGNsb3NlIHZhcmlhbnRzLCB3aGljaCBpbmNsdWRlIHBhdXNlcyBvZiB0aGUg
-cmVwcm9kdWNlcikKYWZ0ZXIgbGF1bmNoLgoKVGhlIHVuaW50ZXJydXB0aWJsZSB3YWl0IGlzIGRl
-bGliZXJhdGU6IGEgc2VudCByZXF1ZXN0IG1heSBiZSBjb3ZlcmVkCmJ5IFZGUyAic2hhZG93IiBs
-b2NrcyB0aGF0IGhhdmUgdG8gYmUgdG9ybiBkb3duIHdoZW4gdGhlIHJlcGx5IGFycml2ZXMKKHRo
-ZSAyMDIyICJzdHJhbmdlIGludGVyYWN0aW9uIGJldHdlZW4gZnVzZSArIHBpZG5zIiB0aHJlYWQp
-LCBzbyB0aGlzCmNoYW5nZSBpcyBsaW1pdGVkIHRvIHRoZSB0d28gcmVxdWVzdCB0eXBlcyB0aGF0
-IGhvbGQgbm8gc3VjaCBsb2NrLiAgVGhlCmdlbmVyYWwgcHJvYmxlbSBvZiBhIGRlYWQgc2VydmVy
-IHRocmVhZCBzdGFsbGluZyB0YXNrcywgYW5kIHRoZSByZWNlbnQKcG9saWN5IGRpc2N1c3Npb24g
-KCJmdXNlOiBhbGxvdyB0byByZWZ1c2UgbW91bnRzIGZyb20gdXNlciBuYW1lc3BhY2VzIiksCmFy
-ZSBvdXRzaWRlIHRoaXMgcGF0Y2guCgpMaW1pdHM6IHJlcXVlc3RzIHRoYXQgZG8gbm90IGNhcnJ5
-IHRoZSBmbGFnIChMT09LVVAsIFNFVEFUVFIsIFdSSVRFLAouLi4pIGFyZSB1bmNoYW5nZWQsIHNv
-IGEgZHlpbmcgY2FsbGVyIGNhbiBzdGlsbCBiZSBzdHVjayBiZWhpbmQgb25lIG9mCnRob3NlOyBp
-b191cmluZyBhbmQgdmlydGlvLWZzIHJlcXVlc3RzIGRvIG5vdCBnbyB0aHJvdWdoIGEgZnVzZV9k
-ZXYgYW5kCmFyZSBub3QgY292ZXJlZDsgYW5kIGEgcmVxdWVzdCB0aGF0IGlzIGJlaW5nIGhhbmRl
-ZCB0byB0aGUgc2VydmVyIGF0CnRoYXQgdmVyeSBtb21lbnQgKG9mZiB0aGUgcGVuZGluZyBxdWV1
-ZSwgbm90IHlldCBtYXJrZWQgRlJfU0VOVCkgb3IKd2hvc2UgcmVwbHkgaXMgYmVpbmcgd3JpdHRl
-biBhdCB0aGF0IHZlcnkgbW9tZW50IChGUl9MT0NLRUQpIGlzIHN0aWxsCndhaXRlZCBmb3IuICBD
-bG9zaW5nIHRoYXQgZmlyc3Qgd2luZG93IG5lZWRzIGEgd2FrZXVwIG9uY2UgRlJfU0VOVCBpcwpz
-ZXQsIHdoaWNoIHRoaXMgcGF0Y2ggZG9lcyBub3QgYWRkLgoKQUkgYXNzaXN0YW5jZTogdGhpcyBi
-dWcgd2FzIGZvdW5kIHdpdGggYW4gQUkgY29kaW5nIGFzc2lzdGFudAooR0xNIDUuNCBtb2RlbCkg
-YXVkaXRpbmcgZnMvZnVzZS9kZXYuYzsgdGhlIHJlcHJvZHVjZXIgd2FzIHJ1biBhbmQgdGhlIGZp
-eAp3YXMgYnVpbHQgYW5kIGJvb3QtdGVzdGVkIGluIFFFTVUgd2l0aCBLQVNBTiBieSB0aGUgc2Ft
-ZSB0b29scy4gVGhlIGZpeCB3YXMKdmVyaWZpZWQgd2l0aCB0aGUgcmVwcm9kdWNlciBvbiB2Ny40
-LXJjNyAoYWxsIGZvdXIgdmFyaWFudHMgaGFuZyBiZWZvcmUsCm5vbmUgYWZ0ZXIpIGFuZCBpdCBh
-cHBsaWVzIHRvIGN1cnJlbnQgbWFpbmxpbmUuIEFuIEEvQiBydW4gb2YgdGhlIGZ1c2VmdXp6CnJl
-Z3Jlc3Npb24gaGFybmVzcyAocHJvY2Vzc2VzIGR1bXBpbmcgY29yZSBpbnRvIGFuIGV2YXNpdmUg
-RlVTRSBzZXJ2ZXIpCnNob3dzIG5vIG5ldyBmYWlsdXJlIG9uIHRoZSBwYXRjaGVkIGtlcm5lbDog
-dGhlIFJFQUQgYW5kIEZMVVNIIGhhbmdzIGFyZQpnb25lLCB3aGlsZSB0aGUgV1JJVEUgdmFyaWFu
-dHMsIHdoaWNoIGFyZSBvdXQgb2Ygc2NvcGUgaGVyZSwgaGFuZyBvbiBib3RoCmtlcm5lbHMuCgpG
-aXhlczogYTEzMWRlMGE0ODJhICgiZnVzZTogbm8gYWJvcnQgb24gaW50ZXJydXB0IikKU2lnbmVk
-LW9mZi1ieTogTWluZ2h1aS5RaSA8ZG9udGJhbGFiYWxhQGdtYWlsLmNvbT4KLS0tCiBmcy9mdXNl
-L2FyZ3MuaCAgICAgICB8ICA2ICsrKysKIGZzL2Z1c2UvZGV2LmMgICAgICAgIHwgODEgKysrKysr
-KysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysKIGZzL2Z1c2UvZmlsZS5jICAg
-ICAgIHwgIDcgKysrKwogZnMvZnVzZS9mdXNlX2Rldl9pLmggfCAgNiArKysrCiA0IGZpbGVzIGNo
-YW5nZWQsIDEwMCBpbnNlcnRpb25zKCspCgpkaWZmIC0tZ2l0IGEvZnMvZnVzZS9hcmdzLmggYi9m
-cy9mdXNlL2FyZ3MuaAppbmRleCAzNmVmMGM2Li41Mjk4OGUzIDEwMDY0NAotLS0gYS9mcy9mdXNl
-L2FyZ3MuaAorKysgYi9mcy9mdXNlL2FyZ3MuaApAQCAtNDMsNiArNDMsMTIgQEAgc3RydWN0IGZ1
-c2VfYXJncyB7CiAJYm9vbCBhYm9ydF9vbl9raWxsOjE7CiAJLyogc2VydmVyIHJlcXVlc3RlZCBp
-by11cmluZyB6ZXJvLWNvcHkgZm9yIHRoaXMgb3AgKi8KIAlib29sIHplcm9fY29weToxOworCS8q
-CisJICogQSBzZW50IHJlcXVlc3Qgb2YgdGhpcyBraW5kIGhvbGRzIG5vIFZGUyBzdGF0ZSB0aGF0
-IGhhcyB0byBiZSBrZXB0CisJICogdW50aWwgdGhlIHJlcGx5IGFycml2ZXMsIHNvIGEgY2FsbGVy
-IGtpbGxlZCBieSBhIGZhdGFsIHNpZ25hbCBtYXkKKwkgKiB0YWtlIGl0IGJhY2sgaW5zdGVhZCBv
-ZiB3YWl0aW5nIGZvciB0aGUgcmVwbHkuCisJICovCisJYm9vbCBraWxsYWJsZToxOwogCXN0cnVj
-dCBmdXNlX2luX2FyZyBpbl9hcmdzWzRdOwogCXN0cnVjdCBmdXNlX2FyZyBvdXRfYXJnc1syXTsK
-IAl2b2lkICgqZW5kKShzdHJ1Y3QgZnVzZV9hcmdzICphcmdzLCBpbnQgZXJyb3IpOwpkaWZmIC0t
-Z2l0IGEvZnMvZnVzZS9kZXYuYyBiL2ZzL2Z1c2UvZGV2LmMKaW5kZXggYjE5OGNjNy4uOTNjMDI0
-ZSAxMDA2NDQKLS0tIGEvZnMvZnVzZS9kZXYuYworKysgYi9mcy9mdXNlL2Rldi5jCkBAIC03MTAs
-MTIgKzcxMCw3NSBAQCBib29sIGZ1c2VfcmVtb3ZlX3BlbmRpbmdfcmVxKHN0cnVjdCBmdXNlX3Jl
-cSAqcmVxLCBzcGlubG9ja190ICpsb2NrKQogCXJldHVybiBmYWxzZTsKIH0KIAorLyoKKyAqIFRo
-ZSBjYWxsZXIgd2lsbCBub3QgcmV0dXJuIHRvIHVzZXJzcGFjZTogaXQgd2FzIGtpbGxlZCAodGhl
-IFNJR0tJTEwgbWF5CisgKiBhbHJlYWR5IGhhdmUgYmVlbiBkZXF1ZXVlZCBieSBnZXRfc2lnbmFs
-KCkpIG9yIGl0IGlzIGR1bXBpbmcgY29yZSwgd2hpY2gKKyAqIGFsd2F5cyBlbmRzIGluIHRoZSBk
-ZWF0aCBvZiB0aGUgdGhyZWFkIGdyb3VwLiAgQm90aCBzZXQgU0lHTkFMX0dST1VQX0VYSVQuCisg
-Ki8KK3N0YXRpYyBib29sIGZ1c2VfY2FsbGVyX2R5aW5nKHZvaWQpCit7CisJcmV0dXJuIGZhdGFs
-X3NpZ25hbF9wZW5kaW5nKGN1cnJlbnQpIHx8CisJICAgICAgIChjdXJyZW50LT5zaWduYWwtPmZs
-YWdzICYgU0lHTkFMX0dST1VQX0VYSVQpOworfQorCisvKgorICogVGFrZSBiYWNrIGEgcmVxdWVz
-dCB0aGF0IHdhcyBhbHJlYWR5IGhhbmRlZCB0byB1c2Vyc3BhY2U6IHJlbW92ZSBpdCBmcm9tCisg
-KiB0aGUgcHJvY2Vzc2luZyBxdWV1ZSBhbmQgZmluaXNoIGl0IHdpdGggQGVyci4gIFRoZSBzZXJ2
-ZXIncyBldmVudHVhbCByZXBseQorICogd2lsbCB0aGVuIGZhaWwgd2l0aCAtRU5PRU5ULgorICoK
-KyAqIFJldHVybnMgZmFsc2UgaWYgdGhlIHJlcXVlc3QgaXMgc3RpbGwgYmVpbmcgY29waWVkIG91
-dCBieQorICogZnVzZV9kZXZfZG9fcmVhZCgpIChub3QgRlJfU0VOVCB5ZXQpLCBpcyBiZWluZyBy
-ZXBsaWVkIHRvIHJpZ2h0IG5vdworICogKEZSX0xPQ0tFRCksIG9yIGlzIGFscmVhZHkgZmluaXNo
-ZWQgb3Igc2h1dCBkb3duLCBpbiB3aGljaCBjYXNlIHRoZQorICogY2FsbGVyIGhhcyB0byB3YWl0
-LgorICovCitzdGF0aWMgYm9vbCBmdXNlX3Rha2Vfc2VudF9yZXF1ZXN0KHN0cnVjdCBmdXNlX3Jl
-cSAqcmVxLCBpbnQgZXJyKQoreworCS8qCisJICogU2V0IHRvZ2V0aGVyIHdpdGggRlJfU0VOVCBi
-eSBmdXNlX2Rldl9kb19yZWFkKCk7IE5VTEwgZm9yIHJlcXVlc3RzCisJICogdGhhdCBuZXZlciB3
-ZW50IHRocm91Z2ggYSBmdXNlX2RldiAodmlydGlvLWZzLCBpb191cmluZykuCisJICovCisJc3Ry
-dWN0IGZ1c2VfcHF1ZXVlICpmcHEgPSBSRUFEX09OQ0UocmVxLT5mcHEpOworCisJaWYgKCFmcHEp
-CisJCXJldHVybiBmYWxzZTsKKworCXNwaW5fbG9jaygmZnBxLT5sb2NrKTsKKwlpZiAoIXRlc3Rf
-Yml0KEZSX1NFTlQsICZyZXEtPmZsYWdzKSB8fCB0ZXN0X2JpdChGUl9MT0NLRUQsICZyZXEtPmZs
-YWdzKSkgeworCQlzcGluX3VubG9jaygmZnBxLT5sb2NrKTsKKwkJcmV0dXJuIGZhbHNlOworCX0K
-KwljbGVhcl9iaXQoRlJfU0VOVCwgJnJlcS0+ZmxhZ3MpOworCWxpc3RfZGVsX2luaXQoJnJlcS0+
-bGlzdCk7CisJc2V0X2JpdChGUl9QUklWQVRFLCAmcmVxLT5mbGFncyk7CisJcmVxLT5vdXQuaC5l
-cnJvciA9IGVycjsKKwlzcGluX3VubG9jaygmZnBxLT5sb2NrKTsKKworCS8qCisJICogRHJvcHMg
-dGhlIHByb2Nlc3NpbmctcXVldWUgcmVmZXJlbmNlIHRha2VuIGluIGZ1c2VfZGV2X2RvX3JlYWQo
-KTsKKwkgKiB0aGUgY2FsbGVyIHN0aWxsIGhvbGRzIGl0cyBvd24gcmVmZXJlbmNlIGFuZCBwdXRz
-IGl0IGFmdGVyCisJICogZnVzZV9jaGFuX3NlbmQoKSByZXR1cm5zLgorCSAqLworCWZ1c2VfcmVx
-dWVzdF9lbmQocmVxKTsKKwlyZXR1cm4gdHJ1ZTsKK30KKwogc3RhdGljIHZvaWQgcmVxdWVzdF93
-YWl0X2Fuc3dlcihzdHJ1Y3QgZnVzZV9yZXEgKnJlcSkKIHsKIAlzdHJ1Y3QgZnVzZV9jaGFuICpm
-Y2ggPSByZXEtPmNoYW47CiAJc3RydWN0IGZ1c2VfaXF1ZXVlICpmaXEgPSAmZmNoLT5pcTsKIAlp
-bnQgZXJyOwogCisJLyoKKwkgKiBBIGR5aW5nIGNhbGxlciBvZiBhIGtpbGxhYmxlIHJlcXVlc3Qg
-ZG9lcyBub3Qgd2FpdCBmb3IgdGhlIHJlcGx5OgorCSAqIHJlbW92ZSB0aGUgcmVxdWVzdCB3aGls
-ZSBpdCBpcyBzdGlsbCBwZW5kaW5nLCBvciB0YWtlIGl0IGJhY2sKKwkgKiBvbmNlIGl0IGhhcyBi
-ZWVuIHNlbnQuCisJICovCisJaWYgKHJlcS0+YXJncy0+a2lsbGFibGUgJiYgZnVzZV9jYWxsZXJf
-ZHlpbmcoKSAmJgorCSAgICAhdGVzdF9iaXQoRlJfVVJJTkcsICZyZXEtPmZsYWdzKSAmJgorCSAg
-ICAoZnVzZV9yZW1vdmVfcGVuZGluZ19yZXEocmVxLCAmZmlxLT5sb2NrKSB8fAorCSAgICAgZnVz
-ZV90YWtlX3NlbnRfcmVxdWVzdChyZXEsIC1FSU5UUikpKQorCQlyZXR1cm47CisKIAlpZiAoIWZj
-aC0+bm9faW50ZXJydXB0KSB7CiAJCS8qIEFueSBzaWduYWwgbWF5IGludGVycnVwdCB0aGlzICov
-CiAJCWVyciA9IHdhaXRfZXZlbnRfaW50ZXJydXB0aWJsZShyZXEtPndhaXRxLApAQCAtNzU2LDcg
-KzgxOSwyNCBAQCB3YWl0X2Zvcl9maW5pc2g6CiAJLyoKIAkgKiBFaXRoZXIgcmVxdWVzdCBpcyBh
-bHJlYWR5IGluIHVzZXJzcGFjZSwgb3IgaXQgd2FzIGZvcmNlZC4KIAkgKiBXYWl0IGl0IG91dC4K
-KwkgKgorCSAqIEV4Y2VwdGlvbjogYSBkeWluZyBjYWxsZXIgb2YgYSBraWxsYWJsZSByZXF1ZXN0
-IChhIGRhdGEgcmVhZCBvcgorCSAqIGEgY2xvc2UsIHdoaWNoIGhvbGQgbm8gVkZTIGxvY2tzKSB0
-YWtlcyBpdCBiYWNrIGluc3RlYWQgb2Ygd2FpdGluZworCSAqIGZvciBhIHJlcGx5IHRoYXQgbWF5
-IG5ldmVyIGFycml2ZS4gIFRoZSB3YWl0IGlzIGtpbGxhYmxlIHNvIHRoYXQgYQorCSAqIGZhdGFs
-IHNpZ25hbCBhcnJpdmluZyBoZXJlLCBhZnRlciB0aGUgaW50ZXJydXB0aWJsZSBzdGFnZXMsIGlz
-CisJICogc3RpbGwgc2VlbjsgdGFraW5nIHRoZSByZXF1ZXN0IGJhY2sgZmFpbHMgb25seSB3aGls
-ZSB0aGUgcmVwbHkgaXMKKwkgKiBiZWluZyB3cml0dGVuLCB3aGljaCBmaW5pc2hlcyB0aGUgcmVx
-dWVzdCBhbnl3YXkuCiAJICovCisJaWYgKHJlcS0+YXJncy0+a2lsbGFibGUgJiYgIXRlc3RfYml0
-KEZSX1VSSU5HLCAmcmVxLT5mbGFncykgJiYKKwkgICAgIXRlc3RfYml0KEZSX0ZJTklTSEVELCAm
-cmVxLT5mbGFncykpIHsKKwkJZXJyID0gd2FpdF9ldmVudF9raWxsYWJsZShyZXEtPndhaXRxLAor
-CQkJCQkgIHRlc3RfYml0KEZSX0ZJTklTSEVELCAmcmVxLT5mbGFncykgfHwKKwkJCQkJICBmdXNl
-X2NhbGxlcl9keWluZygpKTsKKwkJaWYgKCF0ZXN0X2JpdChGUl9GSU5JU0hFRCwgJnJlcS0+Zmxh
-Z3MpICYmCisJCSAgICBmdXNlX3Rha2Vfc2VudF9yZXF1ZXN0KHJlcSwgLUVJTlRSKSkKKwkJCXJl
-dHVybjsKKwl9CisKIAl3YWl0X2V2ZW50KHJlcS0+d2FpdHEsIHRlc3RfYml0KEZSX0ZJTklTSEVE
-LCAmcmVxLT5mbGFncykpOwogfQogCkBAIC0xNTMzLDYgKzE2MTMsNyBAQCBzdGF0aWMgc3NpemVf
-dCBmdXNlX2Rldl9kb19yZWFkKHN0cnVjdCBmdXNlX2RldiAqZnVkLCBzdHJ1Y3QgZmlsZSAqZmls
-ZSwKIAl9CiAJaGFzaCA9IGZ1c2VfcmVxX2hhc2gocmVxLT5pbi5oLnVuaXF1ZSk7CiAJbGlzdF9t
-b3ZlX3RhaWwoJnJlcS0+bGlzdCwgJmZwcS0+cHJvY2Vzc2luZ1toYXNoXSk7CisJcmVxLT5mcHEg
-PSBmcHE7CiAJX19mdXNlX2dldF9yZXF1ZXN0KHJlcSk7CiAJc2V0X2JpdChGUl9TRU5ULCAmcmVx
-LT5mbGFncyk7CiAJdHJhY2VfZnVzZV9yZXF1ZXN0X3NlbnQocmVxKTsKZGlmZiAtLWdpdCBhL2Zz
-L2Z1c2UvZmlsZS5jIGIvZnMvZnVzZS9maWxlLmMKaW5kZXggYzY0YjJhOC4uYzlmMDk1YyAxMDA2
-NDQKLS0tIGEvZnMvZnVzZS9maWxlLmMKKysrIGIvZnMvZnVzZS9maWxlLmMKQEAgLTUwOCw2ICs1
-MDgsOCBAQCBzdGF0aWMgaW50IGZ1c2VfZmx1c2goc3RydWN0IGZpbGUgKmZpbGUsIGZsX293bmVy
-X3QgaWQpCiAJYXJncy5pbl9hcmdzWzBdLnNpemUgPSBzaXplb2YoaW5hcmcpOwogCWFyZ3MuaW5f
-YXJnc1swXS52YWx1ZSA9ICZpbmFyZzsKIAlhcmdzLmZvcmNlID0gdHJ1ZTsKKwkvKiBDbG9zZSBo
-b2xkcyBubyBWRlMgbG9ja3M7IGEgZHlpbmcgY2FsbGVyIG5lZWQgbm90IHdhaXQuICovCisJYXJn
-cy5raWxsYWJsZSA9IHRydWU7CiAKIAllcnIgPSBmdXNlX3NpbXBsZV9yZXF1ZXN0KGZtLCAmYXJn
-cyk7CiAJaWYgKGVyciA9PSAtRU5PU1lTKSB7CkBAIC02MjUsNiArNjI3LDExIEBAIHZvaWQgZnVz
-ZV9yZWFkX2FyZ3NfZmlsbChzdHJ1Y3QgZnVzZV9pb19hcmdzICppYSwgc3RydWN0IGZpbGUgKmZp
-bGUsIGxvZmZfdCBwb3MsCiAJYXJncy0+b3V0X251bWFyZ3MgPSAxOwogCWFyZ3MtPm91dF9hcmdz
-WzBdLnNpemUgPSBjb3VudDsKIAlhcmdzLT56ZXJvX2NvcHkgPSBmZi0+b3Blbl9mbGFncyAmIEZP
-UEVOX0lPX1VSSU5HX1pFUk9fQ09QWTsKKwkvKgorCSAqIEEgZGF0YSByZWFkIGlzIG5vdCBzZXJp
-YWxpemVkIGFnYWluc3Qgb3RoZXIgcmVxdWVzdHMgd2l0aCBWRlMKKwkgKiBsb2Nrcywgc28gYSBk
-eWluZyBjYWxsZXIgZG9lcyBub3QgaGF2ZSB0byB3YWl0IGZvciB0aGUgcmVwbHkuCisJICovCisJ
-YXJncy0+a2lsbGFibGUgPSB0cnVlOwogfQogCiBzdGF0aWMgdm9pZCBmdXNlX3JlbGVhc2VfdXNl
-cl9wYWdlcyhzdHJ1Y3QgZnVzZV9hcmdzX3BhZ2VzICphcCwgc3NpemVfdCBucmVzLApkaWZmIC0t
-Z2l0IGEvZnMvZnVzZS9mdXNlX2Rldl9pLmggYi9mcy9mdXNlL2Z1c2VfZGV2X2kuaAppbmRleCBh
-OGViYTQ2Li41NTFhYjY1IDEwMDY0NAotLS0gYS9mcy9mdXNlL2Z1c2VfZGV2X2kuaAorKysgYi9m
-cy9mdXNlL2Z1c2VfZGV2X2kuaApAQCAtMTEwLDYgKzExMCwxMiBAQCBzdHJ1Y3QgZnVzZV9yZXEg
-ewogCS8qKiBAY2hhbjogZnVzZV9jaGFuIHRoaXMgcmVxdWVzdCBiZWxvbmdzIHRvICovCiAJc3Ry
-dWN0IGZ1c2VfY2hhbiAqY2hhbjsKIAorCS8qKgorCSAqIEBmcHE6IHByb2Nlc3NpbmcgcXVldWUg
-b2YgdGhlIGZ1c2VfZGV2IHRoaXMgcmVxdWVzdCB3YXMgaGFuZGVkIHRvCisJICogKHNldCB0b2dl
-dGhlciB3aXRoIEZSX1NFTlQgdW5kZXIgZnBxLT5sb2NrKQorCSAqLworCXN0cnVjdCBmdXNlX3Bx
-dWV1ZSAqZnBxOworCiAjaWZkZWYgQ09ORklHX0ZVU0VfSU9fVVJJTkcKIAl2b2lkICpyaW5nX2Vu
-dHJ5OwogCXZvaWQgKnJpbmdfcXVldWU7Ci0tIApNaW5naHVpLlFpCg==
+From: Cristian <cristian.albert@protonmail.com>
 
---===============0050333137440387600==--
+The FUSE selftests currently apply libfuse3 compiler and linker
+flags globally, including to tests that do not use the library.
+
+This causes build failures when libfuse3 is unavailable for the
+target architecture or when incompatible FUSE headers are found.
+
+Restrict the library flags to the targets that require libfuse3.
+Use a compile and link check to determine whether those targets
+can be built, while keeping independent tests enabled.
+
+Allow overriding pkg-config for cross-compilation environments
+and preserve the existing fallback flags.
+
+Build-tested on x86_64 with libfuse3 3.18.2, with incompatible
+header selection, and with an s390x cross-compiler without target
+libfuse3. Runtime tests were not performed.
+
+ChatGPT assisted with analyzing the reported build failures,
+designing the Makefile changes and suggesting validation steps.
+The changes were applied and build-tested locally by the submitter.
+
+Fixes: 1ee5d3698ee6 ("selftests/fuse: convert fusectl test to fuse3")
+Fixes: c7d054ac8ee9 ("selftests/fuse: factor-out test fixture setup/teardown")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/r/20261231031535.ehKgHylD-lkp@intel.com/
+Closes: https://lore.kernel.org/r/20261231030050.Lpz3bZM4-lkp@intel.com/
+Signed-off-by: Cristian <cristian.albert@protonmail.com>
+---
+ tools/testing/selftests/filesystems/fuse/Makefile | 50 ++++++++++++++++-------
+ 1 file changed, 36 insertions(+), 14 deletions(-)
+
+diff --git a/tools/testing/selftests/filesystems/fuse/Makefile b/tools/testing/selftests/filesystems/fuse/Makefile
+index f35a46204..0d00759b6 100644
+--- a/tools/testing/selftests/filesystems/fuse/Makefile
++++ b/tools/testing/selftests/filesystems/fuse/Makefile
+@@ -2,47 +2,69 @@
+ 
+ CFLAGS += -Wall -O2 -g $(KHDR_INCLUDES)
+ 
+-TEST_GEN_PROGS := fusectl_test test_syncfs
++TEST_GEN_PROGS := test_syncfs
+ TEST_GEN_PROGS += write_extend_eof_test
+ TEST_GEN_PROGS += unlink_reval_test
+ TEST_GEN_PROGS += revive_removed_dir_test
+ TEST_GEN_PROGS += invalidate_reval_test
+ TEST_GEN_PROGS += atomic_open_test
+ TEST_GEN_PROGS += writeback_short_write_test
+-TEST_GEN_PROGS += fuse_acl_cache_test
+-TEST_GEN_PROGS += fuse_symlink_cache_test
+-TEST_GEN_PROGS += fuse_readdir_cache_test
+-TEST_GEN_PROGS += fuse_readdir_long_name_test
+-TEST_GEN_FILES := fuse_mnt
+ 
+ include ../../lib.mk
+-$(OUTPUT)/atomic_open_test: LDLIBS += -lpthread
+ 
++$(OUTPUT)/atomic_open_test: LDLIBS += -lpthread
+ $(OUTPUT)/write_extend_eof_test: LDLIBS += -lpthread
+ $(OUTPUT)/unlink_reval_test: LDLIBS += -lpthread
+ $(OUTPUT)/revive_removed_dir_test: LDLIBS += -lpthread
+ $(OUTPUT)/invalidate_reval_test: LDLIBS += -lpthread
+ $(OUTPUT)/writeback_short_write_test: LDLIBS += -lpthread
+ 
+-VAR_CFLAGS := $(shell pkg-config fuse3 --cflags 2>/dev/null)
++PKG_CONFIG ?= pkg-config
++
++VAR_CFLAGS := $(shell $(PKG_CONFIG) fuse3 --cflags 2>/dev/null)
+ ifeq ($(VAR_CFLAGS),)
+ VAR_CFLAGS := -D_FILE_OFFSET_BITS=64 -I/usr/include/fuse3
+ endif
+ 
+-VAR_LDLIBS := $(shell pkg-config fuse3 --libs 2>/dev/null)
++VAR_LDLIBS := $(shell $(PKG_CONFIG) fuse3 --libs 2>/dev/null)
+ ifeq ($(VAR_LDLIBS),)
+ VAR_LDLIBS := -lfuse3 -pthread
+ endif
+ 
+-CFLAGS += $(VAR_CFLAGS)
+-LDLIBS += $(VAR_LDLIBS)
++# These tests require a usable libfuse3 for the target compiler.
++FUSE3_PROGS := $(addprefix $(OUTPUT)/,fusectl_test fuse_acl_cache_test \
++		fuse_symlink_cache_test fuse_readdir_cache_test \
++		fuse_readdir_long_name_test)
++FUSE3_FILES := $(OUTPUT)/fuse_mnt
++FUSE3_TARGETS := $(FUSE3_PROGS) $(FUSE3_FILES)
++
++HAVE_LIBFUSE3 := $(shell printf '%s\n' \
++	'_Static_assert(FUSE_MAJOR_VERSION == 3, "requires libfuse3");' \
++	'int main(int argc, char **argv) {' \
++	'  struct fuse_operations ops = { 0 };' \
++	'  return fuse_main(argc, argv, &ops, 0); }' | \
++	$(CC) $(CFLAGS) $(CPPFLAGS) $(VAR_CFLAGS) $(LDFLAGS) \
++	-DFUSE_USE_VERSION=31 -include fuse.h -x c - \
++	$(VAR_LDLIBS) -o /dev/null >/dev/null 2>&1 && echo y)
++
++ifeq ($(HAVE_LIBFUSE3),y)
++TEST_GEN_PROGS += $(FUSE3_PROGS)
++TEST_GEN_FILES += $(FUSE3_FILES)
++all: $(FUSE3_TARGETS)
++else
++all: skip-libfuse3
++
++.PHONY: skip-libfuse3
++skip-libfuse3:
++@echo "fuse: skipping tests that require libfuse3"
++endif
+ 
+-$(OUTPUT)/fuse_mnt: CFLAGS += $(VAR_CFLAGS)
+-$(OUTPUT)/fuse_mnt: LDLIBS += $(VAR_LDLIBS)
++$(FUSE3_TARGETS): CFLAGS += $(VAR_CFLAGS)
++$(FUSE3_TARGETS): LDLIBS += $(VAR_LDLIBS)
+ 
+ $(OUTPUT)/fuse_acl_cache_test: fuse_common.c fuse_acl_cache_test.c
+ $(OUTPUT)/fuse_symlink_cache_test: fuse_common.c fuse_symlink_cache_test.c
+ $(OUTPUT)/fuse_readdir_cache_test: fuse_common.c fuse_readdir_cache_test.c
+ $(OUTPUT)/fuse_readdir_long_name_test: fuse_common.c fuse_readdir_long_name_test.c
+ 
+-EXTRA_CLEAN := fuse_common.o
++EXTRA_CLEAN := fuse_common.o $(FUSE3_TARGETS)
+
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20270101-lab-fuse-proton-52a5a27f70f6
+
+Best regards,
+-- 
+Cristian <cristian.albert@protonmail.com>
+
+
